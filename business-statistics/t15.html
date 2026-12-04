@@ -267,6 +267,12 @@ svg.ch .frame{fill:none;stroke:var(--muted)} svg.ch .va{fill:var(--accent);opaci
 #pop details{margin-top:6px;font-size:.85em;color:var(--muted)}
 #pop details summary{cursor:pointer;font-weight:700}
 .popon{outline:3px solid var(--ink);outline-offset:2px}
+/* previous / next through linked boxes */
+#pop .pn{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#pop .pn button{flex:1 1 0;min-width:0;font:inherit;font-size:.86em;font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:9px 8px;min-height:42px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pop .pn .pv{text-align:left}#pop .pn .nx{text-align:right}
+#pop .pn button:disabled{opacity:.35;cursor:default;border-color:var(--line);background:var(--code)}
+#pop .pn .ct{flex:0 0 auto;font-size:.78em;color:var(--muted);font-weight:700}
 .jg{border-bottom:2px dotted var(--accent);cursor:pointer;color:inherit;font-weight:600;background:var(--accent-soft);border-radius:4px;padding:0 3px}
 .jg:hover{background:var(--fac-soft)}
 #prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:80}
@@ -446,9 +452,28 @@ svg.ch .frame{fill:none;stroke:var(--muted)} svg.ch .va{fill:var(--accent);opaci
     if(top<8)top=8;
     p.style.left=(left+sx)+'px';p.style.top=(top+sy)+'px';
   }
+  function lab(el){var c=el.cloneNode(true);$$('small,.p,.em',c).forEach(function(x){x.parentNode.removeChild(x)});return c.textContent.trim()}
+  function reveal(el){
+    var c=el.closest('.tree,.board,.pairs');
+    if(c&&c.scrollWidth>c.clientWidth){var cr=c.getBoundingClientRect(),r=el.getBoundingClientRect();if(r.left<cr.left||r.right>cr.right)c.scrollLeft+=(r.left+r.width/2)-(cr.left+cr.width/2)}
+    var q=el.getBoundingClientRect();if(q.top<70||q.bottom>window.innerHeight-60)window.scrollBy(0,q.top-110)
+  }
+  function go(el){reveal(el);open(el.getAttribute('data-i'),el)}
+  function step(d){var n=$('.pn '+(d<0?'.pv':'.nx'),p);if(n&&!n.disabled)n.click()}
   function open(id,el){
     var t=document.getElementById('i-'+id);if(!t)return;
     p.innerHTML='<button class="x" aria-label="Close">×</button>'+t.innerHTML;
+    var g=el.classList.contains('jg')?null:el.closest('.tree,.lad,.board,.pairs'),m=g?$$('[data-i]',g):[],k=m.indexOf(el);
+    if(m.length>1&&k>=0){
+      var a=m[k-1],b=m[k+1],nav=document.createElement('div');nav.className='pn';
+      var pv=document.createElement('button'),ct=document.createElement('span'),nx=document.createElement('button');
+      pv.className='pv';nx.className='nx';ct.className='ct';ct.textContent=(k+1)+' / '+m.length;
+      pv.setAttribute('aria-label','Previous');nx.setAttribute('aria-label',b?'Next':'Done');
+      pv.textContent='‹ '+(a?lab(a):'');pv.disabled=!a;nx.textContent=b?lab(b)+' ›':'Done ✓';
+      pv.onclick=function(e){e.stopPropagation();if(a)go(a)};
+      nx.onclick=function(e){e.stopPropagation();if(b)go(b);else close()};
+      nav.appendChild(pv);nav.appendChild(ct);nav.appendChild(nx);p.appendChild(nav);
+    }
     $('.x',p).onclick=close;p.classList.add('open');
     if(last)last.classList.remove('popon');el.classList.add('popon');last=el;place(el);
   }
@@ -457,7 +482,10 @@ svg.ch .frame{fill:none;stroke:var(--muted)} svg.ch .va{fill:var(--accent);opaci
     if(b){e.stopPropagation();if(last===b&&p.classList.contains('open')){close();return}open(b.getAttribute('data-i'),b);return}
     if(p.classList.contains('open')&&!e.target.closest('#pop'))close();
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();else if(p.classList.contains('open')&&$('.pn',p)&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}});
+  var sx0=null,sy0=0;
+  p.addEventListener('touchstart',function(e){var t=e.touches[0];sx0=t.clientX;sy0=t.clientY},{passive:true});
+  p.addEventListener('touchend',function(e){if(sx0===null)return;var t=e.changedTouches[0],dx=t.clientX-sx0,dy=t.clientY-sy0;sx0=null;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))step(dx<0?1:-1)});
   window.addEventListener('resize',function(){if(last&&p.classList.contains('open'))place(last)});
   $$('.fc').forEach(function(f){f.onclick=function(){f.classList.toggle('fl')}});
   /* wizard */

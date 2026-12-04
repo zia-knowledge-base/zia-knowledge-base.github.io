@@ -463,7 +463,7 @@ svg.ch .frame{fill:none;stroke:var(--muted)} svg.ch .va{fill:var(--accent);opaci
   function open(id,el){
     var t=document.getElementById('i-'+id);if(!t)return;
     p.innerHTML='<button class="x" aria-label="Close">×</button>'+t.innerHTML;
-    var g=el.classList.contains('jg')?null:el.closest('.tree,.lad,.board,.pairs'),m=g?$$('[data-i]',g):[],k=m.indexOf(el);
+    var J=el.classList.contains('jg'),g=el.closest('#pop')?null:J?(el.closest('p,li,td,th,dd,dt,figcaption,blockquote')||el.parentElement):el.closest('.tree,.lad,.board,.pairs'),m=g?$$(J?'.jg':'[data-i]',g):[];m=m.filter(function(x,i){return m.findIndex(function(y){return y.getAttribute('data-i')===x.getAttribute('data-i')})===i});var k=m.findIndex(function(y){return y.getAttribute('data-i')===el.getAttribute('data-i')});
     if(m.length>1&&k>=0){
       var a=m[k-1],b=m[k+1],nav=document.createElement('div');nav.className='pn';
       var pv=document.createElement('button'),ct=document.createElement('span'),nx=document.createElement('button');

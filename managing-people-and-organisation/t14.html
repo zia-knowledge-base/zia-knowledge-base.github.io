@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPO S14 Compensation</title>
+<meta name="description" content="Components of pay, four theories of pay, the motivation and performance model, factors, devising a compensation plan and challenges.">
+<style>
+:root{
+  --bg:#fbfaf7; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e4e1d8;
+  --accent:#1f5f8b; --accent-soft:#e8f1f8;
+  --fac:#7a4b00; --fac-soft:#fff6e5;
+  --spot:#0f6b4f; --spot-soft:#e8f6f0;
+  --hook:#6b3fa0; --hook-soft:#f3edfb;
+  --tip:#9a2b2b; --tip-soft:#fbecec;
+  --nfc:#555; --nfc-soft:#f1f1ef;
+  --code:#f4f2ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px 48px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.bar{max-width:1600px;margin:0 auto;padding:6px 24px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav.bar a,nav.bar span.dis{font-size:14px;text-decoration:none;padding:5px 9px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);white-space:nowrap}
+nav.bar span.dis{opacity:.4}
+nav.bar .sp{flex:1}
+h1{font-size:1.6rem;line-height:1.25;margin:22px 0 4px}
+h2{font-size:1.25rem;margin:34px 0 10px;padding-top:6px;border-top:2px solid var(--line)}
+h3{font-size:1.1rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 12px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.meta dt{font-weight:600;color:var(--muted);float:left;clear:left;width:118px}
+.meta dd{margin:0 0 4px 124px}
+@media (max-width:520px){.meta dt{float:none;width:auto}.meta dd{margin:0 0 6px 0}}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.toc a{font-size:13px;text-decoration:none;padding:4px 9px;border-radius:999px;background:var(--accent-soft)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:0}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.gloss b{display:block;color:var(--accent)}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.concept h3 .n{color:var(--muted);font-weight:500;margin-right:6px}
+.blk{border-radius:8px;padding:10px 12px;margin:10px 0}
+.lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+.lbl em{text-transform:none;font-weight:500;letter-spacing:0}
+.plain{background:var(--accent-soft)} .plain .lbl{color:var(--accent)}
+.fac{background:var(--fac-soft);border-left:4px solid var(--fac)} .fac .lbl{color:var(--fac)}
+.spot{background:var(--spot-soft)} .spot .lbl{color:var(--spot)}
+.hook{background:var(--hook-soft);border:1px dashed var(--hook)} .hook .lbl{color:var(--hook)}
+.tips{background:var(--tip-soft)} .tips .lbl{color:var(--tip)}
+.nfc{background:var(--nfc-soft);border:1.5px dashed var(--nfc);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.nfc .lbl{color:var(--nfc)}
+.nfc.check{border-color:var(--tip)} .nfc.check .lbl{color:var(--tip)}
+.blk p,.nfc p{margin:.3em 0}
+.blk ul,.nfc ul{margin:.2em 0;padding-left:1.2em}
+.blk li,.nfc li{margin:.15em 0}
+blockquote{margin:.3em 0;font-style:italic}
+.ex{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.ex .lbl{color:var(--ink)}
+.ex details{margin-top:6px}
+.ex summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+.ex .ans{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.src{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.tbl{overflow-x:auto}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.tag.no{background:var(--tip-soft);color:var(--tip)}
+.tag.ok{background:var(--spot-soft);color:var(--spot)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h3 a{text-decoration:none}
+code,.mono{background:var(--code);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:6px 10px;border-radius:6px;display:inline-block;margin:4px 0}
+footer{margin-top:30px;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin:8px 0}
+.legend span{padding:2px 8px;border-radius:6px}
+.themebtn{cursor:pointer;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+
+.overview{background:var(--accent-soft);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;margin:16px 0}
+.overview .lbl{color:var(--accent)}
+.overview p{margin:.4em 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;text-align:center}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+.flow.col>div{text-align:left}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.diag .cap{font-size:12px;color:var(--muted);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.tiles div{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.tiles b{display:block;color:var(--accent)}
+.orbit{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto auto auto;gap:6px;align-items:center;text-align:center;margin:8px 0}
+.orbit div{background:var(--accent-soft);border-radius:8px;padding:8px;font-size:14px}
+.orbit .mid{background:var(--fac-soft);border:2px solid var(--fac);font-weight:700;grid-column:2;grid-row:2}
+.orbit .t{grid-column:2;grid-row:1}.orbit .l{grid-column:1;grid-row:2}.orbit .r{grid-column:3;grid-row:2}.orbit .b{grid-column:2;grid-row:3}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px}
+.qa b{color:var(--accent)}
+.sess{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px}
+.sess a{text-decoration:none;padding:2px 8px;border-radius:999px;background:var(--accent-soft)}
+.one{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:8px 12px;margin:12px 0;font-weight:600}
+.story p{margin:.6em 0}.story ul,.story ol{margin:.4em 0 .6em;padding-left:1.3em}.story li{margin:.2em 0}
+.mine{color:var(--muted);font-size:.9em}
+
+.story{margin:26px 0}
+.story h3{font-size:1.2rem;border-top:2px solid var(--line);padding-top:12px}
+.story .n{color:var(--muted);font-weight:500;margin-right:6px}
+.story p{margin:.7em 0}
+.defn{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0}
+.defn small{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--fac);margin-bottom:2px}
+.hk{color:var(--hook);margin:.8em 0}
+.mine{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--hook);border:1px dashed var(--hook);border-radius:999px;padding:0 6px;margin-right:4px;white-space:nowrap}
+.story ul,.story ol{margin:.4em 0;padding-left:1.3em}
+.story li{margin:.2em 0}
+.idx3{columns:3;column-gap:20px;list-style:none;padding:0;margin:8px 0}.idx3 li{break-inside:avoid;margin:4px 0;font-size:14px}.idx3 small{color:var(--muted)}@media(max-width:520px){.idx3{columns:2;column-gap:12px}}.bookidx{columns:3;column-gap:28px;margin:8px 0}.bookidx .grp{break-inside:avoid;margin:0 0 14px}.bookidx .L{font-size:20px;font-weight:700;color:var(--accent,#3b82f6);border-bottom:1px solid var(--line,#8884);margin:0 0 4px;padding-bottom:2px}.bookidx ul{list-style:none;padding:0;margin:0}.bookidx li{margin:3px 0;font-size:14px;line-height:1.35}.bookidx li a{margin-left:4px;font-size:12.5px}@media(max-width:820px){.bookidx{columns:2}}@media(max-width:420px){.bookidx{columns:1}}
+/* ---- collapsible left sidebar ---- */
+.side{position:fixed;top:0;left:0;bottom:0;width:290px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);
+  z-index:20;padding:10px 12px 40px;transition:transform .2s ease;font-size:14px;line-height:1.35}
+html.side-closed .side{transform:translateX(-100%)}
+.side .sh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;position:sticky;top:-10px;background:var(--card);padding:6px 0}
+.side .sh b{font-size:15px}
+.side button,.menubtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 9px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{margin:0}
+.side a{display:block;text-decoration:none;color:var(--ink);padding:4px 6px;border-radius:6px}
+.side a:hover{background:var(--accent-soft)}
+.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side .g>a{font-weight:700;margin-top:8px}
+.side .s a{padding-left:16px;color:var(--muted)}
+.side .s a.on{color:var(--accent)}
+.side .n{color:var(--muted);font-size:12px;margin-right:4px}
+.side .letters{display:flex;flex-wrap:wrap;gap:2px;padding:2px 6px 0 16px}
+.side .letters a{display:inline-block;padding:2px 6px;font-size:13px;color:var(--accent)}
+.side details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.side summary{cursor:pointer;font-weight:700;padding:4px 6px}
+.side .here{font-weight:700;color:var(--accent)}
+.menubtn{margin-right:2px}
+@media (min-width:1000px){html:not(.side-closed) .shift{margin-left:290px}}
+.shift{transition:margin-left .2s ease}
+@media (max-width:999px){.side{box-shadow:4px 0 18px rgba(0,0,0,.25)}}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0}
+.tiles2 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tiles2 a:hover{border-color:var(--accent)}
+.tiles2 b{color:var(--accent)}
+.tiles2 .tt{font-size:17px;line-height:1.35}
+.tiles2 small{color:var(--muted);display:block;margin-top:6px;line-height:1.45;font-size:14px}
+.simple{font-size:1.08rem;line-height:1.6;margin:10px 0 12px}
+.simple b.k{color:var(--accent)}
+.pic{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.pic b.k{color:var(--spot)}
+.clue{border-left:4px solid var(--hook);background:var(--hook-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.clue b.k{color:var(--hook)}
+.trap{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.trap b.k{color:var(--tip)}
+.remember{background:#10324a;color:#fff;border:1px solid #2a5a7c;border-radius:10px;padding:11px 14px;margin:14px 0 4px;font-size:1.02rem}
+.remember b{color:#9fd3ff}
+.remember .mine{color:#fff;border-color:#fff;opacity:.75}
+.tipx{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.tipx b.k{color:var(--fac)}
+.take{background:var(--spot-soft);border-radius:10px;padding:8px 14px}
+.take li{margin:.35em 0}
+.spotter td:first-child{width:45%}
+.revsrc{font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;text-decoration:none;color:var(--muted);vertical-align:middle}
+.rv2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.box h4{margin:4px 0 6px;font-size:.98rem}
+.fx{font-family:ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+.qa{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;margin:8px 0}
+.qa .q{margin:0 0 4px} .qa .q b{color:var(--accent)} .qa .a{margin:0} .qa .a>b:first-child{color:#2e7d4f}
+.ladder{list-style:none;counter-reset:none;padding:0;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.ladder li{padding:6px 12px;border-top:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.ladder li:first-child{border-top:0}
+.rc dl{display:grid;grid-template-columns:78px 1fr;gap:4px 10px;margin:4px 0 6px;font-size:14px}
+.rc dt{font-weight:600;color:var(--muted)} .rc dd{margin:0}
+.fxi{font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+.rev h2{margin-top:34px}
+@media(max-width:640px){table.gt,table.gt tbody,table.gt tr,table.gt td{display:block;width:auto}table.gt tr:first-child{display:none}table.gt tr{border-bottom:1px solid var(--line);padding:4px 0}table.gt td{border:0;padding:3px 10px}table.gt td.mg{margin-top:10px;border-radius:6px}}
+td.mg{background:var(--accent-soft);font-weight:600;white-space:normal} td.mg small{display:block;font-weight:400;color:var(--muted)}
+@media (max-width:520px){nav.bar{gap:4px;padding:6px 10px;flex-wrap:nowrap}nav.bar a,nav.bar span.dis{padding:4px 7px;font-size:13px}.themebtn{padding:2px 6px}}
+
+/* ---- charts and learning aids ---- */
+.fig{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+svg.ch{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+svg.ch text{fill:var(--ink);font-family:inherit}
+svg.ch .tick{font-size:10px;fill:var(--muted)} svg.ch .val{font-size:10px} svg.ch .val2{font-size:9px;fill:var(--tip)}
+svg.ch .lab{font-size:11px;font-weight:600} svg.ch .pv{font-size:10px;fill:#fff;font-weight:700} svg.ch .aval{font-size:12px;font-weight:700;fill:var(--accent)}
+svg.ch .rv{font-size:10px;font-weight:700;fill:var(--tip)}
+svg.ch .ax{stroke:var(--muted);stroke-width:1} svg.ch .grid{stroke:var(--line);stroke-width:1}
+svg.ch .b1{fill:var(--accent)} svg.ch .b2{fill:var(--fac)} svg.ch .b3{fill:var(--spot)} svg.ch .b4{fill:var(--hook)} svg.ch .b5{fill:var(--tip)} svg.ch .b6{fill:var(--muted)}
+svg.ch .sl{stroke:var(--card);stroke-width:1.5} svg.ch .edge{stroke:var(--card);stroke-width:1}
+svg.ch .ln{stroke:var(--tip);stroke-width:2;fill:none} svg.ch .dot{fill:var(--accent)} svg.ch .dot2{fill:var(--tip)}
+svg.ch .curve{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .area{fill:var(--accent);opacity:.35}
+svg.ch .acc{fill:var(--spot);opacity:.25} svg.ch .rej{fill:var(--tip);opacity:.55}
+svg.ch .mid{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 2} svg.ch .meanl{stroke:var(--tip);stroke-width:1.5;stroke-dasharray:1 2}
+svg.ch .c1{stroke:var(--accent);stroke-width:2;fill:none} svg.ch .c2{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .c3{stroke:var(--tip);stroke-width:2;fill:none}
+svg.ch .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5} svg.ch .med{stroke:var(--tip);stroke-width:2.5} svg.ch .wh{stroke:var(--ink);stroke-width:1.5}
+svg.ch .frame{fill:none;stroke:var(--muted)} svg.ch .va{fill:var(--accent);opacity:.3;stroke:var(--accent)} svg.ch .vb{fill:var(--fac);opacity:.3;stroke:var(--fac)}
+.family{border:2px solid var(--accent);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.family>.lbl{color:var(--accent)} .family .not{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:15px}
+.family .not b{color:var(--tip)}
+.decide{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.decide .lbl{color:var(--spot)} .decide ol{margin:.3em 0;padding-left:1.4em} .decide li{margin:.25em 0}
+.look td:first-child{font-weight:600} .look th{background:var(--tip-soft)}
+.tmpl{border:1.5px dashed var(--fac);border-radius:8px;padding:9px 12px;margin:12px 0;background:var(--fac-soft)}
+.tmpl .lbl{color:var(--fac)} .tmpl ol{margin:.3em 0;padding-left:1.4em}
+.lesson{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.lesson b.k{color:var(--tip)}
+.job{border:2px solid var(--spot);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--card)}
+.job>.lbl{color:var(--spot)} .job ul,.job ol{margin:.3em 0;padding-left:1.3em} .job li{margin:.25em 0}
+.cue{border:2px dashed var(--tip);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--tip-soft)}
+.cue>.lbl{color:var(--tip)} .cue ul{margin:.3em 0;padding-left:1.3em} .cue li{margin:.25em 0}
+.cuegrid{display:grid;grid-template-columns:8.2em 1fr;gap:.35em .8em;margin:.4em 0 0}
+.cuegrid dt{font-weight:700;color:var(--tip)} .cuegrid dd{margin:0}
+.cuegrid ul{margin:0;padding-left:1.2em}
+@media(max-width:600px){.cuegrid{grid-template-columns:1fr} .cuegrid dd{margin-bottom:.5em}}
+.say{font-style:italic;color:var(--muted)}
+@media print{.side,.menubtn{display:none}.shift{margin-left:0!important}header.top{position:static}.ex details{display:block}.ex details>*{display:block}}
+</style><script>
+(function(){
+ try{var t=localStorage.getItem('notes-theme'); if(t) document.documentElement.setAttribute('data-theme',t);}catch(e){}
+ window.toggleTheme=function(){
+   var cur=document.documentElement.getAttribute('data-theme');
+   var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+   var next=(cur?cur==='dark':dark)?'light':'dark';
+   document.documentElement.setAttribute('data-theme',next);
+   try{localStorage.setItem('notes-theme',next);}catch(e){}
+ };
+ window.openAll=function(open){document.querySelectorAll('main details').forEach(function(d){d.open=open;});};
+ var narrow=window.innerWidth<1000, st=null;
+ try{st=localStorage.getItem('notes-side');}catch(e){}
+ if(narrow||st==='closed') document.documentElement.classList.add('side-closed');
+ window.toggleSide=function(){
+   var c=document.documentElement.classList.toggle('side-closed');
+   if(window.innerWidth>=1000){try{localStorage.setItem('notes-side',c?'closed':'open');}catch(e){}}
+ };
+ document.addEventListener('DOMContentLoaded',function(){
+   var side=document.querySelector('.side'); if(!side) return;
+   side.addEventListener('click',function(e){ if(e.target.closest('a')&&window.innerWidth<1000) document.documentElement.classList.add('side-closed'); });
+   var links=[].slice.call(side.querySelectorAll('a[href^="#"]'));
+   var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+   function mark(){
+     var y=window.scrollY+90, cur=-1;
+     for(var i=0;i<targets.length;i++){ if(targets[i]&&targets[i].getBoundingClientRect().top+window.scrollY<=y) cur=i; }
+     links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+   }
+   window.addEventListener('scroll',mark,{passive:true}); mark();
+ });
+})();
+</script></head>
+<body><aside class="side" aria-label="Contents"><div class="sh"><b>On this page</b><button onclick="toggleSide()" aria-label="Hide contents" title="Hide">«</button></div><ul><li class="g"><a href="#why">Why this topic</a></li><li class="g"><a href="#gA">What pay is made of</a></li><li class="s"><a href="#m1"><span class="n">14.1</span>What compensation is and why it matters</a></li><li class="s"><a href="#m2"><span class="n">14.2</span>Components of remuneration</a></li><li class="g"><a href="#gB">Theories</a></li><li class="s"><a href="#m3"><span class="n">14.3</span>Four theories of pay and the model that links them</a></li><li class="s"><a href="#m4"><span class="n">14.4</span>Motivation and performance model, and pay dissatisfaction</a></li><li class="g"><a href="#gC">Design of pay</a></li><li class="s"><a href="#m5"><span class="n">14.5</span>External and internal factors that decide pay</a></li><li class="s"><a href="#m6"><span class="n">14.6</span>Devising a compensation plan</a></li><li class="s"><a href="#m7"><span class="n">14.7</span>Challenges of compensation</a></li><li class="g"><a href="#gD">Case</a></li><li class="s"><a href="#m8"><span class="n">14.8</span>Case: work-life balance programmes (discussed in this session)</a></li><li class="g"><a href="#take">Key takeaways</a></li></ul><details><summary>All sessions</summary><ul><li><a href="index.html"><span class="n"></span>Home: index and exams</a></li><li><a href="t01.html"><span class="n">T1</span>Managers, organisational behaviour and HRM</a></li><li><a href="t02.html"><span class="n">T2</span>Diversity, attitudes and job satisfaction</a></li><li><a href="t03.html"><span class="n">T3</span>Personality and values</a></li><li><a href="t04.html"><span class="n">T4</span>Perception and decision making</a></li><li><a href="t05.html"><span class="n">T5</span>Emotions and moods</a></li><li><a href="t06.html"><span class="n">T6</span>Motivation</a></li><li><a href="t07.html"><span class="n">T7</span>Groups and teams</a></li><li><a href="t08.html"><span class="n">T8</span>Communication</a></li><li><a href="t09.html"><span class="n">T9</span>Leadership</a></li><li><a href="t10.html"><span class="n">T10</span>Organisation structure</a></li><li><a href="t11.html"><span class="n">T11</span>Organisational culture</a></li><li><a href="t12.html"><span class="n">T12</span>Organisational change</a></li><li><a href="t13.html"><span class="n">T13</span>Recruitment and selection</a></li><li><a href="t14.html" class="here"><span class="n">T14</span>Compensation</a></li><li><a href="t15.html"><span class="n">T15</span>Performance appraisal and management</a></li><li><a href="quick-revision.html"><span class="n"></span>Quick revision</a></li><li><a href="appendix.html"><span class="n">A</span>Appendix: symbols</a></li></ul></details></aside><header class="top shift"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="t13.html">← T13</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><span class="sp"></span><a href="t15.html">T15 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header>
+<main class="wrap shift">
+<p class="sub">Topic-wise study notes</p><h1>Compensation</h1><dl class="meta"><dt>Handout</dt><dd>Session 15: Compensation management</dd><dt>Textbook</dt><dd>T2 Ch 12 (not in the folder)</dd><dt>Class material</dt><dd>Lecture 15 slides, YouTube clip</dd></dl><h2 id="why">Why this topic</h2><p class="simple"><b class="k">In simple words:</b> Pay is the main thing an employee gets back for effort. It decides who joins, stays and works hard, so it must be designed to be competitive and seen as fair.</p><p class="src">Questions this topic answers:</p><ul><li>What does pay consist of?</li><li>Which theories explain what makes pay satisfying?</li><li>What influences pay and how is a plan designed?</li><li>Which design choices have no easy answer?</li></ul><h2 id="gA">What pay is made of</h2><section class="story" id="m1"><h3><span class="n">14.1</span>What compensation is and why it matters</h3><p class="simple"><b class="k">In simple words:</b> Compensation (also called remuneration) is what an organisation gives an employee in return for the contribution made. It decides whether people join, stay and work hard, so it is the base on which engagement and satisfaction are built.</p><div class="defn"><small>Exam definition</small><b>Compensation or remuneration</b>: the return an employee receives for their job contributions to the organisation. It has financial and non-financial parts.</div><div class="tbl"><table><tr><th>Why it matters to the employee</th><th>Why it matters to the employer</th></tr><tr><td>Defines the standard of living and status in society</td><td>A major part of the cost of production</td></tr><tr><td>Motivates people to work</td><td>Pay that is right helps meet production quality and targets</td></tr><tr><td>Raises loyalty and productivity</td><td>Pay that is wrong raises turnover and weakens performance</td></tr></table></div><div class="job"><span class="lbl">🧭 On the job · your role as a manager</span><ul><li>You may not set pay, but you carry its effects. A team that feels underpaid shows it in effort, absence and exits.</li><li>Know what your team's pay is based on, so that you can explain it honestly instead of saying “HR decided”.</li><li>Raise pay anomalies early with HR. They surface as resignations when ignored.</li></ul></div><div class="remember"><b>Remember:</b> Compensation = return for contribution. It sits under engagement and satisfaction.</div></section><section class="story" id="m2"><h3><span class="n">14.2</span>Components of remuneration</h3><p class="simple"><b class="k">In simple words:</b> Pay is more than the monthly amount. It is a bundle of money paid directly, benefits paid indirectly and non-financial rewards from the job itself. Knowing which item belongs to which group is what exams ask.</p><div class="flow"><div>Remuneration</div><span>→</span><div>Financial (direct and indirect)</div><span>→</span><div>Non-financial (job context)</div></div><div class="tbl"><table><tr><th>Group</th><th>Items</th><th>Meaning</th></tr><tr><td><b>Financial: direct</b></td><td><b>Wages</b></td><td>Paid on an <b>hourly</b> basis. The pay follows the hours worked</td></tr><tr><td></td><td><b>Salary</b></td><td>A fixed <b>monthly</b> rate, whatever the hours. Dearness allowance is part of it. Both are subject to annual increments and vary by job, experience, industry, seniority and merit</td></tr><tr><td></td><td><b>Incentives</b></td><td>Payment by results against a <b>target</b>, for example a sales target met in a quarter. <b>Individual plans</b> pay for personal performance, <b>group plans</b> pay for a team and the amount is shared among members</td></tr><tr><td><b>Financial: indirect</b></td><td><b>Allowances</b></td><td>House rent, convenience, leave travel, and phone or internet. Subject to limits and usually paid against valid bills, although some firms merge them into the monthly salary</td></tr><tr><td></td><td><b>Fringe benefits</b></td><td>Provident fund (PF), gratuity, medical care and hospitalisation, accident relief, health and group insurance, canteen and food coupons, uniform, recreation</td></tr><tr><td></td><td><b>Perquisites</b></td><td>Company car, club membership, paid holidays, furnished house, stock option schemes. Defined in advance, in the job terms</td></tr><tr><td><b>Non-financial</b></td><td>Job context</td><td>Challenging job, responsibility, recognition, growth prospects, supervision, working conditions, job sharing, flexitime</td></tr></table></div><div class="tbl"><table class="look"><tr><th>Looks like</th><th>Actually</th><th>Why</th></tr><tr><td>Incentive vs variable pay vs bonus vs profit sharing</td><td><b>Incentive</b> is payment for meeting a <b>target</b> (quarterly, half-yearly or yearly). <b>Variable pay</b> is usually a yearly extra for performance. <b>Bonus</b> is given once a year (for example at a festival or from profits). <b>Profit sharing</b> is a share of company profit distributed to employees</td><td>Only an incentive depends on a target set for the person. The others depend on the year or the company's result</td></tr><tr><td>Fringe benefit vs perquisite</td><td>Fringe benefits are broad benefits to employees (insurance, provident fund). Perquisites are agreed in the job terms, usually for senior or particular posts (company car, club)</td><td>Transport is a perquisite when promised before joining the job and may be a fringe benefit otherwise</td></tr><tr><td>Wage vs salary</td><td><b>Wage</b> is hourly. <b>Salary</b> is monthly and fixed</td><td>Both are direct pay</td></tr></table></div><aside class="nfc check"><span class="lbl">Not from class — check: class vs standard view · <em>class discussion</em></span><b>Gratuity</b> is paid after a minimum period of continuous service. The class stated five years. A participant noted that recent rule changes allow one year for some employees such as fixed-term contract staff, and the professor said she would verify. For the exam, write five years as taught, and note the shorter eligibility only if asked about recent changes.</aside><aside class="nfc"><span class="lbl">Not from class · <em>class discussion</em></span><p>A telephone helpline for employee distress, or counselling, is a <b>well-being service</b>. It is not part of compensation, whether monetary or non-monetary.</p></aside><div class="job"><span class="lbl">🧭 On the job · reading your own pay slip</span><ul><li>Sort every line into direct pay, allowances, fringe benefits, perquisites and non-financial rewards. It shows what the employer spends on you beyond the monthly salary.</li><li>When you hire, describe the whole package. Candidates compare total value, not only salary.</li><li>Non-financial rewards (recognition, growth, flexibility) are cheap for the employer and are often what keeps a person.</li></ul></div><div class="cue"><span class="lbl">🧠 Memory cue · components of remuneration <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd><b>A restaurant bill</b>: the main dish is salary or wages, the extras you ordered on performance are incentives, the free bread and water are fringe benefits, the table by the window is a perquisite, and the friendly service is the non-financial part.</dd><dt>🔤 Initials</dt><dd>Direct <b>W-S-I</b> — “<b>W</b>ork <b>S</b>ets <b>I</b>ncome” (Wages, Salary, Incentives). Indirect <b>A-F-P</b> — “<b>A</b>ll <b>F</b>ree <b>P</b>erks” (Allowances, Fringe benefits, Perquisites). Plus non-financial.</dd><dt>📌 Item by item</dt><dd><ul><li><b>Direct</b>: wages (hourly), salary (monthly), incentives (target-based, individual or group)</li><li><b>Indirect</b>: allowances (against bills), fringe benefits (PF, gratuity, medical, insurance), perquisites (car, club, furnished house, stock options)</li><li><b>Non-financial</b>: job and its context, such as recognition, growth, flexibility</li></ul></dd><dt>🧪 Example</dt><dd>A sales executive on a monthly salary who earns a quarterly incentive for hitting target, gets house rent allowance, provident fund and health insurance, and has a company car, shows all five groups.</dd></dl></div><div class="remember"><b>Remember:</b> Direct: wages, salary, incentives. Indirect: allowances, fringe benefits, perquisites. Plus non-financial rewards.</div></section><p class="simple"><b class="k">Link:</b> To decide how much of each component to give, a manager needs to know what makes pay satisfying.</p><h2 id="gB">Theories</h2><section class="story" id="m3"><h3><span class="n">14.3</span>Four theories of pay and the model that links them</h3><p class="simple"><b class="k">In simple words:</b> To design pay that people accept, a manager has to know what makes pay feel satisfying. Four theories answer that from different angles: what repeats (reinforcement), what you expect (expectancy), what is fair (equity) and whose interests differ (agency).</p><div class="tbl"><table><tr><th>Theory</th><th>Core idea</th><th>Implication for pay</th></tr><tr><td><b>Reinforcement</b></td><td>Behaviour that brings a rewarding experience is likely to be repeated</td><td>High performance followed by a reward makes future high performance likelier. The employee must actually experience the reward</td></tr><tr><td><b>Expectancy</b> (Victor Vroom, 1964)</td><td>People act based on three beliefs: effort leads to performance, performance leads to an outcome, the outcome is valued</td><td>Pay must be linked to performance and the reward must be worth having</td></tr><tr><td><b>Equity</b> (J. Stacy Adams, 1963)</td><td>People compare their inputs and outputs with those of others</td><td>Pay must be fair on three counts: external, internal and individual equity</td></tr><tr><td><b>Agency</b></td><td>Employers (principals) and employees (agents) have different interests</td><td>Use contracts that tie pay to behaviour or outcomes so both sides' interests line up</td></tr></table></div><p><b>Reinforcement theory</b> works through four tools, each being used on a behaviour:</p><div class="tbl"><table><tr><th>Tool</th><th>What the manager does</th><th>Aim</th><th>Example</th></tr><tr><td><b>Positive reinforcement</b></td><td>Give a reward after the desired behaviour</td><td>Repeat the behaviour</td><td>A bonus for meeting a sales target each quarter</td></tr><tr><td><b>Negative reinforcement</b></td><td><b>Remove</b> an unpleasant condition once the behaviour appears</td><td>Repeat the behaviour</td><td>Removing extra monitoring after consistent good performance</td></tr><tr><td><b>Punishment</b></td><td>Apply an unpleasant consequence to the behaviour</td><td>Stop the behaviour</td><td>Disciplinary action for repeated misconduct, or ignoring an attention-seeker's interruptions</td></tr><tr><td><b>Extinction</b> (called “extension” in the slides)</td><td><b>Withdraw</b> an existing reward</td><td>Fade out a behaviour no longer needed</td><td>Stop incentives for unproductive sales calls</td></tr></table></div><div class="tbl"><table class="look"><tr><th>Looks like</th><th>Actually</th><th>Why</th></tr><tr><td>Negative reinforcement vs punishment</td><td>Negative reinforcement <b>removes</b> something unpleasant to <b>encourage</b> a behaviour. Punishment <b>adds</b> something unpleasant to <b>stop</b> one</td><td>Both involve something unpleasant, but the aim and direction are opposite</td></tr></table></div><p><b>Expectancy theory</b> has three links. Each must be strong, or motivation collapses:</p><div class="tbl"><table><tr><th>Link</th><th>Name</th><th>Question the employee asks</th></tr><tr><td>Effort → performance</td><td><b>Expectancy</b></td><td>If I put in effort, can I reach the performance needed? Depends on skills, resources, task difficulty and confidence</td></tr><tr><td>Performance → outcome</td><td><b>Instrumentality</b></td><td>If I perform, will I actually get the reward?</td></tr><tr><td>Outcome → value</td><td><b>Valence (value)</b></td><td>Is the reward worth having to me?</td></tr></table></div><p><b>Equity theory</b> says people compare what they put in with what they get, against others. Pay must be fair in three ways:</p><div class="tbl"><table><tr><th>Equity</th><th>Compared with</th><th>Example</th></tr><tr><td><b>External equity</b></td><td>The same job in <b>other organisations in the same industry</b></td><td>An HR manager paid 60,000 a month where other IT firms pay 75,000. Use pay surveys to stay competitive</td></tr><tr><td><b>Internal equity</b></td><td>Other jobs <b>inside</b> the organisation</td><td>HR executive, HR manager and general manager HR are paid differently, and the difference is justified by responsibility. Two jobs at the same level should pay alike</td></tr><tr><td><b>Individual equity</b></td><td>Employees with the <b>same qualification and experience</b> doing the same job</td><td>Two employees with the same salary, but the one who achieved 150% of target earns a higher incentive than the one who achieved 100%</td></tr></table></div><p><b>Agency theory</b>: employers (principals) want to minimise the <b>agency cost</b>, which is what they pay the employee for the contribution. Employees (agents) want more. The balance is struck through contracts, which can be <b>behaviour-oriented</b> (for example merit pay) or <b>outcome-oriented</b> (profit sharing, stock options, commissions).</p><aside class="nfc"><span class="lbl">Not from class · <em>textbook-style note</em></span><b>Valence</b> is the standard Vroom term for the third element. The class called it “value of the outcome”. Both name the same idea.</aside><div class="decide"><span class="lbl">How to decide · which theory is the case using</span><ol><li>Reward repeated or removed to shape behaviour? Reinforcement theory.</li><li>Person asks “can I achieve it, will I be rewarded, do I want the reward”? Expectancy theory.</li><li>Person compares their pay with others, inside or outside the firm? Equity theory.</li><li>Employer and employee interests clash and the contract is designed to align them? Agency theory.</li></ol></div><div class="job"><span class="lbl">🧭 On the job · applying the theories in your team</span><ul><li>Reinforcement: reward the behaviour you want soon after it happens, and stop rewarding what no longer matters.</li><li>Expectancy: before setting a target, check all three links. Can she reach it, will the reward follow, does she care for it? A team that stopped competing for a quarterly award may be telling you the reward lost its value.</li><li>Equity: be ready to explain differences in pay by role and by performance. Unexplained differences are what drive resentment.</li></ul></div><div class="cue"><span class="lbl">🧠 Memory cue · the four theories of pay <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd><b>A school's prize system</b>: pupils repeat what earns a prize (reinforcement), try only if they think the prize is reachable and worth having (expectancy), compare their prize with their friends' (equity), and the head and the pupils may want different things from the system (agency).</dd><dt>🔤 Initials</dt><dd><b>R-E-E-A</b> — “<b>R</b>ewards <b>E</b>ncourage <b>E</b>ffort, <b>A</b>lign” (Reinforcement, Expectancy, Equity, Agency). Equity types <b>E-I-I</b> (External, Internal, Individual). Reinforcement tools <b>P-N-P-E</b> (Positive, Negative, Punishment, Extinction).</dd><dt>📌 Item by item</dt><dd><ul><li><b>Reinforcement</b>: positive, negative, punishment, extinction</li><li><b>Expectancy</b>: expectancy (effort→performance), instrumentality (performance→outcome), valence (value of outcome)</li><li><b>Equity</b>: external, internal, individual</li><li><b>Agency</b>: principals and agents, agency cost, behaviour- or outcome-oriented contracts</li></ul></dd><dt>🧪 Example</dt><dd>A quarterly award always goes to one sub-team. The other three stop nominating themselves. Instrumentality is weak (performance does not lead to the reward) and the reward has lost its value for them.</dd></dl></div><div class="remember"><b>Remember:</b> Reinforcement shapes, expectancy motivates, equity compares, agency aligns.</div></section><section class="story" id="m4"><h3><span class="n">14.4</span>Motivation and performance model, and pay dissatisfaction</h3><p class="simple"><b class="k">In simple words:</b> Pay and performance feed each other in a loop. Fair rewards motivate better performance, and unfair pay sets off a chain of unwanted behaviour.</p><div class="flow"><div>Performance</div><span>→</span><div>Rewards</div><span>→</span><div>Perceived equity of rewards</div><span>→</span><div>Satisfaction</div><span>→</span><div>New expectations and goals</div><span>→</span><div>Motivation and performance</div></div><p>When performance is rewarded and the employee feels the reward is equitable (against others inside and outside the firm), the employee is satisfied and sets new expectations and goals, so motivation continues. The reward is also <b>feedback</b>: a good reward signals good performance, and a missing one signals that performance fell short of what was expected.</p><div class="tbl"><table><tr><th>Chain after pay dissatisfaction</th><th>Result</th></tr><tr><td>Desire for more pay</td><td>Performance falls, strikes, grievances, or a <b>search for a higher-paying job</b></td></tr><tr><td>Search for a better job</td><td><b>Absenteeism</b> and <b>turnover</b></td></tr><tr><td>Lower attractiveness of the job</td><td>Job dissatisfaction and <b>psychological withdrawal</b>, visits to the doctor, poor mental health</td></tr></table></div><div class="job"><span class="lbl">🧭 On the job · spotting pay dissatisfaction early</span><ul><li>Watch for the early signs: slower work, more leave, grievance raised, questions about another firm's pay.</li><li>A pay survey before the review cycle is cheaper than a replacement hire.</li><li>Tell people why they were or were not rewarded. The reward is also feedback.</li></ul></div><div class="remember"><b>Remember:</b> Fair reward → satisfaction → new goals. Unfair pay → withdrawal, absence, exit.</div></section><p class="simple"><b class="k">Link:</b> Theory gives principles. Real pay is shaped by outside conditions and by the firm's own design.</p><h2 id="gC">Design of pay</h2><section class="story" id="m5"><h3><span class="n">14.5</span>External and internal factors that decide pay</h3><p class="simple"><b class="k">In simple words:</b> Pay is not set in a vacuum. Conditions outside the firm push it up or down, and the firm's own strategy and jobs set the range.</p><div class="tbl"><table><tr><th>External factor</th><th>How it affects pay</th></tr><tr><td><b>Labour market</b></td><td>Supply and demand for the skill. When supply exceeds demand a lower wage may be fixed. When demand exceeds supply, higher pay is needed to attract people</td></tr><tr><td><b>Cost of living</b></td><td>Compensated through allowances such as dearness allowance, differing by location</td></tr><tr><td><b>Labour unions</b></td><td>Where unions exist, pay is settled with them. Without unions, the firm has more freedom</td></tr><tr><td><b>Government legislation</b></td><td>Laws such as the Minimum Wages Act (1948) prevent exploitation of unskilled labour even when supply is high</td></tr><tr><td><b>Society</b></td><td>How much society will pay for the firm's goods and services affects what the firm can pay</td></tr><tr><td><b>Economy</b></td><td>A recession leads to layoffs and pay cuts</td></tr></table></div><div class="tbl"><table><tr><th>Internal factor</th><th>How it affects pay</th></tr><tr><td><b>Business strategy</b></td><td>Rapid growth means paying higher than competitors to attract talent. Protecting current earnings or survival means average or below-average pay</td></tr><tr><td><b>Job evaluation</b></td><td>Establishes the relative worth of jobs by their responsibility, risk and working conditions and sorts them into grades or levels</td></tr><tr><td><b>Performance appraisal</b></td><td>Awards pay increases to those who improve their performance</td></tr><tr><td><b>The employee</b></td><td>Performance, seniority, experience, potential (and, in the class discussion, luck was debated and not settled)</td></tr></table></div><aside class="nfc"><span class="lbl">Not from class · <em>class discussion</em></span><p>The class view was that low pay just because supply of labour is high is not justified, and the Minimum Wages Act (1948) is there to prevent this exploitation. A student added that the imbalance returns when supply changes, so such pay is not stable either.</p></aside><div class="job"><span class="lbl">🧭 On the job · what you can and cannot change</span><ul><li>You cannot change the market, the economy or legislation, but you can read them and plan a review ahead.</li><li>You can change how clearly jobs are evaluated and how performance is linked to increases.</li><li>A scarce skill needs a market-linked premium. Do not rely on the old pay band.</li></ul></div><div class="cue"><span class="lbl">🧠 Memory cue · factors affecting pay <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd><b>Sailing</b>: the weather (market, economy, laws, society) pushes the boat. The captain's plan, the boat's design and the crew decide how it moves.</dd><dt>🔤 Initials</dt><dd>External <b>L-C-U-G-S-E</b> — “<b>L</b>abour <b>C</b>osts <b>U</b>sually <b>G</b>row <b>S</b>lowly <b>E</b>arly” (Labour market, Cost of living, Unions, Government, Society, Economy). Internal <b>S-J-P-E</b> (Strategy, Job evaluation, Performance appraisal, Employee).</dd><dt>📌 Item by item</dt><dd><ul><li><b>External</b>: labour market, cost of living, labour unions, government legislation, society, economy</li><li><b>Internal</b>: business strategy, job evaluation, performance appraisal, the employee</li></ul></dd><dt>🧪 Example</dt><dd>A firm racing for growth in a tight market for cloud engineers pays above competitors. A firm in survival mode in a recession keeps pay average and freezes increases.</dd></dl></div><div class="remember"><b>Remember:</b> External: market, cost of living, unions, government, society, economy. Internal: strategy, job evaluation, appraisal, employee.</div></section><section class="story" id="m6"><h3><span class="n">14.6</span>Devising a compensation plan</h3><p class="simple"><b class="k">In simple words:</b> To price jobs fairly, the organisation works in a fixed order: describe the job, judge its worth, rank the jobs, check what the market pays and then fix the pay for each level.</p><div class="flow"><div>Job description</div><span>→</span><div>Job evaluation</div><span>→</span><div>Job hierarchy</div><span>→</span><div>Pay survey</div><span>→</span><div>Pricing jobs</div></div><div class="tbl"><table><tr><th>Step</th><th>Meaning</th></tr><tr><td><b>1. Job description</b></td><td>Roles and responsibilities, and the skills, experience and education needed. These become the <b>compensable factors</b>. It is the base for pay, appraisal and hiring</td></tr><tr><td><b>2. Job evaluation</b></td><td>Judge the <b>relative worth</b> of each job by responsibility, risk and working conditions, and give each job points</td></tr><tr><td><b>3. Job hierarchy</b></td><td>Rank jobs from highest to lowest points. The total points score sets the hierarchy</td></tr><tr><td><b>4. Pay survey</b></td><td>Find what competitors and the labour market pay for similar jobs, and the gap they keep between jobs</td></tr><tr><td><b>5. Pricing jobs</b></td><td>Group jobs into <b>levels or grades</b> and set a pay level (base pay) for each</td></tr></table></div><div class="job"><span class="lbl">🧭 On the job · writing a pay case for your team member</span><ul><li>Start from the job description, not the person. Show the evaluation points, where the job sits in the hierarchy and what the market pays.</li><li>Use the same steps to explain a gap between two roles.</li><li>If the job has grown beyond its description, update the description first, then ask for a re-evaluation.</li></ul></div><div class="cue"><span class="lbl">🧠 Memory cue · steps to a compensation plan <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd><b>Pricing items in a shop</b>: describe the item, grade its quality, rank items on the shelf, check rivals' prices, then put the price tag.</dd><dt>🔤 Initials</dt><dd><b>D-E-H-S-P</b> — “<b>D</b>on't <b>E</b>ver <b>H</b>ide <b>S</b>alary <b>P</b>lans” (Description, Evaluation, Hierarchy, Survey, Pricing).</dd><dt>📌 Item by item</dt><dd><ul><li><b>Job description</b> → <b>job evaluation</b> → <b>job hierarchy</b> → <b>pay survey</b> → <b>pricing jobs</b></li><li>Job evaluation gives points, points make the hierarchy, a survey checks the market, pricing sets the pay per level</li></ul></dd><dt>🧪 Example</dt><dd>A company evaluates five roles by points, ranks them, surveys competitors, then sorts them into level 1 (two roles) and level 2 (three roles) and fixes one base pay for each level.</dd></dl></div><div class="remember"><b>Remember:</b> Describe, evaluate, rank, survey, price.</div></section><section class="story" id="m7"><h3><span class="n">14.7</span>Challenges of compensation</h3><p class="simple"><b class="k">In simple words:</b> Even with a good plan, a few design choices have no right answer. Each is a trade-off the HR manager must justify.</p><div class="tbl"><table><tr><th>Challenge</th><th>Meaning</th><th>Example</th></tr><tr><td><b>Skill-based pay</b></td><td>Pay differences according to skills, competencies and experience, which are hard to define and justify</td><td>An IT employee who knows Python, Java and AI earns more than one who knows basic programming</td></tr><tr><td><b>Salary reviews</b></td><td>Periodic reviews to keep pay fair and competitive</td><td>A 10% increment after the annual appraisal</td></tr><tr><td><b>Pay secrecy</b></td><td>Keeping salaries confidential rather than disclosed openly</td><td>Employees do not know colleagues' pay</td></tr><tr><td><b>Elitism vs egalitarianism</b></td><td><b>Elitism</b> = large pay gaps between positions. <b>Egalitarianism</b> = relatively small gaps. Linked to <b>broadbanding</b></td><td>How far apart junior and senior pay is set</td></tr><tr><td><b>Comparable worth</b></td><td>Compare and pay alike jobs needing a similar level of skill, responsibility and effort, even if the jobs differ in type</td><td>HR manager and finance manager, each at 60,000 a month</td></tr><tr><td><b>Below-market or above-market rates</b></td><td>Pay less or more than competitors</td><td>A premium to attract scarce talent, or a lower rate when the firm is in survival mode</td></tr><tr><td><b>Employee participation</b></td><td>Involving employees (often through unions) in decisions on pay and rewards</td><td>A union at the table in wage settlements</td></tr><tr><td><b>Monetary vs non-monetary rewards</b></td><td>Choose the mix of rewards used to motivate</td><td>Cash bonus compared with recognition or flexible work</td></tr></table></div><div class="cue"><span class="lbl">🧠 Memory cue · challenges of compensation <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd><b>Setting prices in a market</b>: what to charge for a skill, when to revisit prices, whether to show them, how far apart the dearest and cheapest are, whether comparable items match, whether to price above or below the rivals, whether buyers have a say, and whether to pay in cash or in kind.</dd><dt>🔤 Initials</dt><dd><b>S-S-S-E-C-B-E-M</b> — “<b>S</b>ome <b>S</b>taff <b>S</b>ee <b>E</b>ach <b>C</b>olleague's <b>B</b>ig <b>E</b>nvelope <b>M</b>aybe” (Skill, Salary review, Secrecy, Elitism/egalitarianism, Comparable worth, Below/above market, Employee participation, Monetary/non-monetary).</dd><dt>📌 Item by item</dt><dd><ul><li><b>Skill-based pay</b>, <b>salary reviews</b>, <b>pay secrecy</b></li><li><b>Elitism vs egalitarianism</b> (size of pay gaps, broadbanding)</li><li><b>Comparable worth</b>, <b>below or above market</b> rates</li><li><b>Employee participation</b>, <b>monetary vs non-monetary</b> rewards</li></ul></dd><dt>🧪 Example</dt><dd>A bank keeps pay secret, pays above market for data scientists, and sets small gaps between grades. Each choice needs a stated reason.</dd></dl></div><div class="remember"><b>Remember:</b> Eight challenges: skill, review, secrecy, gaps, comparable worth, market level, participation, monetary mix.</div></section><h2 id="gD">Case</h2><section class="story" id="m8"><h3><span class="n">14.8</span>Case: work-life balance programmes (discussed in this session)</h3><div class="ex"><span class="lbl">✍️ Case · identify the concepts</span><p>Revisit the closing case from Session 14 on work-life balance. In class, the professor summarised the three programmes: <b>job sharing</b> (two people share one role, for example three days and two days a week, with the same designation), <b>flexitime</b> (for example ten-hour days over fewer days) and <b>telecommuting</b> (working from home, connected through the internet, with eligibility rules). Question: why do companies need to offer such programmes?</p><details><summary>Show solution</summary><div class="ans"><p><b>Identification</b></p><ul><li>The “<b>sandwich generation</b>” cares for both children and ageing parents</li><li>Reduce work-related stress and absenteeism and turnover</li><li>Attract talented employees and retain experienced ones</li><li>Improve productivity and support family responsibilities</li></ul><p><b>Write-up:</b> Work-life programmes are a non-financial component of compensation. They widen the talent pool and keep experienced staff. The objections organisations raise are in the work-life case in T13.</p></div></details></div><div class="remember"><b>Remember:</b> Job sharing, flexitime and telecommuting are non-financial rewards that attract and retain talent.</div></section><h2 id="take">Key takeaways</h2><div class="take"><ul><li><b>Components</b>: wages, salary, incentives, allowances, fringe benefits, perquisites, non-financial rewards.</li><li><b>Theories</b>: reinforcement, expectancy, equity, agency.</li><li><b>Plan</b>: job description, evaluation, hierarchy, pay survey, pricing. Challenges include pay secrecy, comparable worth and market level.</li></ul></div>
+<footer>Managing People and Organisations · topic-wise study notes<br><a href="#" onclick="openAll(true);return false">Open all solutions</a> · <a href="#" onclick="openAll(false);return false">Close all</a></footer>
+</main>
+<div class="shift"><header class="top" style="position:static;border-top:1px solid var(--line)"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="t13.html">← T13</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><span class="sp"></span><a href="t15.html">T15 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header></div>
+</body></html>

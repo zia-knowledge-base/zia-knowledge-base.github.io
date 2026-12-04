@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPO S8 Communication</title>
+<meta name="description" content="The communication process, formal and informal flows, networks and the grapevine, channels, and barriers and how to overcome them.">
+<style>
+:root{
+  --bg:#fbfaf7; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e4e1d8;
+  --accent:#1f5f8b; --accent-soft:#e8f1f8;
+  --fac:#7a4b00; --fac-soft:#fff6e5;
+  --spot:#0f6b4f; --spot-soft:#e8f6f0;
+  --hook:#6b3fa0; --hook-soft:#f3edfb;
+  --tip:#9a2b2b; --tip-soft:#fbecec;
+  --nfc:#555; --nfc-soft:#f1f1ef;
+  --code:#f4f2ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px 48px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.bar{max-width:1600px;margin:0 auto;padding:6px 24px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav.bar a,nav.bar span.dis{font-size:14px;text-decoration:none;padding:5px 9px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);white-space:nowrap}
+nav.bar span.dis{opacity:.4}
+nav.bar .sp{flex:1}
+h1{font-size:1.6rem;line-height:1.25;margin:22px 0 4px}
+h2{font-size:1.25rem;margin:34px 0 10px;padding-top:6px;border-top:2px solid var(--line)}
+h3{font-size:1.1rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 12px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.meta dt{font-weight:600;color:var(--muted);float:left;clear:left;width:118px}
+.meta dd{margin:0 0 4px 124px}
+@media (max-width:520px){.meta dt{float:none;width:auto}.meta dd{margin:0 0 6px 0}}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.toc a{font-size:13px;text-decoration:none;padding:4px 9px;border-radius:999px;background:var(--accent-soft)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:0}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.gloss b{display:block;color:var(--accent)}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.concept h3 .n{color:var(--muted);font-weight:500;margin-right:6px}
+.blk{border-radius:8px;padding:10px 12px;margin:10px 0}
+.lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+.lbl em{text-transform:none;font-weight:500;letter-spacing:0}
+.plain{background:var(--accent-soft)} .plain .lbl{color:var(--accent)}
+.fac{background:var(--fac-soft);border-left:4px solid var(--fac)} .fac .lbl{color:var(--fac)}
+.spot{background:var(--spot-soft)} .spot .lbl{color:var(--spot)}
+.hook{background:var(--hook-soft);border:1px dashed var(--hook)} .hook .lbl{color:var(--hook)}
+.tips{background:var(--tip-soft)} .tips .lbl{color:var(--tip)}
+.nfc{background:var(--nfc-soft);border:1.5px dashed var(--nfc);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.nfc .lbl{color:var(--nfc)}
+.nfc.check{border-color:var(--tip)} .nfc.check .lbl{color:var(--tip)}
+.blk p,.nfc p{margin:.3em 0}
+.blk ul,.nfc ul{margin:.2em 0;padding-left:1.2em}
+.blk li,.nfc li{margin:.15em 0}
+blockquote{margin:.3em 0;font-style:italic}
+.ex{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.ex .lbl{color:var(--ink)}
+.ex details{margin-top:6px}
+.ex summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+.ex .ans{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.src{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.tbl{overflow-x:auto}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.tag.no{background:var(--tip-soft);color:var(--tip)}
+.tag.ok{background:var(--spot-soft);color:var(--spot)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h3 a{text-decoration:none}
+code,.mono{background:var(--code);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:6px 10px;border-radius:6px;display:inline-block;margin:4px 0}
+footer{margin-top:30px;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin:8px 0}
+.legend span{padding:2px 8px;border-radius:6px}
+.themebtn{cursor:pointer;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+
+.overview{background:var(--accent-soft);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;margin:16px 0}
+.overview .lbl{color:var(--accent)}
+.overview p{margin:.4em 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;text-align:center}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+.flow.col>div{text-align:left}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.diag .cap{font-size:12px;color:var(--muted);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.tiles div{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.tiles b{display:block;color:var(--accent)}
+.orbit{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto auto auto;gap:6px;align-items:center;text-align:center;margin:8px 0}
+.orbit div{background:var(--accent-soft);border-radius:8px;padding:8px;font-size:14px}
+.orbit .mid{background:var(--fac-soft);border:2px solid var(--fac);font-weight:700;grid-column:2;grid-row:2}
+.orbit .t{grid-column:2;grid-row:1}.orbit .l{grid-column:1;grid-row:2}.orbit .r{grid-column:3;grid-row:2}.orbit .b{grid-column:2;grid-row:3}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px}
+.qa b{color:var(--accent)}
+.sess{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px}
+.sess a{text-decoration:none;padding:2px 8px;border-radius:999px;background:var(--accent-soft)}
+.one{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:8px 12px;margin:12px 0;font-weight:600}
+.story p{margin:.6em 0}.story ul,.story ol{margin:.4em 0 .6em;padding-left:1.3em}.story li{margin:.2em 0}
+.mine{color:var(--muted);font-size:.9em}
+
+.story{margin:26px 0}
+.story h3{font-size:1.2rem;border-top:2px solid var(--line);padding-top:12px}
+.story .n{color:var(--muted);font-weight:500;margin-right:6px}
+.story p{margin:.7em 0}
+.defn{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0}
+.defn small{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--fac);margin-bottom:2px}
+.hk{color:var(--hook);margin:.8em 0}
+.mine{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--hook);border:1px dashed var(--hook);border-radius:999px;padding:0 6px;margin-right:4px;white-space:nowrap}
+.story ul,.story ol{margin:.4em 0;padding-left:1.3em}
+.story li{margin:.2em 0}
+.idx3{columns:3;column-gap:20px;list-style:none;padding:0;margin:8px 0}.idx3 li{break-inside:avoid;margin:4px 0;font-size:14px}.idx3 small{color:var(--muted)}@media(max-width:520px){.idx3{columns:2;column-gap:12px}}.bookidx{columns:3;column-gap:28px;margin:8px 0}.bookidx .grp{break-inside:avoid;margin:0 0 14px}.bookidx .L{font-size:20px;font-weight:700;color:var(--accent,#3b82f6);border-bottom:1px solid var(--line,#8884);margin:0 0 4px;padding-bottom:2px}.bookidx ul{list-style:none;padding:0;margin:0}.bookidx li{margin:3px 0;font-size:14px;line-height:1.35}.bookidx li a{margin-left:4px;font-size:12.5px}@media(max-width:820px){.bookidx{columns:2}}@media(max-width:420px){.bookidx{columns:1}}
+/* ---- collapsible left sidebar ---- */
+.side{position:fixed;top:0;left:0;bottom:0;width:290px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);
+  z-index:20;padding:10px 12px 40px;transition:transform .2s ease;font-size:14px;line-height:1.35}
+html.side-closed .side{transform:translateX(-100%)}
+.side .sh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;position:sticky;top:-10px;background:var(--card);padding:6px 0}
+.side .sh b{font-size:15px}
+.side button,.menubtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 9px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{margin:0}
+.side a{display:block;text-decoration:none;color:var(--ink);padding:4px 6px;border-radius:6px}
+.side a:hover{background:var(--accent-soft)}
+.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side .g>a{font-weight:700;margin-top:8px}
+.side .s a{padding-left:16px;color:var(--muted)}
+.side .s a.on{color:var(--accent)}
+.side .n{color:var(--muted);font-size:12px;margin-right:4px}
+.side .letters{display:flex;flex-wrap:wrap;gap:2px;padding:2px 6px 0 16px}
+.side .letters a{display:inline-block;padding:2px 6px;font-size:13px;color:var(--accent)}
+.side details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.side summary{cursor:pointer;font-weight:700;padding:4px 6px}
+.side .here{font-weight:700;color:var(--accent)}
+.menubtn{margin-right:2px}
+@media (min-width:1000px){html:not(.side-closed) .shift{margin-left:290px}}
+.shift{transition:margin-left .2s ease}
+@media (max-width:999px){.side{box-shadow:4px 0 18px rgba(0,0,0,.25)}}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0}
+.tiles2 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tiles2 a:hover{border-color:var(--accent)}
+.tiles2 b{color:var(--accent)}
+.tiles2 .tt{font-size:17px;line-height:1.35}
+.tiles2 small{color:var(--muted);display:block;margin-top:6px;line-height:1.45;font-size:14px}
+.simple{font-size:1.08rem;line-height:1.6;margin:10px 0 12px}
+.simple b.k{color:var(--accent)}
+.pic{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.pic b.k{color:var(--spot)}
+.clue{border-left:4px solid var(--hook);background:var(--hook-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.clue b.k{color:var(--hook)}
+.trap{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.trap b.k{color:var(--tip)}
+.remember{background:#10324a;color:#fff;border:1px solid #2a5a7c;border-radius:10px;padding:11px 14px;margin:14px 0 4px;font-size:1.02rem}
+.remember b{color:#9fd3ff}
+.remember .mine{color:#fff;border-color:#fff;opacity:.75}
+.tipx{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.tipx b.k{color:var(--fac)}
+.take{background:var(--spot-soft);border-radius:10px;padding:8px 14px}
+.take li{margin:.35em 0}
+.spotter td:first-child{width:45%}
+.revsrc{font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;text-decoration:none;color:var(--muted);vertical-align:middle}
+.rv2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.box h4{margin:4px 0 6px;font-size:.98rem}
+.fx{font-family:ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+.qa{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;margin:8px 0}
+.qa .q{margin:0 0 4px} .qa .q b{color:var(--accent)} .qa .a{margin:0} .qa .a>b:first-child{color:#2e7d4f}
+.ladder{list-style:none;counter-reset:none;padding:0;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.ladder li{padding:6px 12px;border-top:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.ladder li:first-child{border-top:0}
+.rc dl{display:grid;grid-template-columns:78px 1fr;gap:4px 10px;margin:4px 0 6px;font-size:14px}
+.rc dt{font-weight:600;color:var(--muted)} .rc dd{margin:0}
+.fxi{font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+.rev h2{margin-top:34px}
+@media(max-width:640px){table.gt,table.gt tbody,table.gt tr,table.gt td{display:block;width:auto}table.gt tr:first-child{display:none}table.gt tr{border-bottom:1px solid var(--line);padding:4px 0}table.gt td{border:0;padding:3px 10px}table.gt td.mg{margin-top:10px;border-radius:6px}}
+td.mg{background:var(--accent-soft);font-weight:600;white-space:normal} td.mg small{display:block;font-weight:400;color:var(--muted)}
+@media (max-width:520px){nav.bar{gap:4px;padding:6px 10px;flex-wrap:nowrap}nav.bar a,nav.bar span.dis{padding:4px 7px;font-size:13px}.themebtn{padding:2px 6px}}
+
+/* ---- charts and learning aids ---- */
+.fig{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+svg.ch{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+svg.ch text{fill:var(--ink);font-family:inherit}
+svg.ch .tick{font-size:10px;fill:var(--muted)} svg.ch .val{font-size:10px} svg.ch .val2{font-size:9px;fill:var(--tip)}
+svg.ch .lab{font-size:11px;font-weight:600} svg.ch .pv{font-size:10px;fill:#fff;font-weight:700} svg.ch .aval{font-size:12px;font-weight:700;fill:var(--accent)}
+svg.ch .rv{font-size:10px;font-weight:700;fill:var(--tip)}
+svg.ch .ax{stroke:var(--muted);stroke-width:1} svg.ch .grid{stroke:var(--line);stroke-width:1}
+svg.ch .b1{fill:var(--accent)} svg.ch .b2{fill:var(--fac)} svg.ch .b3{fill:var(--spot)} svg.ch .b4{fill:var(--hook)} svg.ch .b5{fill:var(--tip)} svg.ch .b6{fill:var(--muted)}
+svg.ch .sl{stroke:var(--card);stroke-width:1.5} svg.ch .edge{stroke:var(--card);stroke-width:1}
+svg.ch .ln{stroke:var(--tip);stroke-width:2;fill:none} svg.ch .dot{fill:var(--accent)} svg.ch .dot2{fill:var(--tip)}
+svg.ch .curve{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .area{fill:var(--accent);opacity:.35}
+svg.ch .acc{fill:var(--spot);opacity:.25} svg.ch .rej{fill:var(--tip);opacity:.55}
+svg.ch .mid{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 2} svg.ch .meanl{stroke:var(--tip);stroke-width:1.5;stroke-dasharray:1 2}
+svg.ch .c1{stroke:var(--accent);stroke-width:2;fill:none} svg.ch .c2{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .c3{stroke:var(--tip);stroke-width:2;fill:none}
+svg.ch .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5} svg.ch .med{stroke:var(--tip);stroke-width:2.5} svg.ch .wh{stroke:var(--ink);stroke-width:1.5}
+svg.ch .frame{fill:none;stroke:var(--muted)} svg.ch .va{fill:var(--accent);opacity:.3;stroke:var(--accent)} svg.ch .vb{fill:var(--fac);opacity:.3;stroke:var(--fac)}
+.family{border:2px solid var(--accent);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.family>.lbl{color:var(--accent)} .family .not{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:15px}
+.family .not b{color:var(--tip)}
+.decide{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.decide .lbl{color:var(--spot)} .decide ol{margin:.3em 0;padding-left:1.4em} .decide li{margin:.25em 0}
+.look td:first-child{font-weight:600} .look th{background:var(--tip-soft)}
+.tmpl{border:1.5px dashed var(--fac);border-radius:8px;padding:9px 12px;margin:12px 0;background:var(--fac-soft)}
+.tmpl .lbl{color:var(--fac)} .tmpl ol{margin:.3em 0;padding-left:1.4em}
+.lesson{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.lesson b.k{color:var(--tip)}
+.job{border:2px solid var(--spot);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--card)}
+.job>.lbl{color:var(--spot)} .job ul,.job ol{margin:.3em 0;padding-left:1.3em} .job li{margin:.25em 0}
+.cue{border:2px dashed var(--tip);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--tip-soft)}
+.cue>.lbl{color:var(--tip)} .cue ul{margin:.3em 0;padding-left:1.3em} .cue li{margin:.25em 0}
+.cuegrid{display:grid;grid-template-columns:8.2em 1fr;gap:.35em .8em;margin:.4em 0 0}
+.cuegrid dt{font-weight:700;color:var(--tip)} .cuegrid dd{margin:0}
+.cuegrid ul{margin:0;padding-left:1.2em}
+@media(max-width:600px){.cuegrid{grid-template-columns:1fr} .cuegrid dd{margin-bottom:.5em}}
+.say{font-style:italic;color:var(--muted)}
+@media print{.side,.menubtn{display:none}.shift{margin-left:0!important}header.top{position:static}.ex details{display:block}.ex details>*{display:block}}
+</style><script>
+(function(){
+ try{var t=localStorage.getItem('notes-theme'); if(t) document.documentElement.setAttribute('data-theme',t);}catch(e){}
+ window.toggleTheme=function(){
+   var cur=document.documentElement.getAttribute('data-theme');
+   var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+   var next=(cur?cur==='dark':dark)?'light':'dark';
+   document.documentElement.setAttribute('data-theme',next);
+   try{localStorage.setItem('notes-theme',next);}catch(e){}
+ };
+ window.openAll=function(open){document.querySelectorAll('main details').forEach(function(d){d.open=open;});};
+ var narrow=window.innerWidth<1000, st=null;
+ try{st=localStorage.getItem('notes-side');}catch(e){}
+ if(narrow||st==='closed') document.documentElement.classList.add('side-closed');
+ window.toggleSide=function(){
+   var c=document.documentElement.classList.toggle('side-closed');
+   if(window.innerWidth>=1000){try{localStorage.setItem('notes-side',c?'closed':'open');}catch(e){}}
+ };
+ document.addEventListener('DOMContentLoaded',function(){
+   var side=document.querySelector('.side'); if(!side) return;
+   side.addEventListener('click',function(e){ if(e.target.closest('a')&&window.innerWidth<1000) document.documentElement.classList.add('side-closed'); });
+   var links=[].slice.call(side.querySelectorAll('a[href^="#"]'));
+   var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+   function mark(){
+     var y=window.scrollY+90, cur=-1;
+     for(var i=0;i<targets.length;i++){ if(targets[i]&&targets[i].getBoundingClientRect().top+window.scrollY<=y) cur=i; }
+     links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+   }
+   window.addEventListener('scroll',mark,{passive:true}); mark();
+ });
+})();
+</script></head>
+<body><aside class="side" aria-label="Contents"><div class="sh"><b>On this page</b><button onclick="toggleSide()" aria-label="Hide contents" title="Hide">«</button></div><ul><li class="g"><a href="#why">Why this topic</a></li><li class="g"><a href="#gA">The communication process</a></li><li class="s"><a href="#m1"><span class="n">8.1</span>What communication is, its functions and process</a></li><li class="s"><a href="#m2"><span class="n">8.2</span>Formal and informal communication; direction of flow</a></li><li class="s"><a href="#m3"><span class="n">8.3</span>Communication networks and the grapevine</a></li><li class="g"><a href="#gB">Channels and barriers</a></li><li class="s"><a href="#m4"><span class="n">8.4</span>Oral, written and non-verbal communication; channel richness</a></li><li class="s"><a href="#m5"><span class="n">8.5</span>Barriers to effective communication and how to overcome them</a></li><li class="g"><a href="#gC">Case</a></li><li class="s"><a href="#m6"><span class="n">8.6</span>Case: using social media to your advantage</a></li><li class="g"><a href="#take">Key takeaways</a></li></ul><details><summary>All sessions</summary><ul><li><a href="index.html"><span class="n"></span>Home: index and exams</a></li><li><a href="t01.html"><span class="n">T1</span>Managers, organisational behaviour and HRM</a></li><li><a href="t02.html"><span class="n">T2</span>Diversity, attitudes and job satisfaction</a></li><li><a href="t03.html"><span class="n">T3</span>Personality and values</a></li><li><a href="t04.html"><span class="n">T4</span>Perception and decision making</a></li><li><a href="t05.html"><span class="n">T5</span>Emotions and moods</a></li><li><a href="t06.html"><span class="n">T6</span>Motivation</a></li><li><a href="t07.html"><span class="n">T7</span>Groups and teams</a></li><li><a href="t08.html" class="here"><span class="n">T8</span>Communication</a></li><li><a href="t09.html"><span class="n">T9</span>Leadership</a></li><li><a href="t10.html"><span class="n">T10</span>Organisation structure</a></li><li><a href="t11.html"><span class="n">T11</span>Organisational culture</a></li><li><a href="t12.html"><span class="n">T12</span>Organisational change</a></li><li><a href="t13.html"><span class="n">T13</span>Recruitment and selection</a></li><li><a href="t14.html"><span class="n">T14</span>Compensation</a></li><li><a href="t15.html"><span class="n">T15</span>Performance appraisal and management</a></li><li><a href="quick-revision.html"><span class="n"></span>Quick revision</a></li><li><a href="appendix.html"><span class="n">A</span>Appendix: symbols</a></li></ul></details></aside><header class="top shift"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="t07.html">← T7</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><span class="sp"></span><a href="t09.html">T9 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header>
+<main class="wrap shift">
+<p class="sub">Topic-wise study notes</p><h1>Communication</h1><dl class="meta"><dt>Handout</dt><dd>Session 10: Communication</dd><dt>Textbook</dt><dd>T1 Ch 12</dd><dt>Class material</dt><dd>Lecture 10 slides, case on social media</dd></dl><h2 id="why">Why this topic</h2><p class="simple"><b class="k">In simple words:</b> Every other topic depends on information moving between people. Poor communication is the commonest cause of misunderstanding, rumours and failed coordination.</p><p class="src">Questions this topic answers:</p><ul><li>What is communication and what does it do?</li><li>How does information flow in an organisation?</li><li>Which channels fit which message?</li><li>What gets in the way, and how is it overcome?</li></ul><h2 id="gA">The communication process</h2><section class="story" id="m1"><h3><span class="n">8.1</span>What communication is, its functions and process</h3><p class="simple"><b class="k">In simple words:</b> Communication happens only when meaning is both <b>transferred</b> and <b>understood</b>. It flows from a sender who encodes a message, through a channel, to a receiver who decodes it — and isn't complete until feedback confirms the meaning landed. Noise can break any step.</p><div class="defn"><small>Exam definition</small><b>Communication</b>: the transfer and understanding of meaning. It includes <b>interpersonal communication</b> (between two or more people) and <b>organisational communication</b> (all the patterns, networks and systems of communication within an organisation).</div><div class="tbl"><table><tr><th>Function of communication</th><th>Example</th></tr><tr><td><b>Control</b> member behaviour</td><td>Policies, hierarchy, job instructions</td></tr><tr><td><b>Motivation</b> — clarify what to do, how well, how to improve</td><td>Goals, feedback, recognition</td></tr><tr><td><b>Emotional expression</b></td><td>Sharing frustrations and satisfaction</td></tr><tr><td><b>Information</b> for decisions</td><td>Data and options to choose from</td></tr></table></div><div class="flow"><div>Sender</div><span>→</span><div>Encoding</div><span>→</span><div>Message</div><span>→</span><div>Channel</div><span>→</span><div>Decoding</div><span>→</span><div>Receiver</div><span>→</span><div>Feedback</div></div><div class="tbl"><table><tr><th>Element</th><th>Meaning</th></tr><tr><td>Message</td><td>The purpose to be conveyed</td></tr><tr><td>Encoding</td><td>Converting the message into symbols</td></tr><tr><td>Channel</td><td>The medium the message travels along</td></tr><tr><td>Decoding</td><td>Retranslating the sender's message</td></tr><tr><td>Feedback</td><td>The check on how well the message was understood</td></tr><tr><td>Noise</td><td>Any disturbance that interferes with transmission, receipt or feedback (perceptual problems, overload, semantics, cultural differences)</td></tr></table></div><div class="cue"><span class="lbl">🧠 Memory cue · functions and process of communication <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd>Sending a <b>parcel</b>: you pack it (encode), choose the courier (channel), the receiver unpacks it (decode) and calls to say it arrived intact (feedback); rain and bumpy roads on the way are noise. Why send parcels at all? To control, motivate, express feelings and inform.</dd><dt>🔤 Initials</dt><dd>Functions <b>C-M-E-I</b> — “<b>C</b>lear <b>M</b>essages <b>E</b>nable <b>I</b>nsight”. Process <b>S-E-M-C-D-R-F</b> — “<b>S</b>ome <b>E</b>xperts <b>M</b>ake <b>C</b>lear <b>D</b>ecisions <b>R</b>eally <b>F</b>ast”.</dd><dt>📌 Item by item</dt><dd><ul><li><b>Functions</b>: <b>C</b>ontrol · <b>M</b>otivation · <b>E</b>motional expression · <b>I</b>nformation</li><li><b>Process</b>: <b>S</b>ender → <b>E</b>ncode → <b>M</b>essage → <b>C</b>hannel → <b>D</b>ecode → <b>R</b>eceiver → <b>F</b>eedback</li><li><b>Noise</b> can enter at every step</li></ul></dd><dt>🧪 Example</dt><dd>The DM writes “scope frozen from Friday” (encode) on Slack (channel); the offshore lead reads it as “no new stories” but still accepts bug fixes (decode); without a reply confirming the meaning (feedback), the misunderstanding surfaces only at the release.</dd></dl></div><div class="remember"><b>Remember:</b> Communication = transfer <b>and</b> understanding. Functions: control, motivation, emotional expression, information. Process: sender → encode → channel → decode → receiver → feedback (noise everywhere).</div></section><section class="story" id="m2"><h3><span class="n">8.2</span>Formal and informal communication; direction of flow</h3><p class="simple"><b class="k">In simple words:</b> Formal communication follows the organisation's official lines; informal communication doesn't. Messages flow down (manager to staff), up (staff to manager), sideways (same level) and diagonally (across levels and functions).</p><div class="defn"><small>Exam definition</small><b>Formal communication</b>: takes place within prescribed organisational work arrangements. <b>Informal communication</b>: not defined by the structural hierarchy; it lets employees satisfy their need for social interaction and can improve performance by creating faster, more efficient alternative channels.</div><div class="tbl"><table><tr><th>Direction</th><th>Meaning</th><th>Examples</th></tr><tr><td><b>Downward</b></td><td>Manager to employees</td><td>Goals, instructions, policy changes, feedback; town hall meetings</td></tr><tr><td><b>Upward</b></td><td>Employees to managers</td><td>Performance and status reports, suggestion boxes, attitude surveys, grievance procedures, one-to-ones; field sales passing on customer demand</td></tr><tr><td><b>Lateral</b></td><td>Among employees at the same level</td><td>Cross-functional teams; managers of two departments coordinating</td></tr><tr><td><b>Diagonal</b></td><td>Across work areas <b>and</b> levels</td><td>A credit analyst writing directly to a regional marketing manager about a customer's problem</td></tr></table></div><p><b>Management by walking around (MBWA)</b>: managers move around the workplace to hear employees directly — an informal upward channel.</p><div class="cue"><span class="lbl">🧠 Memory cue · four directions of flow <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd>A <b>building's elevators and corridors</b>: the lift goes down (instructions) and up (reports), the corridor runs sideways on one floor (peers), and a staircase cuts across floors and wings (diagonal).</dd><dt>🔤 Initials</dt><dd><b>D-U-L-D</b> — “<b>D</b>own, <b>U</b>p, <b>L</b>ateral, <b>D</b>iagonal”: two vertical, one flat, one slanted.</dd><dt>📌 Item by item</dt><dd><ul><li><b>Downward</b> = manager → team (goals, policy, feedback)</li><li><b>Upward</b> = team → manager (status, suggestions, grievances, MBWA)</li><li><b>Lateral</b> = same level (peer leads coordinating)</li><li><b>Diagonal</b> = across levels <b>and</b> functions (a tester writing directly to the client's product head)</li></ul></dd><dt>🧪 Example</dt><dd>Release week: the DM sends the cutover plan (down); engineers report blockers (up); test and data leads sync daily (lateral); a developer emails the bank's risk head directly about a data rule (diagonal).</dd></dl></div><div class="remember"><b>Remember:</b> Formal vs informal. Down, up, lateral, diagonal.</div></section><section class="story" id="m3"><h3><span class="n">8.3</span>Communication networks and the grapevine</h3><p class="simple"><b class="k">In simple words:</b> How messages are routed shapes speed, accuracy, who becomes leader and how satisfied members are. Alongside the official routes runs the grapevine — fast, partly accurate and impossible to kill, so it has to be managed.</p><div class="tbl"><table><tr><th>Criterion</th><th>Chain</th><th>Wheel</th><th>All-channel</th></tr><tr><td>Structure</td><td>Formal chain of command, up and down</td><td>Strong central leader communicates with each member</td><td>Everyone communicates freely with everyone (e.g. self-managed team)</td></tr><tr><td>Speed</td><td>Moderate</td><td>Fast</td><td>Fast</td></tr><tr><td>Accuracy</td><td>High</td><td>High</td><td>Moderate</td></tr><tr><td>Emergence of a leader</td><td>Moderate</td><td>High</td><td>None</td></tr><tr><td>Member satisfaction</td><td>Moderate</td><td>Low</td><td>High</td></tr></table></div><p>No single network is best: choose by the goal — speed, accuracy, a clear leader or member satisfaction.</p><div class="defn"><small>Exam definition</small><b>Grapevine</b>: an organisation's informal communication network. Rumours flourish where a situation is <b>important</b> to people, there is <b>ambiguity</b>, and conditions arouse <b>anxiety</b> (restructuring, leadership change, layoffs).</div><div class="tbl"><table><tr><th>Managing the grapevine</th><th></th></tr><tr><td>Analyse it</td><td>What information is passing, how it flows, who the key conduits are</td></tr><tr><td>Reduce its negative effects</td><td>Communicate openly, fully and honestly — especially when employees may not like the decision; remove ambiguity early</td></tr></table></div><div class="job"><span class="lbl">🧭 On the job · when a re-org rumour hits your team</span><ul><li>Say what you know, what you don't, and when you will know more — the same day.</li><li>Repeat the message in stand-up, one-to-ones and writing; silence is filled by the grapevine.</li><li>Identify the informal hubs (respected seniors) and brief them early.</li></ul></div><div class="cue"><span class="lbl">🧠 Memory cue · communication networks and the grapevine <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd>Three <b>phone trees</b>: a chain (A calls B calls C), a wheel (the hub calls everyone), a group chat (all-channel). The <b>grapevine</b> is the canteen whisper that spreads when news is big, unclear and scary.</dd><dt>🔤 Initials</dt><dd>Networks: <b>Chain = Correct</b> · <b>Wheel = Winner emerges</b> (fast, leader, low satisfaction) · <b>All-channel = All happy</b> (fast, no leader). Grapevine <b>I-A-A</b> — “<b>I</b>mportant, <b>A</b>mbiguous, <b>A</b>nxious”.</dd><dt>📌 Item by item</dt><dd><ul><li><b>Chain</b> = moderate speed, high accuracy</li><li><b>Wheel</b> = fast, accurate, clear leader, low satisfaction</li><li><b>All-channel</b> = fast, less accurate, no leader, high satisfaction</li><li><b>Grapevine</b> thrives when news is <b>I</b>mportant, <b>A</b>mbiguous, <b>A</b>nxiety-making — manage by openness</li></ul></dd><dt>🧪 Example</dt><dd>Incident call run by one commander (wheel) — fast and clear, but people feel unheard; a squad's Slack channel (all-channel) — everyone happy, slower to converge; a re-org rumour on the floor (grapevine) — kill it with an honest same-day update.</dd></dl></div><div class="remember"><b>Remember:</b> Wheel = fast, accurate, leader emerges, low satisfaction. All-channel = fast, high satisfaction, no leader. Chain = accurate. Grapevine: important + ambiguous + anxious → rumours; manage by openness.</div></section><p class="simple"><b class="k">Link:</b> Information has to travel in some form, so the choice of channel decides how well it arrives.</p><h2 id="gB">Channels and barriers</h2><section class="story" id="m4"><h3><span class="n">8.4</span>Oral, written and non-verbal communication; channel richness</h3><p class="simple"><b class="k">In simple words:</b> We communicate by speaking, writing and through body language. Rich channels (face-to-face) carry many cues at once and suit complex, sensitive messages; lean channels (memos, bulletins) suit routine ones.</p><div class="tbl"><table><tr><th>Mode</th><th>Examples</th><th>Notes</th></tr><tr><td><b>Oral</b></td><td>Meetings, speeches, one-to-ones, videoconferencing, telephone, the grapevine</td><td>Fast, immediate feedback; distortion over many relays</td></tr><tr><td><b>Written</b></td><td>Letters, e-mail, PowerPoint, instant and text messaging, social media</td><td>Tangible, verifiable, considered; slower, no immediate feedback</td></tr><tr><td><b>Non-verbal</b></td><td>Body movements, intonation and emphasis, facial expressions, physical distance</td><td>Conveys status, engagement, emotion; proper distance depends on culture</td></tr></table></div><div class="defn"><small>Exam definition</small><b>Channel richness</b>: the amount of information that can be transmitted during a communication episode. From richest to leanest: face-to-face and video conference → live speech, telephone → online discussion, voicemail → pre-recorded speech, e-mail newsletters → formal reports, bulletins, memos. Choose rich channels for non-routine, ambiguous messages; lean channels for routine, clear ones.</div><div class="job"><span class="lbl">🧭 On the job · picking the channel</span><ul><li>Bad news, performance concerns, re-orgs, conflict: face-to-face or video, never e-mail first.</li><li>Decisions and commitments: confirm in writing after the conversation.</li><li>Status updates: lean, structured written format; keep meetings for decisions.</li></ul></div><div class="cue"><span class="lbl">🧠 Memory cue · communication modes and channel richness <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd><b>Delivering news to a friend</b>: say it in person (oral), send a letter (written), or let your face say it (non-verbal). The worse the news, the richer the channel you need — you don't break bad news by sticky note.</dd><dt>🔤 Initials</dt><dd>Modes <b>O-W-N</b> — “<b>O</b>ral, <b>W</b>ritten, <b>N</b>on-verbal”. Richness: <b>Face → Phone → Online → Memo</b> (rich to lean).</dd><dt>📌 Item by item</dt><dd><ul><li><b>Oral</b> = fast, instant feedback, distorts over relays</li><li><b>Written</b> = verifiable, slower, no instant feedback</li><li><b>Non-verbal</b> = body, tone, distance — shows emotion and status</li><li><b>Rich</b> channels (face-to-face, video) for complex, sensitive messages; <b>lean</b> (memo, bulletin) for routine</li></ul></dd><dt>🧪 Example</dt><dd>Telling a lead he is being moved off the programme: video call first (rich), then a written confirmation of the facts (lean). The reverse order feels brutal.</dd></dl></div><div class="remember"><b>Remember:</b> Rich (face-to-face) for complex and sensitive; lean (memo) for routine.</div></section><section class="story" id="m5"><h3><span class="n">8.5</span>Barriers to effective communication and how to overcome them</h3><p class="simple"><b class="k">In simple words:</b> Messages fail because people are flooded, information is massaged on the way up, people hear what they expect, emotions colour the message, words mean different things, people stay silent, or they fear speaking at all.</p><div class="family"><span class="lbl">Family · barriers to communication</span><p>Two cognitive barriers managers must know first: information overload and filtering.</p><div class="tbl"><table><tr><th>Barrier</th><th>Meaning</th><th>Delivery example</th></tr><tr><td><b>Information overload</b></td><td>Information exceeds processing capacity → people ignore, pass over, forget or stop communicating</td><td>400 unread e-mails after a week's leave</td></tr><tr><td><b>Filtering</b></td><td>Deliberate manipulation of information to make it look more favourable to the receiver; grows with vertical levels and with fear-based culture</td><td>Watermelon status: green on the outside, red inside</td></tr><tr><td><b>Selective perception</b></td><td>Receivers interpret by their interests, background, experience, attitudes</td><td>Client hears “on track”, team meant “on track if scope is frozen”</td></tr><tr><td><b>Emotions</b></td><td>Receiver's mood at the time shapes interpretation</td><td>Asking for leave when the manager is angry</td></tr><tr><td><b>Language</b></td><td>Words mean different things to different people; jargon; second-language speakers</td><td>“Done” means coded to one person, deployed to another</td></tr><tr><td><b>Silence</b></td><td>Absence of information because people fear being belittled or ignored for divergent views</td><td>Nobody mentions the risk in the steering committee</td></tr><tr><td><b>Communication apprehension</b></td><td>Undue tension and anxiety about oral, written or both kinds of communication</td><td>Robert Murphy, tongue-tied (10.4)</td></tr></table></div></div><div class="tbl"><table><tr><th>Overcoming the barriers</th><th>How</th></tr><tr><td>Use feedback</td><td>Ask questions; ask the receiver to restate the message in his own words</td></tr><tr><td>Simplify language</td><td>Tailor the words to the audience</td></tr><tr><td><b>Listen actively</b></td><td>Show empathy; make eye contact; nod and use appropriate expressions; avoid distracting gestures; ask questions; paraphrase; don't interrupt; don't over-talk; switch smoothly between speaker and listener</td></tr><tr><td>Constrain emotions</td><td>Calm down and get emotions under control before communicating</td></tr><tr><td>Watch non-verbal cues</td><td>Make actions align with and reinforce words</td></tr></table></div><p><b>Listening tips (Lisa Giruzzi)</b>: people listen through their own assessments, opinions and expectations. Everyone tunes to “WIIFM — what's in it for me?” → say “what this means for you is…”. People listen for agreement → frame views as opinion (“the way I see it…”). People listen for right/wrong → acknowledge “there are many ways; we'll do Y for three months, then review.” Don't assume — ask.</p><div class="job"><span class="lbl">🧭 On the job · stopping filtering in your programme</span><ul><li>Reward the messenger: thank people publicly for raising red early.</li><li>Use objective indicators (burn-up, defect trend) alongside RAG status so filtering is visible.</li><li>Fewer layers between the team and decision makers: invite engineers to the occasional steering meeting.</li></ul></div><div class="cue"><span class="lbl">🧠 Memory cue · seven communication barriers and five fixes <span class="mine">study aid</span></span><dl class="cuegrid"><dt>🖼 Picture</dt><dd>A <b>bad phone line</b>: too many calls at once (overload), the operator edits what you said (filtering), the listener hears what he expects (selective perception), he is angry (emotions), you speak different dialects (language), nobody speaks (silence), you are too nervous to dial (apprehension).</dd><dt>🔤 Initials</dt><dd>Barriers <b>O-F-S-E-L-S-A</b> — “<b>O</b>ften <b>F</b>riends <b>S</b>imply <b>E</b>xpect <b>L</b>ess <b>S</b>poken <b>A</b>loud”. Fixes <b>F-S-L-C-N</b> — “<b>F</b>eedback, <b>S</b>imple words, <b>L</b>isten, <b>C</b>alm, <b>N</b>on-verbals”.</dd><dt>📌 Item by item</dt><dd><ul><li><b>O</b>verload · <b>F</b>iltering · <b>S</b>elective perception · <b>E</b>motions</li><li><b>L</b>anguage · <b>S</b>ilence · <b>A</b>pprehension</li><li>Fixes: <b>F</b>eedback (restate) · <b>S</b>implify language · <b>L</b>isten actively · <b>C</b>onstrain emotions · <b>N</b>on-verbals aligned with words</li></ul></dd><dt>🧪 Example</dt><dd>A “green” status report that hides a slipping data fix (filtering), read by a client who hears only “on track” (selective perception). Fix: ask the lead to restate the real risk in one sentence (feedback) and show the defect trend chart alongside the colour.</dd></dl></div><div class="remember"><b>Remember:</b> Barriers: overload, filtering, selective perception, emotions, language, silence, apprehension. Fixes: feedback, simple language, active listening, calm, aligned non-verbals.</div></section><h2 id="gC">Case</h2><section class="story" id="m6"><h3><span class="n">8.6</span>Case: using social media to your advantage</h3><div class="ex"><span class="lbl">✍️ Case · identify the concepts</span><p>Only three in ten Fortune 500 CEOs had any presence on national social media; executives fear losing control of the message. Yet social media keeps employees connected, surfaces trends (the WEF's COO uses LinkedIn and Facebook feedback; Cisco's CTO tested presentations on a social audience). Advice: define the brand you want to express; start on internal corporate networks; build audience slowly. Drawbacks: hard to control (a Microsoft-hired blogger promoted himself), leaks of intellectual capital, and neglected pages signal disengagement. (1) Do organisations need a social media presence? (2) What features would you look for, and what information would you keep off it?</p><details><summary>Show solution</summary><div class="ans"><p><b>Identification</b></p><ul><li>Benefits = brand awareness, customer engagement, market research, employee communication, speed</li><li>Risks = confidential leaks, negative publicity, misinformation, loss of control</li><li>Barrier link = filtering and selective perception multiplied at scale</li></ul><p><b>Write-up:</b> (1) Yes — avoiding it doesn't stop others talking about you; manage it with chosen platforms, a clear policy, trained employees and active monitoring, and skip platforms that don't fit objectives or carry unacceptable risk. (2) Look for security and privacy, the right target audience, ease of use, interactivity, reach, analytics and cost-effectiveness. Keep off: confidential strategy (M&amp;A, expansion), unpublished financials, personal data, trade secrets and IP, unverified claims, offensive or discriminatory content.</p></div></details></div><div class="remember"><b>Remember:</b> Social media: be present, with policy, training and monitoring; never post confidential, personal or unverified material.</div></section><h2 id="take">Key takeaways</h2><div class="take"><ul><li><b>Communication</b> = transfer and understanding of meaning. Functions: control, motivation, emotional expression, information.</li><li><b>Flows</b>: downward, upward, lateral. Formal and informal. The grapevine is fast and partly accurate.</li><li><b>Channels</b> differ in richness. Barriers (filtering, selective perception, emotions, language) are overcome by feedback, simple language and active listening.</li></ul></div>
+<footer>Managing People and Organisations · topic-wise study notes<br><a href="#" onclick="openAll(true);return false">Open all solutions</a> · <a href="#" onclick="openAll(false);return false">Close all</a></footer>
+</main>
+<div class="shift"><header class="top" style="position:static;border-top:1px solid var(--line)"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="t07.html">← T7</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><span class="sp"></span><a href="t09.html">T9 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header></div>
+</body></html>

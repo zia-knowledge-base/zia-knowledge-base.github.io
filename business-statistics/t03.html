@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BS S3 Organising and Displaying Data</title>
+<meta name="description" content="Tables, frequency distributions, and which chart to draw for which data.">
+<style>
+:root{
+  --bg:#fbfaf7; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e4e1d8;
+  --accent:#1f5f8b; --accent-soft:#e8f1f8;
+  --fac:#7a4b00; --fac-soft:#fff6e5;
+  --spot:#0f6b4f; --spot-soft:#e8f6f0;
+  --hook:#6b3fa0; --hook-soft:#f3edfb;
+  --tip:#9a2b2b; --tip-soft:#fbecec;
+  --nfc:#555; --nfc-soft:#f1f1ef;
+  --code:#f4f2ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px 48px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.bar{max-width:1600px;margin:0 auto;padding:6px 24px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav.bar a,nav.bar span.dis{font-size:14px;text-decoration:none;padding:5px 9px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);white-space:nowrap}
+nav.bar span.dis{opacity:.4}
+nav.bar .sp{flex:1}
+h1{font-size:1.6rem;line-height:1.25;margin:22px 0 4px}
+h2{font-size:1.25rem;margin:34px 0 10px;padding-top:6px;border-top:2px solid var(--line)}
+h3{font-size:1.1rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 12px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.meta dt{font-weight:600;color:var(--muted);float:left;clear:left;width:118px}
+.meta dd{margin:0 0 4px 124px}
+@media (max-width:520px){.meta dt{float:none;width:auto}.meta dd{margin:0 0 6px 0}}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.toc a{font-size:13px;text-decoration:none;padding:4px 9px;border-radius:999px;background:var(--accent-soft)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:0}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.gloss b{display:block;color:var(--accent)}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.concept h3 .n{color:var(--muted);font-weight:500;margin-right:6px}
+.blk{border-radius:8px;padding:10px 12px;margin:10px 0}
+.lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+.lbl em{text-transform:none;font-weight:500;letter-spacing:0}
+.plain{background:var(--accent-soft)} .plain .lbl{color:var(--accent)}
+.fac{background:var(--fac-soft);border-left:4px solid var(--fac)} .fac .lbl{color:var(--fac)}
+.spot{background:var(--spot-soft)} .spot .lbl{color:var(--spot)}
+.hook{background:var(--hook-soft);border:1px dashed var(--hook)} .hook .lbl{color:var(--hook)}
+.tips{background:var(--tip-soft)} .tips .lbl{color:var(--tip)}
+.nfc{background:var(--nfc-soft);border:1.5px dashed var(--nfc);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.nfc .lbl{color:var(--nfc)}
+.nfc.check{border-color:var(--tip)} .nfc.check .lbl{color:var(--tip)}
+.blk p,.nfc p{margin:.3em 0}
+.blk ul,.nfc ul{margin:.2em 0;padding-left:1.2em}
+.blk li,.nfc li{margin:.15em 0}
+blockquote{margin:.3em 0;font-style:italic}
+.ex{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.ex .lbl{color:var(--ink)}
+.ex details{margin-top:6px}
+.ex summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+.ex .ans{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.src{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.tbl{overflow-x:auto}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.tag.no{background:var(--tip-soft);color:var(--tip)}
+.tag.ok{background:var(--spot-soft);color:var(--spot)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h3 a{text-decoration:none}
+code,.mono{background:var(--code);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:6px 10px;border-radius:6px;display:inline-block;margin:4px 0}
+footer{margin-top:30px;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin:8px 0}
+.legend span{padding:2px 8px;border-radius:6px}
+.themebtn{cursor:pointer;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+
+.overview{background:var(--accent-soft);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;margin:16px 0}
+.overview .lbl{color:var(--accent)}
+.overview p{margin:.4em 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;text-align:center}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+.flow.col>div{text-align:left}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.diag .cap{font-size:12px;color:var(--muted);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.tiles div{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.tiles b{display:block;color:var(--accent)}
+.orbit{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto auto auto;gap:6px;align-items:center;text-align:center;margin:8px 0}
+.orbit div{background:var(--accent-soft);border-radius:8px;padding:8px;font-size:14px}
+.orbit .mid{background:var(--fac-soft);border:2px solid var(--fac);font-weight:700;grid-column:2;grid-row:2}
+.orbit .t{grid-column:2;grid-row:1}.orbit .l{grid-column:1;grid-row:2}.orbit .r{grid-column:3;grid-row:2}.orbit .b{grid-column:2;grid-row:3}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px}
+.qa b{color:var(--accent)}
+.sess{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px}
+.sess a{text-decoration:none;padding:2px 8px;border-radius:999px;background:var(--accent-soft)}
+.one{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:8px 12px;margin:12px 0;font-weight:600}
+.story p{margin:.6em 0}.story ul,.story ol{margin:.4em 0 .6em;padding-left:1.3em}.story li{margin:.2em 0}
+.mine{color:var(--muted);font-size:.9em}
+.say{color:var(--muted);font-size:.82em;font-weight:400;font-style:italic}
+
+.story{margin:26px 0}
+.story h3{font-size:1.2rem;border-top:2px solid var(--line);padding-top:12px}
+.story .n{color:var(--muted);font-weight:500;margin-right:6px}
+.story p{margin:.7em 0}
+.defn{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0}
+.defn small{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--fac);margin-bottom:2px}
+.hk{color:var(--hook);margin:.8em 0}
+.mine{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--hook);border:1px dashed var(--hook);border-radius:999px;padding:0 6px;margin-right:4px;white-space:nowrap}
+.story ul,.story ol{margin:.4em 0;padding-left:1.3em}
+.story li{margin:.2em 0}
+.idx3{columns:3;column-gap:20px;list-style:none;padding:0;margin:8px 0}.idx3 li{break-inside:avoid;margin:4px 0;font-size:14px}.idx3 small{color:var(--muted)}@media(max-width:520px){.idx3{columns:2;column-gap:12px}}.bookidx{columns:3;column-gap:28px;margin:8px 0}.bookidx .grp{break-inside:avoid;margin:0 0 14px}.bookidx .L{font-size:20px;font-weight:700;color:var(--accent,#3b82f6);border-bottom:1px solid var(--line,#8884);margin:0 0 4px;padding-bottom:2px}.bookidx ul{list-style:none;padding:0;margin:0}.bookidx li{margin:3px 0;font-size:14px;line-height:1.35}.bookidx li a{margin-left:4px;font-size:12.5px}@media(max-width:820px){.bookidx{columns:2}}@media(max-width:420px){.bookidx{columns:1}}
+/* ---- collapsible left sidebar ---- */
+.side{position:fixed;top:0;left:0;bottom:0;width:290px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);
+  z-index:20;padding:10px 12px 40px;transition:transform .2s ease;font-size:14px;line-height:1.35}
+html.side-closed .side{transform:translateX(-100%)}
+.side .sh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;position:sticky;top:-10px;background:var(--card);padding:6px 0}
+.side .sh b{font-size:15px}
+.side button,.menubtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 9px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{margin:0}
+.side a{display:block;text-decoration:none;color:var(--ink);padding:4px 6px;border-radius:6px}
+.side a:hover{background:var(--accent-soft)}
+.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side .g>a{font-weight:700;margin-top:8px}
+.side .s a{padding-left:16px;color:var(--muted)}
+.side .s a.on{color:var(--accent)}
+.side .n{color:var(--muted);font-size:12px;margin-right:4px}
+.side .letters{display:flex;flex-wrap:wrap;gap:2px;padding:2px 6px 0 16px}
+.side .letters a{display:inline-block;padding:2px 6px;font-size:13px;color:var(--accent)}
+.side details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.side summary{cursor:pointer;font-weight:700;padding:4px 6px}
+.side .here{font-weight:700;color:var(--accent)}
+.menubtn{margin-right:2px}
+@media (min-width:1000px){html:not(.side-closed) .shift{margin-left:290px}}
+.shift{transition:margin-left .2s ease}
+@media (max-width:999px){.side{box-shadow:4px 0 18px rgba(0,0,0,.25)}}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0}
+.tiles2 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tiles2 a:hover{border-color:var(--accent)}
+.tiles2 b{color:var(--accent)}
+.tiles2 .tt{font-size:17px;line-height:1.35}
+.tiles2 small{color:var(--muted);display:block;margin-top:6px;line-height:1.45;font-size:14px}
+.simple{font-size:1.08rem;line-height:1.6;margin:10px 0 12px}
+.simple b.k{color:var(--accent)}
+.pic{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.pic b.k{color:var(--spot)}
+.clue{border-left:4px solid var(--hook);background:var(--hook-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.clue b.k{color:var(--hook)}
+.trap{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.trap b.k{color:var(--tip)}
+.remember{background:#10324a;color:#fff;border:1px solid #2a5a7c;border-radius:10px;padding:11px 14px;margin:14px 0 4px;font-size:1.02rem}
+.remember b{color:#9fd3ff}
+.remember .mine{color:#fff;border-color:#fff;opacity:.75}
+.tipx{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.tipx b.k{color:var(--fac)}
+.take{background:var(--spot-soft);border-radius:10px;padding:8px 14px}
+.take li{margin:.35em 0}
+.spotter td:first-child{width:45%}
+.revsrc{font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;text-decoration:none;color:var(--muted);vertical-align:middle}
+.rv2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.box h4{margin:4px 0 6px;font-size:.98rem}
+.fxk{font-size:.85em;color:var(--muted);margin:-4px 0 8px 4px}
+.fx{font-family:ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+.qa{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;margin:8px 0}
+.qa .q{margin:0 0 4px} .qa .q b{color:var(--accent)} .qa .a{margin:0} .qa .a>b:first-child{color:#2e7d4f}
+.ladder{list-style:none;counter-reset:none;padding:0;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.ladder li{padding:6px 12px;border-top:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.ladder li:first-child{border-top:0}
+.ladder.pr li{font-family:inherit;font-size:15px;line-height:1.55}
+.ladder.pr{counter-reset:st}.ladder.pr li{counter-increment:st}.ladder.pr li::before{content:counter(st);display:inline-block;min-width:1.5em;margin-right:8px;font-weight:700;color:var(--accent)}
+.rc dl{display:grid;grid-template-columns:78px 1fr;gap:4px 10px;margin:4px 0 6px;font-size:14px}
+.rc dt{font-weight:600;color:var(--muted)} .rc dd{margin:0}
+.fxi{font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+.rev h2{margin-top:34px}
+@media(max-width:640px){table.gt,table.gt tbody,table.gt tr,table.gt td{display:block;width:auto}table.gt tr:first-child{display:none}table.gt tr{border-bottom:1px solid var(--line);padding:4px 0}table.gt td{border:0;padding:3px 10px}table.gt td.mg{margin-top:10px;border-radius:6px}}
+td.mg{background:var(--accent-soft);font-weight:600;white-space:normal} td.mg small{display:block;font-weight:400;color:var(--muted)}
+@media (max-width:520px){nav.bar a.sym{display:none}nav.bar{gap:4px;padding:6px 10px;flex-wrap:nowrap}nav.bar a,nav.bar span.dis{padding:4px 7px;font-size:13px}.themebtn{padding:2px 6px}}
+
+/* ---- charts and learning aids ---- */
+.fig{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+svg.ch{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+svg.ch text{fill:var(--ink);font-family:inherit}
+svg.ch .tick{font-size:10px;fill:var(--muted)} svg.ch .val{font-size:10px} svg.ch .val2{font-size:9px;fill:var(--tip)}
+svg.ch .lab{font-size:11px;font-weight:600} svg.ch .pv{font-size:10px;fill:#fff;font-weight:700} svg.ch .aval{font-size:12px;font-weight:700;fill:var(--accent)}
+svg.ch .rv{font-size:10px;font-weight:700;fill:var(--tip)}
+svg.ch .ax{stroke:var(--muted);stroke-width:1} svg.ch .grid{stroke:var(--line);stroke-width:1}
+svg.ch .b1{fill:var(--accent)} svg.ch .b2{fill:var(--fac)} svg.ch .b3{fill:var(--spot)} svg.ch .b4{fill:var(--hook)} svg.ch .b5{fill:var(--tip)} svg.ch .b6{fill:var(--muted)}
+svg.ch .sl{stroke:var(--card);stroke-width:1.5} svg.ch .edge{stroke:var(--card);stroke-width:1}
+svg.ch .ln{stroke:var(--tip);stroke-width:2;fill:none} svg.ch .dot{fill:var(--accent)} svg.ch .dot2{fill:var(--tip)}
+svg.ch .curve{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .area{fill:var(--accent);opacity:.35}
+svg.ch .acc{fill:var(--spot);opacity:.25} svg.ch .rej{fill:var(--tip);opacity:.55}
+svg.ch .mid{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 2} svg.ch .meanl{stroke:var(--tip);stroke-width:1.5;stroke-dasharray:1 2}
+svg.ch .c1{stroke:var(--accent);stroke-width:2;fill:none} svg.ch .c2{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .c3{stroke:var(--tip);stroke-width:2;fill:none}
+svg.ch .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5} svg.ch .med{stroke:var(--tip);stroke-width:2.5} svg.ch .wh{stroke:var(--ink);stroke-width:1.5}
+svg.ch .frame{fill:none;stroke:var(--muted)} svg.ch .va{fill:var(--accent);opacity:.3;stroke:var(--accent)} svg.ch .vb{fill:var(--fac);opacity:.3;stroke:var(--fac)}
+.family{border:2px solid var(--accent);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.family>.lbl{color:var(--accent)} .family .not{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:15px}
+.family .not b{color:var(--tip)}
+.decide{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.decide .lbl{color:var(--spot)} .decide ol{margin:.3em 0;padding-left:1.4em} .decide li{margin:.25em 0}
+.look td:first-child{font-weight:600} .look th{background:var(--tip-soft)}
+.tmpl{border:1.5px dashed var(--fac);border-radius:8px;padding:9px 12px;margin:12px 0;background:var(--fac-soft)}
+.tmpl .lbl{color:var(--fac)} .tmpl ol{margin:.3em 0;padding-left:1.4em}
+.lesson{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.lesson b.k{color:var(--tip)}
+@media print{.side,.menubtn{display:none}.shift{margin-left:0!important}header.top{position:static}.ex details{display:block}.ex details>*{display:block}}
+
+.tree{overflow-x:auto;padding:6px 0 14px}
+.tree ul{display:flex;justify-content:center;list-style:none;margin:0;padding:18px 0 0;position:relative;width:max-content;min-width:100%}
+.tree li{position:relative;padding:18px 8px 0;text-align:center;list-style:none}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;border-top:2px solid var(--line);width:50%;height:18px}
+.tree li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0}
+.tree li:last-child::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:18px}
+.tree>ul{padding-top:0}
+.nd{font:inherit;cursor:pointer;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:12px;padding:8px 14px 8px;min-width:104px;font-weight:700;position:relative;line-height:1.25}
+.nd small{display:block;font-weight:500;font-size:.74em;color:var(--muted);margin-top:2px}
+.nd::after{content:"i";position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--card);font:700 11px/18px Georgia,serif;text-align:center}
+.nd:hover,.nd.on{box-shadow:0 0 0 3px var(--accent-soft),0 2px 8px rgba(0,0,0,.18);transform:translateY(-1px)}
+.nd.cN{border-color:var(--accent);background:var(--accent-soft)}.nd.cN::after{background:var(--accent)}
+.nd.cO{border-color:var(--spot);background:var(--spot-soft)}.nd.cO::after{background:var(--spot)}
+.nd.cI{border-color:var(--fac);background:var(--fac-soft)}.nd.cI::after{background:var(--fac)}
+.nd.cR{border-color:var(--hook);background:var(--hook-soft)}.nd.cR::after{background:var(--hook)}
+.nd.cX{border-color:var(--muted);background:var(--code)}.nd.cX::after{background:var(--muted)}
+.hint{color:var(--muted);font-size:.85em;margin:2px 0 8px}
+/* popover beside the tapped item */
+#pop{position:absolute;z-index:70;width:340px;max-width:calc(100vw - 24px);background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:12px 14px 12px;display:none}
+#pop.open{display:block}
+#pop h3{margin:0 26px 2px 0;font-size:1.1em;line-height:1.2}
+#pop .say{font-size:.8em;color:var(--muted);font-weight:500}
+#pop .x{position:absolute;top:6px;right:8px;border:0;background:var(--code);color:var(--ink);width:26px;height:26px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1}
+#pop .one{font-size:1.02em;font-weight:600;margin:6px 0 8px}
+#pop .ln{display:flex;gap:8px;margin:6px 0;font-size:.93em;line-height:1.35}
+#pop .ln i{font-style:normal;flex:0 0 22px;font-size:1.15em}
+#pop details{margin-top:6px;font-size:.85em;color:var(--muted)}
+#pop details summary{cursor:pointer;font-weight:700}
+.popon{outline:3px solid var(--ink);outline-offset:2px}
+.jg{border-bottom:2px dotted var(--accent);cursor:pointer;color:inherit;font-weight:600;background:var(--accent-soft);border-radius:4px;padding:0 3px}
+.jg:hover{background:var(--fac-soft)}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:80}
+/* ladder */
+.lad{display:flex;flex-direction:column-reverse;gap:8px;margin:12px 0;max-width:560px}
+.lad .rung{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;cursor:pointer;border:2px solid;border-radius:14px;padding:10px 14px;color:var(--ink)}
+.lad .rung .em{font-size:1.9em;line-height:1}
+.lad .rung b{font-size:1.1em;display:block}
+.lad .rung span.p{font-size:.88em;color:var(--muted)}
+.lad .rung.cN{margin-left:0;border-color:var(--accent);background:var(--accent-soft)}
+.lad .rung.cO{margin-left:22px;border-color:var(--spot);background:var(--spot-soft)}
+.lad .rung.cI{margin-left:44px;border-color:var(--fac);background:var(--fac-soft)}
+.lad .rung.cR{margin-left:66px;border-color:var(--hook);background:var(--hook-soft)}
+@media(max-width:520px){.lad .rung.cO{margin-left:10px}.lad .rung.cI{margin-left:20px}.lad .rung.cR{margin-left:30px}}
+.lad .rung:hover{box-shadow:0 2px 10px rgba(0,0,0,.2)}
+/* flip glossary */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.gl .fc{font:inherit;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);text-align:left;min-height:84px}
+.gl .fc b{display:block;font-size:1em}
+.gl .fc small{display:block;color:var(--muted);margin-top:2px}
+.gl .fc .bk{display:none;font-size:.86em}
+.gl .fc.fl{background:var(--fac-soft);border-color:var(--fac)}
+.gl .fc.fl .ft{display:none}.gl .fc.fl .bk{display:block}
+.big{font-size:1.5em;line-height:1.1}
+.mission{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;background:var(--card);margin:10px 0}
+.mission b{font-size:1.05em}
+.emo{font-size:1.4em;margin-right:6px}
+/* wizard */
+.wiz{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card);margin:12px 0}
+.wiz .trail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wiz .trail span{font-size:.78em;padding:2px 9px;border-radius:99px;background:var(--code);color:var(--muted)}
+.wiz .q{font-size:1.12em;font-weight:700;margin:4px 0 4px}
+.wiz .sub{color:var(--muted);font-size:.9em;margin:0 0 10px}
+.wiz .bt{display:flex;gap:10px;flex-wrap:wrap}
+.wiz button{font:inherit;cursor:pointer;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:8px 18px;font-weight:700}
+.wiz button.no{border-color:var(--muted);background:var(--code)}
+.wiz .res{padding:12px 14px;border-radius:12px;font-size:1.05em}
+.wiz .res b.big{font-size:1.5em;display:block}
+.wiz .rs{margin-top:10px;font-size:.85em;background:none;border:1px solid var(--line);color:var(--muted);padding:4px 12px}
+.res.cN{background:var(--accent-soft)}.res.cO{background:var(--spot-soft)}.res.cI{background:var(--fac-soft)}.res.cR{background:var(--hook-soft)}
+/* sorter board */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.board .col{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+.board .col h4{margin:0 0 6px;font-size:.95em;padding:4px 8px;border-radius:8px}
+.board .col h4 small{display:block;font-weight:500;color:var(--muted)}
+.board .col.cN h4{background:var(--accent-soft);color:var(--accent)}
+.board .col.cO h4{background:var(--spot-soft);color:var(--spot)}
+.board .col.cI h4{background:var(--fac-soft);color:var(--fac)}
+.board .col.cR h4{background:var(--hook-soft);color:var(--hook)}
+.board .col.cN{border-color:var(--accent)}.board .col.cO{border-color:var(--spot)}.board .col.cI{border-color:var(--fac)}.board .col.cR{border-color:var(--hook)}
+.chip{display:block;width:100%;text-align:left;font:inherit;font-size:.86em;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;margin:4px 0}
+.chip:hover{border-color:var(--ink)}
+.chip.star{border-style:dashed;font-weight:700}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.board{grid-template-columns:1fr}}
+/* same thing two records */
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:8px 0}
+.pair .s{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.pair .s b{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.85em;margin-top:4px;color:#fff}
+.pair .m{align-self:center;font-size:1.3em;color:var(--muted)}
+.pair .s.cO b{background:var(--spot)}.pair .s.cR b{background:var(--hook)}.pair .s.cN b{background:var(--accent)}.pair .s.cI b{background:var(--fac)}
+.pair .s small{display:block;color:var(--muted)}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.pair .m{transform:rotate(90deg);text-align:center}}
+/* matrix */
+.mx{overflow-x:auto;margin:10px 0}
+.mx table{border-collapse:separate;border-spacing:3px;width:100%;min-width:640px;font-size:.88em}
+.mx th{font-weight:700;padding:6px 4px;text-align:center}
+.mx th.g{background:var(--code);border-radius:8px}
+.mx td{text-align:center;padding:7px 4px;border-radius:8px}
+.mx td.rh{text-align:left;font-weight:700;white-space:nowrap}
+.mx td.y{background:var(--spot-soft);color:var(--spot);font-weight:700}
+.mx td.n{background:var(--tip-soft);color:var(--tip);opacity:.75}
+.mx td.p{background:var(--fac-soft);color:var(--fac);font-weight:700}
+.mx td.rh.cN{background:var(--accent-soft);color:var(--accent)}.mx td.rh.cO{background:var(--spot-soft);color:var(--spot)}
+.mx td.rh.cI{background:var(--fac-soft);color:var(--fac)}.mx td.rh.cR{background:var(--hook-soft);color:var(--hook)}
+.legend{font-size:.82em;color:var(--muted)}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pairs .pp{border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--card);font-weight:700}
+.pairs .pp i{font-style:normal;color:var(--muted);padding:0 6px}
+.notspread{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.notspread span{border:2px dashed var(--tip);background:var(--tip-soft);color:var(--tip);border-radius:10px;padding:5px 12px;font-weight:700;font-size:.9em}
+.notspread span small{display:block;font-weight:500;color:var(--muted)}
+/* drill */
+.drill{margin:10px 0}
+.drill .it{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;background:var(--card)}
+.drill .it .t{flex:1 1 220px;font-weight:600}
+.drill .it .o{display:flex;flex-wrap:wrap;gap:4px}
+.drill .it .o button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 10px;margin-left:4px}
+.drill .it .f{flex:1 1 100%;font-size:.9em;display:none;padding:6px 10px;border-radius:8px}
+.drill .it.ok .f{display:block;background:var(--spot-soft)}
+.drill .it.bad .f{display:block;background:var(--tip-soft)}
+.drill .it.ok.bad .f{background:var(--spot-soft)}
+.drill .it .o button.right{border-color:var(--spot);background:var(--spot-soft)}
+.drill .it .o button.wrong{border-color:var(--tip);background:var(--tip-soft)}
+.drill .sc{font-weight:700;margin:6px 0}
+.drill .rt{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:4px 12px;margin-top:4px}
+.drill .o button:disabled{opacity:.6;cursor:default}
+/* line-up */
+.lu{position:relative;margin:14px 0 54px}
+.lu .row{display:grid;gap:3px}
+.lu .p{aspect-ratio:1;border-radius:6px;min-width:10px}
+.lu .mk{position:absolute;top:100%;transform:translateX(-50%);text-align:center;font-size:.75em;font-weight:700;margin-top:2px;line-height:1.15}
+.lu .mk::before{content:"▲";display:block;color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82em;color:var(--muted);margin-bottom:8px}
+.key .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chip.plain{cursor:default}
+.dg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.dg .gb{border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}
+.dg .gb small{display:block;color:var(--muted);font-size:.78em;margin-bottom:2px}
+.dg .dots{display:grid;grid-template-columns:repeat(3,18px);gap:6px}
+.dg .dt{width:18px;height:18px;border-radius:50%;background:var(--line)}
+.dg .dt.pk{background:var(--tip);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tip)}
+.zn{margin:10px 0;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.zn svg{width:100%;height:auto;max-height:230px}
+.zn .zc{fill:none;stroke:var(--ink);stroke-width:2}.zn .zr{fill:#c0392b;opacity:.45}.zn .zg{fill:#2e8b6f;opacity:.22}
+.zn .zt{font-size:9.5px;fill:var(--muted);text-anchor:middle}.zn .zk{font-size:10px;font-weight:700;text-anchor:middle}
+.zn .zd{fill:var(--ink);stroke:var(--card);stroke-width:2}.zn .zv{stroke:var(--ink);stroke-dasharray:3 3}
+.zn input{width:100%}.zn .zo{font-weight:600;margin:6px 0 0}.zn .zo.rj{color:#b03a2e}.zn .zo.kp{color:#1e7d5f}
+/* mistakes */
+.mist{display:grid;gap:8px;margin:10px 0}
+.mist .r{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.mist .bad{background:var(--tip-soft);border-radius:8px;padding:5px 9px;text-decoration:line-through;text-decoration-color:var(--tip)}
+.mist .good{background:var(--spot-soft);border-radius:8px;padding:5px 9px;font-weight:700}
+.mist .w{grid-column:1/-1;font-size:.82em;color:var(--muted)}
+@media(max-width:600px){.mist .r{grid-template-columns:1fr}.mist .r span.ar{display:none}}
+.ans4{overflow-x:auto}
+</style><script>
+(function(){
+ try{var t=localStorage.getItem('notes-theme'); if(t) document.documentElement.setAttribute('data-theme',t);}catch(e){}
+ window.toggleTheme=function(){
+   var cur=document.documentElement.getAttribute('data-theme');
+   var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+   var next=(cur?cur==='dark':dark)?'light':'dark';
+   document.documentElement.setAttribute('data-theme',next);
+   try{localStorage.setItem('notes-theme',next);}catch(e){}
+ };
+ window.openAll=function(open){document.querySelectorAll('main details').forEach(function(d){d.open=open;});};
+ var narrow=window.innerWidth<1000, st=null;
+ try{st=localStorage.getItem('notes-side');}catch(e){}
+ if(narrow||st==='closed') document.documentElement.classList.add('side-closed');
+ window.toggleSide=function(){
+   var c=document.documentElement.classList.toggle('side-closed');
+   if(window.innerWidth>=1000){try{localStorage.setItem('notes-side',c?'closed':'open');}catch(e){}}
+ };
+ document.addEventListener('DOMContentLoaded',function(){
+   var side=document.querySelector('.side'); if(!side) return;
+   side.addEventListener('click',function(e){ if(e.target.closest('a')&&window.innerWidth<1000) document.documentElement.classList.add('side-closed'); });
+   var links=[].slice.call(side.querySelectorAll('a[href^="#"]'));
+   var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+   function mark(){
+     var y=window.scrollY+90, cur=-1;
+     for(var i=0;i<targets.length;i++){ if(targets[i]&&targets[i].getBoundingClientRect().top+window.scrollY<=y) cur=i; }
+     links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+   }
+   window.addEventListener('scroll',mark,{passive:true}); mark();
+ });
+})();
+</script><script>
+(function(){
+ function $(s,r){return (r||document).querySelector(s)}
+ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+ document.addEventListener('DOMContentLoaded',function(){
+  var p=document.createElement('div');p.id='pop';p.setAttribute('role','dialog');document.body.appendChild(p);
+  var pr=document.createElement('div');pr.id='prog';document.body.appendChild(pr);
+  window.addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+  var last=null;
+  function close(){p.classList.remove('open');if(last)last.classList.remove('popon');last=null}
+  function place(el){
+    var r=el.getBoundingClientRect(),sx=window.pageXOffset,sy=window.pageYOffset,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+    var W=Math.min(340,vw-24);p.style.width=W+'px';
+    var h=p.offsetHeight,left,top;
+    if(el.classList.contains('nd')){left=Math.min(Math.max(8,r.left+r.width/2-W/2),vw-W-8);top=r.bottom+10}
+    else if(vw>=700&&r.right+12+W<=vw-8){left=r.right+12;top=r.top}
+    else if(vw>=700&&r.left-12-W>=8){left=r.left-12-W;top=r.top}
+    else{left=Math.min(Math.max(8,r.left),vw-W-8);top=r.bottom+10;if(top+h>vh-8&&r.top-10-h>8)top=r.top-10-h}
+    if(top+h>vh-8)top=Math.max(8,vh-8-h);
+    if(top<8)top=8;
+    p.style.left=(left+sx)+'px';p.style.top=(top+sy)+'px';
+  }
+  function open(id,el){
+    var t=document.getElementById('i-'+id);if(!t)return;
+    p.innerHTML='<button class="x" aria-label="Close">×</button>'+t.innerHTML;
+    $('.x',p).onclick=close;p.classList.add('open');
+    if(last)last.classList.remove('popon');el.classList.add('popon');last=el;place(el);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-i]');
+    if(b){e.stopPropagation();if(last===b&&p.classList.contains('open')){close();return}open(b.getAttribute('data-i'),b);return}
+    if(p.classList.contains('open')&&!e.target.closest('#pop'))close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('resize',function(){if(last&&p.classList.contains('open'))place(last)});
+  $$('.fc').forEach(function(f){f.onclick=function(){f.classList.toggle('fl')}});
+  /* wizard */
+  $$('.wiz').forEach(function(w){
+    var d=JSON.parse(w.getAttribute('data-w')),trail=[];
+    function show(id){
+      var n=d.n[id],h='';
+      h+='<div class="trail">'+trail.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>';
+      if(n.res){
+        h+='<div class="res '+n.c+'"><b class="big">'+n.res+'</b>'+n.why+'</div><button class="rs">Start again</button>';
+      }else{
+        h+='<div class="q">'+n.q+'</div>'+(n.sub?'<p class="sub">Topic-wise study notes</p>':'')+'<div class="bt"><button class="yes">Yes</button><button class="no">No</button></div>';
+      }
+      w.innerHTML=h;
+      var y=$('.yes',w),no=$('.no',w),rs=$('.rs',w);
+      if(y)y.onclick=function(){trail.push(n.t+' Yes');show(n.y)};
+      if(no)no.onclick=function(){trail.push(n.t+' No');show(n.n)};
+      if(rs)rs.onclick=function(){trail=[];show(d.start)};
+    }
+    show(d.start);
+  });
+  /* drill: any option clickable, retry allowed */
+  $$('.drill').forEach(function(dr){
+    var items=$$('.it',dr),sc=$('.sc',dr);
+    function score(){var s=0,f=0;items.forEach(function(it){if(it.classList.contains('ok')){s++;if(!it.getAttribute('data-tried'))f++}});sc.textContent='Solved '+s+' of '+items.length+' · first try '+f}
+    items.forEach(function(it){
+      var fb=$('.f',it);
+      $$('.o button',it).forEach(function(b){
+        b.onclick=function(){
+          var done=it.classList.contains('ok');
+          if(done){
+            if(b.getAttribute('data-k')===it.getAttribute('data-a'))return;
+            b.classList.add('wrong');
+            fb.innerHTML='✓ '+fb.getAttribute('data-why')+'<br>✗ Not '+b.textContent+'. '+b.textContent+' = '+b.getAttribute('data-m')+'.';
+            return;
+          }
+          if(b.getAttribute('data-k')===it.getAttribute('data-a')){
+            it.classList.remove('bad');it.classList.add('ok');b.classList.add('right');
+            fb.innerHTML='✓ '+fb.getAttribute('data-why');
+          }else{
+            it.classList.add('bad');it.setAttribute('data-tried','1');b.classList.add('wrong');
+            fb.innerHTML='✗ Not '+b.textContent+'. '+b.textContent+' = '+b.getAttribute('data-m')+'. Try another.';
+          }
+          score();
+        };
+      });
+    });
+    $('.rt',dr).onclick=function(){items.forEach(function(it){it.classList.remove('ok','bad');it.removeAttribute('data-tried');$('.f',it).innerHTML='';$$('.o button',it).forEach(function(b){b.classList.remove('right','wrong');b.disabled=false})});sc.textContent='Score: 0 / 0'};
+  });
+
+  /* z explorer */
+  function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+  function cdf(z){return 0.5*(1+erf(z/Math.SQRT2))}
+  function pdf(z){return Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)}
+  $$('.zx').forEach(function(w){
+    var sl=$('input',w),mode='L',X=function(z){return 180+z*50},Y=function(z){return 128-pdf(z)*290};
+    var pl=$('.zl',w),pf=$('.zf',w),zz=$('.zz',w),zt=$('.zt',w),zv=$('.zv',w),zo=$('.zo',w);
+    var curve='';for(var z=-3.6;z<=3.601;z+=0.1)curve+=(curve?'L':'M')+X(z).toFixed(1)+' '+Y(z).toFixed(1);pl.setAttribute('d',curve);
+    function shade(a,b){var d='M'+X(a).toFixed(1)+' 128';for(var z=a;z<=b+1e-9;z+=0.05)d+='L'+X(z).toFixed(1)+' '+Y(z).toFixed(1);return d+'L'+X(b).toFixed(1)+' 128Z'}
+    function upd(){var z=parseFloat(sl.value),a,b,p,txt;
+      if(mode==='L'){a=-3.6;b=z;p=cdf(z);txt='P(Z < '+z.toFixed(2)+')'}
+      else if(mode==='R'){a=z;b=3.6;p=1-cdf(z);txt='P(Z > '+z.toFixed(2)+')'}
+      else if(mode==='M'){a=Math.min(0,z);b=Math.max(0,z);p=Math.abs(cdf(z)-0.5);txt='Area from the mean to z = '+z.toFixed(2)}
+      else{var q=Math.abs(z);a=-q;b=q;p=2*cdf(q)-1;txt='P(−'+q.toFixed(2)+' < Z < '+q.toFixed(2)+')'}
+      if(b<a){var t=a;a=b;b=t}
+      pf.setAttribute('d',shade(a,b));zz.setAttribute('x1',X(z));zz.setAttribute('x2',X(z));zt.setAttribute('x',X(z));zt.textContent='z='+z.toFixed(2);
+      zv.textContent=z.toFixed(2);zo.textContent=txt+' = '+p.toFixed(4)+' ('+(p*100).toFixed(2)+'%)'}
+    sl.oninput=upd;$$('.zb button',w).forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-m');$$('.zb button',w).forEach(function(x){x.classList.remove('on2')});b.classList.add('on2');upd()}});upd();
+  });
+
+  /* decision zones */
+  $$('.zn').forEach(function(w){
+    var K=w.getAttribute('data-k'),C=parseFloat(w.getAttribute('data-c')),SE=parseFloat(w.getAttribute('data-se')),U=w.getAttribute('data-u'),CN=w.getAttribute('data-n');
+    var x=parseFloat(w.getAttribute('data-x')),sl=w.getAttribute('data-s')==='1';
+    var crit=K==='T'?1.96:1.645,NS='http://www.w3.org/2000/svg';
+    var X=function(z){return 180+z*48},Y=function(z){return 118-Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*245};
+    function path(a,b,close){var d='',z;for(z=a;z<=b+1e-9;z+=0.05)d+=(d?'L':'M')+X(z).toFixed(1)+' '+Y(z).toFixed(1);return close?d+'L'+X(b).toFixed(1)+' 118L'+X(a).toFixed(1)+' 118Z':d}
+    function fmt(v){return (Math.round(v*100)/100)+''}
+    var h='<svg viewBox="0 0 360 165" role="img" aria-label="decision picture">';
+    var zones=K==='L'?[[-3.6,-crit,1],[-crit,3.6,0]]:K==='R'?[[-3.6,crit,0],[crit,3.6,1]]:[[-3.6,-crit,1],[-crit,crit,0],[crit,3.6,1]];
+    zones.forEach(function(z){h+='<path class="'+(z[2]?'zr':'zg')+'" d="'+path(z[0],z[1],1)+'"/>'});
+    h+='<path class="zc" d="'+path(-3.6,3.6,0)+'"/><line x1="10" y1="118" x2="350" y2="118" stroke="var(--muted)"/>';
+    var rx=K==='R'?X(2.7):X(-2.7);
+    if(K!=='R')h+='<text class="zk" x="'+X(-2.75)+'" y="82" fill="#b03a2e">REJECT</text><text class="zt" x="'+X(-2.75)+'" y="93" fill="#b03a2e">H₀ here</text>';
+    if(K!=='L')h+='<text class="zk" x="'+X(2.75)+'" y="82" fill="#b03a2e">REJECT</text><text class="zt" x="'+X(2.75)+'" y="93" fill="#b03a2e">H₀ here</text>';
+    h+='<text class="zk" x="180" y="92" fill="#1e7d5f">KEEP H₀</text><text class="zt" x="180" y="104">could easily be luck</text>';
+    [-2,0,2].forEach(function(z){h+='<text class="zt" x="'+X(z)+'" y="132">'+fmt(C+z*SE)+(U?' '+U:'')+'</text><text class="zt" x="'+X(z)+'" y="144" opacity=".7">'+(z===0?CN:(z>0?'+':'−')+Math.abs(z)+' steps')+'</text>'});
+    h+='<text class="zt" x="30" y="158">← lower</text><text class="zt" x="330" y="158">higher →</text>';
+    h+='<line class="zv" x1="0" y1="118" x2="0" y2="40"/><circle class="zd" cx="0" cy="0" r="5"/><text class="zt" x="0" y="30" font-weight="700" style="fill:var(--ink)"></text></svg>';
+    if(sl)h+='<input type="range" min="'+(C-3.5*SE)+'" max="'+(C+3.5*SE)+'" step="'+(SE/20)+'" value="'+x+'" aria-label="sample value">';
+    h+='<p class="zo"></p>';w.innerHTML=h;
+    var dot=$('.zd',w),ln=$('.zv',w),lab=$('text[font-weight]',w),zo=$('.zo',w);
+    function upd(){var v=sl?parseFloat($('input',w).value):x,z=(v-C)/SE,zc=Math.max(-3.5,Math.min(3.5,z));
+      dot.setAttribute('cx',X(zc));dot.setAttribute('cy',Y(zc));ln.setAttribute('x1',X(zc));ln.setAttribute('x2',X(zc));ln.setAttribute('y2',Y(zc)-6);ln.setAttribute('y1',118);lab.setAttribute('x',Math.max(60,Math.min(300,X(zc))));lab.setAttribute('y',12);lab.textContent='your sample '+fmt(v)+(U?' '+U:'');
+      var red=K==='L'?z<-crit:K==='R'?z>crit:Math.abs(z)>crit;
+      var side=z<0?'below':'above';
+      zo.className='zo '+(red?'rj':'kp');
+      zo.textContent='Your sample is '+Math.abs(z).toFixed(2)+' steps '+side+' the '+CN+'. '+(red?'That is inside the red zone, so REJECT H₀: too far to blame on luck.':'That is in the green zone, so KEEP H₀: this gap can easily be luck.')}
+    if(sl)$('input',w).oninput=upd;upd();
+  });
+ });
+})();
+</script></head>
+<body><aside class="side" aria-label="Contents"><div class="sh"><b>On this page</b><button onclick="toggleSide()" aria-label="Hide contents" title="Hide">«</button></div><ul><li class="g"><a href="#gA">Part 1. Tables first</a></li><li class="s"><a href="#c1"><span class="n">3.1</span>🗂️ Pick the table from the data type</a></li><li class="s"><a href="#c2"><span class="n">3.2</span>🧮 Build a frequency distribution</a></li><li class="g"><a href="#gB">Part 2. Charts for categories</a></li><li class="s"><a href="#c3"><span class="n">3.3</span>📊 Four charts for categorical data</a></li><li class="g"><a href="#gC">Part 3. Charts for numbers</a></li><li class="s"><a href="#c4"><span class="n">3.4</span>📈 Histogram, polygon, ogive</a></li><li class="s"><a href="#c5"><span class="n">3.5</span>🌿 Stem-and-leaf, scatter, time series</a></li><li class="g"><a href="#gD">Part 4. Chart picker</a></li><li class="s"><a href="#c6"><span class="n">3.6</span>🎯 Which chart? Test yourself</a></li><li class="s"><a href="#c7"><span class="n">3.7</span>🚫 Good and bad charts</a></li><li class="g"><a href="#take">Key takeaways</a></li></ul><details><summary>All topics</summary><ul><li><a href="index.html"><span class="n"></span>Home: index and exams</a></li><li><a href="t01.html"><span class="n">T1</span>Data and Measurement Scales (NOIR)</a></li><li><a href="t02.html"><span class="n">T2</span>Collecting Data: Population, Sample and Sampling</a></li><li><a href="t03.html" class="here"><span class="n">T3</span>Organising and Displaying Data</a></li><li><a href="t04.html"><span class="n">T4</span>Averages and Spread of Data</a></li><li><a href="t05.html"><span class="n">T5</span>Shape, Position and Covariance</a></li><li><a href="t06.html"><span class="n">T6</span>Probability</a></li><li><a href="t07.html"><span class="n">T7</span>Random Variables and Discrete Distributions</a></li><li><a href="t08.html"><span class="n">T8</span>The Normal Distribution: Finding Chances for Measured Data</a></li><li><a href="t09.html"><span class="n">T9</span>From a Sample to the Truth: Sampling Distributions and Confidence Intervals</a></li><li><a href="t10.html"><span class="n">T10</span>Hypothesis Testing: Is the Claim Wrong, or Is It Just Luck?</a></li><li><a href="t11.html"><span class="n">T11</span>Chi-Square, F Test and ANOVA: Comparing Spreads, Counts and Many Averages</a></li><li><a href="t12.html"><span class="n">T12</span>Correlation and Regression</a></li><li><a href="t13.html"><span class="n">T13</span>Non-Parametric Tests</a></li><li><a href="t14.html"><span class="n">T14</span>Linear Programming</a></li><li><a href="t15.html"><span class="n">T15</span>Decision Analysis: Choosing Between Options When the Outcome Is Uncertain</a></li><li><a href="t16.html"><span class="n">T16</span>Exam Game Plan: 8 Hours, Reading Questions, Finding Pages in an Open Book</a></li><li><a href="quick-revision.html"><span class="n"></span>Quick revision</a></li><li><a href="appendix.html"><span class="n">A</span>Appendix: symbols</a></li></ul></details></aside><header class="top shift"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="t02.html">← T2</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><a class="sym" href="appendix.html">Symbols</a><span class="sp"></span><a href="t04.html">T4 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header>
+<main class="wrap shift">
+<p class="sub">Topic-wise study notes</p><h1>Organising and Displaying Data</h1><dl class="meta"><dt>Goal</dt><dd>Turn a pile of numbers into a table, then pick the right chart</dd><dt>How to use</dt><dd>Tap dotted words and boxes. Do the chart picker at the end</dd></dl><h2 id="gA">Part 1. Tables first</h2><section class="story" id="c1"><h3><span class="n">3.1</span>🗂️ Pick the table from the data type</h3><p><b>Situation.</b> You have 500 survey answers and must show them to your manager. Raw rows tell her nothing. The first step is always a table that counts the answers, and the kind of table depends on the data. Categories (gender, bank) go into a <b>summary table</b> of counts and percentages. Two categories at once go into a <b>contingency table</b> (rows by columns). Numbers (marks, bills) go into a <b>frequency distribution</b> with classes. The table then decides which chart you can draw.</p><p class="hint">👆 Tap the table boxes.</p><div class="tree"><ul><li><button class="nd cX" data-i="d">Your data<small>what is it?</small></button><ul><li><button class="nd cN" data-i="cat1">One categorical variable<small>e.g. bank channel</small></button><ul><li><button class="nd cN" data-i="sumt">Summary table<small>count and % per category</small></button></li></ul></li><li><button class="nd cO" data-i="cat2">Two categorical variables<small>e.g. size × errors</small></button><ul><li><button class="nd cO" data-i="cont_2">Contingency table<small>a two-way count grid</small></button></li></ul></li><li><button class="nd cR" data-i="num1">One numeric variable<small>e.g. daily temperature</small></button><ul><li><button class="nd cR" data-i="oa">Ordered array<small>sorted raw data</small></button></li><li><button class="nd cR" data-i="fd">Frequency distribution<small>counts per class</small></button></li></ul></li></ul></li></ul></div><div class="remember"><b>Remember:</b> Categories → summary table. Two categories → contingency table. Numbers → ordered array or frequency distribution.</div></section><section class="story" id="c2"><h3><span class="n">3.2</span>🧮 Build a frequency distribution</h3><p><b>Why classes?</b> 100 different bills cannot be read one by one. Group them into a few equal-width ranges, like sorting coins into trays by size, and count each tray. Too few classes hide the shape and too many make it ragged. The usual start is about 5 to 15 classes.</p><p><b>Step 1.</b> Range = max − min. <b>Step 2.</b> Choose the number of classes. <b>Step 3.</b> <span class="jg" data-i="cw">Class width</span> = range ÷ classes, rounded up. <b>Step 4.</b> Count values per class. Then add <span class="jg" data-i="rf">relative frequency</span> and <span class="jg" data-i="cf">cumulative frequency</span>.</p><div class="tbl"><table><tr><th>Class</th><th>Frequency</th><th>Relative</th><th>Cumulative</th><th>Cumulative %</th></tr><tr><td>10 to under 20</td><td>3</td><td>0.15</td><td>3</td><td>15%</td></tr><tr><td>20 to under 30</td><td>6</td><td>0.30</td><td>9</td><td>45%</td></tr><tr><td>30 to under 40</td><td>5</td><td>0.25</td><td>14</td><td>70%</td></tr><tr><td>40 to under 50</td><td>4</td><td>0.20</td><td>18</td><td>90%</td></tr><tr><td>50 to under 60</td><td>2</td><td>0.10</td><td>20</td><td>100%</td></tr></table></div><p>Check: the frequencies add to n = 20, the relative frequencies add to 1, and the last cumulative % is 100%.</p><div class="ex"><span class="lbl">✍️ Practice question</span><p>Data range from 12 to 58 and you want 5 classes. Find the class width.</p><details><summary>Show step-by-step solution</summary><div class="ans"><ol class="ladder pr"><li>Range = 58 − 12 = 46.</li><li>Width = 46 ÷ 5 = 9.2. Round <b>up</b> to <b>10</b> so every value fits.</li><li>Classes: 10 to under 20, 20 to under 30, and so on.</li></ol></div></details></div><div class="remember"><b>Remember:</b> Width = range ÷ classes, round up. Frequencies add to n.</div></section><h2 id="gB">Part 2. Charts for categories</h2><section class="story" id="c3"><h3><span class="n">3.3</span>📊 Four charts for categorical data</h3><p class="simple"><b class="k">In simple words:</b> Same banking data, four views. Each answers a different question.</p><div class="figs"><figure class="fig"><svg class="ch" viewBox="0 0 360 154" role="img" aria-label="bar chart" preserveAspectRatio="xMidYMid meet"><line class="ax" x1="150" y1="6" x2="150" y2="136"/><text x="144.0" y="23.0" text-anchor="end" class="tick">In person at branch</text><rect class="b1" x="150" y="10" width="139.4" height="18"/><text x="293.4" y="23.0" text-anchor="start" class="val">41%</text><text x="144.0" y="49.0" text-anchor="end" class="tick">Internet</text><rect class="b1" x="150" y="36" width="81.6" height="18"/><text x="235.6" y="49.0" text-anchor="start" class="val">24%</text><text x="144.0" y="75.0" text-anchor="end" class="tick">Drive-through</text><rect class="b1" x="150" y="62" width="57.8" height="18"/><text x="211.8" y="75.0" text-anchor="start" class="val">17%</text><text x="144.0" y="101.0" text-anchor="end" class="tick">ATM</text><rect class="b1" x="150" y="88" width="54.4" height="18"/><text x="208.4" y="101.0" text-anchor="start" class="val">16%</text><text x="144.0" y="127.0" text-anchor="end" class="tick">Telephone</text><rect class="b1" x="150" y="114" width="6.8" height="18"/><text x="160.8" y="127.0" text-anchor="start" class="val">2%</text></svg><figcaption><span class="jg" data-i="bar">Bar chart</span>: compare categories.</figcaption></figure><figure class="fig"><svg class="ch" viewBox="0 0 360 212" role="img" aria-label="pie chart" preserveAspectRatio="xMidYMid meet"><path class="b1 sl" d="M105,105 L105.0,17.0 A88,88 0 0 1 152.2,179.3 Z"/><text x="157.4" y="93.8" text-anchor="middle" class="pv">41%</text><rect class="b1" x="222" y="30" width="12" height="12"/><text x="240.0" y="40.0" text-anchor="start" class="tick">In person</text><path class="b2 sl" d="M105,105 L152.2,179.3 A88,88 0 0 1 33.8,156.7 Z"/><text x="94.8" y="162.6" text-anchor="middle" class="pv">24%</text><rect class="b2" x="222" y="54" width="12" height="12"/><text x="240.0" y="64.0" text-anchor="start" class="tick">Internet</text><path class="b3 sl" d="M105,105 L33.8,156.7 A88,88 0 0 1 25.4,67.5 Z"/><text x="50.7" y="114.1" text-anchor="middle" class="pv">17%</text><rect class="b3" x="222" y="78" width="12" height="12"/><text x="240.0" y="88.0" text-anchor="start" class="tick">Drive-through</text><path class="b4 sl" d="M105,105 L25.4,67.5 A88,88 0 0 1 94.0,17.7 Z"/><text x="72.9" y="64.9" text-anchor="middle" class="pv">16%</text><rect class="b4" x="222" y="102" width="12" height="12"/><text x="240.0" y="112.0" text-anchor="start" class="tick">ATM</text><path class="b5 sl" d="M105,105 L94.0,17.7 A88,88 0 0 1 105.0,17.0 Z"/><rect class="b5" x="222" y="126" width="12" height="12"/><text x="240.0" y="136.0" text-anchor="start" class="tick">Telephone</text></svg><figcaption><span class="jg" data-i="pie_2">Pie chart</span>: share of a whole.</figcaption></figure></div><div class="figs"><figure class="fig"><svg class="ch" viewBox="0 0 360 210" role="img" aria-label="Pareto chart" preserveAspectRatio="xMidYMid meet"><line class="ax" x1="40" y1="176" x2="348" y2="176"/><line class="ax" x1="40" y1="14" x2="40" y2="176"/><line class="grid" x1="40" y1="176.0" x2="348" y2="176.0"/><text x="36.0" y="179.5" text-anchor="end" class="tick">0%</text><line class="grid" x1="40" y1="135.5" x2="348" y2="135.5"/><text x="36.0" y="139.0" text-anchor="end" class="tick">25%</text><line class="grid" x1="40" y1="95.0" x2="348" y2="95.0"/><text x="36.0" y="98.5" text-anchor="end" class="tick">50%</text><line class="grid" x1="40" y1="54.5" x2="348" y2="54.5"/><text x="36.0" y="58.0" text-anchor="end" class="tick">75%</text><line class="grid" x1="40" y1="14.0" x2="348" y2="14.0"/><text x="36.0" y="17.5" text-anchor="end" class="tick">100%</text><rect class="b1" x="46.8" y="109.6" width="42.9" height="66.4"/><text x="68.2" y="106.6" text-anchor="middle" class="val">41%</text><text x="68.2" y="188.0" text-anchor="middle" class="tick">Branch</text><rect class="b1" x="103.2" y="137.1" width="42.9" height="38.9"/><text x="124.6" y="134.1" text-anchor="middle" class="val">24%</text><text x="124.6" y="188.0" text-anchor="middle" class="tick">Internet</text><rect class="b1" x="159.6" y="148.5" width="42.9" height="27.5"/><text x="181.0" y="145.5" text-anchor="middle" class="val">17%</text><text x="181.0" y="188.0" text-anchor="middle" class="tick">Drive</text><rect class="b1" x="216.0" y="150.1" width="42.9" height="25.9"/><text x="237.4" y="147.1" text-anchor="middle" class="val">16%</text><text x="237.4" y="188.0" text-anchor="middle" class="tick">ATM</text><rect class="b1" x="272.4" y="172.8" width="42.9" height="3.2"/><text x="293.8" y="169.8" text-anchor="middle" class="val">2%</text><text x="293.8" y="188.0" text-anchor="middle" class="tick">Phone</text><polyline class="ln" points="68.2,109.6 124.6,70.7 181.0,43.2 237.4,17.2 293.8,14.0"/><circle class="dot2" cx="68.2" cy="109.6" r="3"/><circle class="dot2" cx="124.6" cy="70.7" r="3"/><text x="120.6" y="63.7" text-anchor="end" class="val2">65%</text><circle class="dot2" cx="181.0" cy="43.2" r="3"/><text x="177.0" y="36.2" text-anchor="end" class="val2">82%</text><circle class="dot2" cx="237.4" cy="17.2" r="3"/><text x="233.4" y="10.2" text-anchor="end" class="val2">98%</text><circle class="dot2" cx="293.8" cy="14.0" r="3"/><text x="289.8" y="7.0" text-anchor="end" class="val2">100%</text></svg><figcaption><span class="jg" data-i="par_2">Pareto chart</span>: sorted bars plus cumulative line (41, 65, 82, 98, 100).</figcaption></figure><figure class="fig"><svg class="ch" viewBox="0 0 360 210" role="img" aria-label="side-by-side bar chart" preserveAspectRatio="xMidYMid meet"><line class="ax" x1="40" y1="176" x2="348" y2="176"/><line class="ax" x1="40" y1="14" x2="40" y2="176"/><line class="grid" x1="40" y1="176.0" x2="348" y2="176.0"/><text x="36.0" y="179.5" text-anchor="end" class="tick">0%</text><line class="grid" x1="40" y1="135.5" x2="348" y2="135.5"/><text x="36.0" y="139.0" text-anchor="end" class="tick">17.5%</text><line class="grid" x1="40" y1="95.0" x2="348" y2="95.0"/><text x="36.0" y="98.5" text-anchor="end" class="tick">35%</text><line class="grid" x1="40" y1="54.5" x2="348" y2="54.5"/><text x="36.0" y="58.0" text-anchor="end" class="tick">52.5%</text><line class="grid" x1="40" y1="14.0" x2="348" y2="14.0"/><text x="36.0" y="17.5" text-anchor="end" class="tick">70%</text><rect class="b1" x="55.4" y="104.8" width="34.9" height="71.2"/><text x="73.4" y="101.8" text-anchor="middle" class="val">30.77%</text><rect class="b2" x="91.3" y="58.5" width="34.9" height="117.5"/><text x="109.3" y="55.5" text-anchor="middle" class="val">50.75%</text><text x="91.3" y="188.0" text-anchor="middle" class="tick">Small</text><rect class="b1" x="158.1" y="33.6" width="34.9" height="142.4"/><text x="176.0" y="30.6" text-anchor="middle" class="val">61.54%</text><rect class="b2" x="194.0" y="106.9" width="34.9" height="69.1"/><text x="212.0" y="103.9" text-anchor="middle" class="val">29.85%</text><text x="194.0" y="188.0" text-anchor="middle" class="tick">Medium</text><rect class="b1" x="260.7" y="158.2" width="34.9" height="17.8"/><text x="278.7" y="155.2" text-anchor="middle" class="val">7.69%</text><rect class="b2" x="296.7" y="131.1" width="34.9" height="44.9"/><text x="314.6" y="128.1" text-anchor="middle" class="val">19.4%</text><text x="296.7" y="188.0" text-anchor="middle" class="tick">Large</text><rect class="b1" x="238" y="16" width="10" height="10"/><text x="252.0" y="25.0" text-anchor="start" class="tick">Errors</text><rect class="b2" x="238" y="32" width="10" height="10"/><text x="252.0" y="41.0" text-anchor="start" class="tick">No errors</text></svg><figcaption><span class="jg" data-i="sbs">Side-by-side chart</span>: two categorical variables.</figcaption></figure></div><div class="trap"><b class="k">Trap:</b> A <b>bar</b> chart has gaps between bars (categories). A <b>histogram</b> has touching bars (numbers on a continuous axis).</div><div class="remember"><b>Remember:</b> Compare → bar. Share → pie. Priorities → Pareto. Two variables → side-by-side.</div></section><h2 id="gC">Part 3. Charts for numbers</h2><section class="story" id="c4"><h3><span class="n">3.4</span>📈 Histogram, polygon, ogive</h3><p class="simple"><b class="k">In simple words:</b> All three come from the same frequency table.</p><div class="figs"><figure class="fig"><svg class="ch" viewBox="0 0 360 210" role="img" aria-label="histogram" preserveAspectRatio="xMidYMid meet"><line class="ax" x1="40" y1="176" x2="348" y2="176"/><line class="ax" x1="40" y1="14" x2="40" y2="176"/><text x="194.0" y="206.0" text-anchor="middle" class="lab">Daily high temperature</text><text class="lab" transform="translate(11,95) rotate(-90)" text-anchor="middle">Frequency</text><line class="grid" x1="40" y1="176.0" x2="348" y2="176.0"/><text x="36.0" y="179.5" text-anchor="end" class="tick">0</text><line class="grid" x1="40" y1="135.5" x2="348" y2="135.5"/><text x="36.0" y="139.0" text-anchor="end" class="tick">1.8</text><line class="grid" x1="40" y1="95.0" x2="348" y2="95.0"/><text x="36.0" y="98.5" text-anchor="end" class="tick">3.6</text><line class="grid" x1="40" y1="54.5" x2="348" y2="54.5"/><text x="36.0" y="58.0" text-anchor="end" class="tick">5.4</text><line class="grid" x1="40" y1="14.0" x2="348" y2="14.0"/><text x="36.0" y="17.5" text-anchor="end" class="tick">7.2</text><rect class="b1 edge" x="40.0" y="108.5" width="61.6" height="67.5"/><text x="70.8" y="105.5" text-anchor="middle" class="val">3</text><rect class="b1 edge" x="101.6" y="41.0" width="61.6" height="135.0"/><text x="132.4" y="38.0" text-anchor="middle" class="val">6</text><rect class="b1 edge" x="163.2" y="63.5" width="61.6" height="112.5"/><text x="194.0" y="60.5" text-anchor="middle" class="val">5</text><rect class="b1 edge" x="224.8" y="86.0" width="61.6" height="90.0"/><text x="255.6" y="83.0" text-anchor="middle" class="val">4</text><rect class="b1 edge" x="286.4" y="131.0" width="61.6" height="45.0"/><text x="317.2" y="128.0" text-anchor="middle" class="val">2</text><text x="40.0" y="188.0" text-anchor="middle" class="tick">10</text><text x="101.6" y="188.0" text-anchor="middle" class="tick">20</text><text x="163.2" y="188.0" text-anchor="middle" class="tick">30</text><text x="224.8" y="188.0" text-anchor="middle" class="tick">40</text><text x="286.4" y="188.0" text-anchor="middle" class="tick">50</text><text x="348.0" y="188.0" text-anchor="middle" class="tick">60</text></svg><figcaption><span class="jg" data-i="hist_2">Histogram</span>: bars touch. Height = frequency.</figcaption></figure><figure class="fig"><svg class="ch" viewBox="0 0 360 210" role="img" aria-label="polygon" preserveAspectRatio="xMidYMid meet"><line class="ax" x1="40" y1="176" x2="348" y2="176"/><line class="ax" x1="40" y1="14" x2="40" y2="176"/><text x="194.0" y="206.0" text-anchor="middle" class="lab">Class midpoint</text><line class="grid" x1="40" y1="176.0" x2="348" y2="176.0"/><text x="36.0" y="179.5" text-anchor="end" class="tick">0</text><line class="grid" x1="40" y1="135.5" x2="348" y2="135.5"/><text x="36.0" y="139.0" text-anchor="end" class="tick">1.8</text><line class="grid" x1="40" y1="95.0" x2="348" y2="95.0"/><text x="36.0" y="98.5" text-anchor="end" class="tick">3.6</text><line class="grid" x1="40" y1="54.5" x2="348" y2="54.5"/><text x="36.0" y="58.0" text-anchor="end" class="tick">5.4</text><line class="grid" x1="40" y1="14.0" x2="348" y2="14.0"/><text x="36.0" y="17.5" text-anchor="end" class="tick">7.2</text><polyline class="ln" points="40.0,176.0 91.3,108.5 142.7,41.0 194.0,63.5 245.3,86.0 296.7,131.0 348.0,176.0"/><circle class="dot2" cx="40.0" cy="176.0" r="3"/><circle class="dot2" cx="91.3" cy="108.5" r="3"/><circle class="dot2" cx="142.7" cy="41.0" r="3"/><circle class="dot2" cx="194.0" cy="63.5" r="3"/><circle class="dot2" cx="245.3" cy="86.0" r="3"/><circle class="dot2" cx="296.7" cy="131.0" r="3"/><circle class="dot2" cx="348.0" cy="176.0" r="3"/><text x="40.0" y="188.0" text-anchor="middle" class="tick">5</text><text x="91.3" y="188.0" text-anchor="middle" class="tick">15</text><text x="142.7" y="188.0" text-anchor="middle" class="tick">25</text><text x="194.0" y="188.0" text-anchor="middle" class="tick">35</text><text x="245.3" y="188.0" text-anchor="middle" class="tick">45</text><text x="296.7" y="188.0" text-anchor="middle" class="tick">55</text><text x="348.0" y="188.0" text-anchor="middle" class="tick">65</text></svg><figcaption><span class="jg" data-i="poly">Polygon</span>: join the midpoints. Start and end at zero.</figcaption></figure><figure class="fig"><svg class="ch" viewBox="0 0 360 210" role="img" aria-label="polygon" preserveAspectRatio="xMidYMid meet"><line class="ax" x1="40" y1="176" x2="348" y2="176"/><line class="ax" x1="40" y1="14" x2="40" y2="176"/><text x="194.0" y="206.0" text-anchor="middle" class="lab">Lower class boundary</text><line class="grid" x1="40" y1="176.0" x2="348" y2="176.0"/><text x="36.0" y="179.5" text-anchor="end" class="tick">0%</text><line class="grid" x1="40" y1="135.5" x2="348" y2="135.5"/><text x="36.0" y="139.0" text-anchor="end" class="tick">25%</text><line class="grid" x1="40" y1="95.0" x2="348" y2="95.0"/><text x="36.0" y="98.5" text-anchor="end" class="tick">50%</text><line class="grid" x1="40" y1="54.5" x2="348" y2="54.5"/><text x="36.0" y="58.0" text-anchor="end" class="tick">75%</text><line class="grid" x1="40" y1="14.0" x2="348" y2="14.0"/><text x="36.0" y="17.5" text-anchor="end" class="tick">100%</text><polyline class="ln" points="40.0,176.0 101.6,151.7 163.2,103.1 224.8,62.6 286.4,30.2 348.0,14.0"/><circle class="dot2" cx="40.0" cy="176.0" r="3"/><circle class="dot2" cx="101.6" cy="151.7" r="3"/><circle class="dot2" cx="163.2" cy="103.1" r="3"/><circle class="dot2" cx="224.8" cy="62.6" r="3"/><circle class="dot2" cx="286.4" cy="30.2" r="3"/><circle class="dot2" cx="348.0" cy="14.0" r="3"/><text x="40.0" y="188.0" text-anchor="middle" class="tick">10</text><text x="101.6" y="188.0" text-anchor="middle" class="tick">20</text><text x="163.2" y="188.0" text-anchor="middle" class="tick">30</text><text x="224.8" y="188.0" text-anchor="middle" class="tick">40</text><text x="286.4" y="188.0" text-anchor="middle" class="tick">50</text><text x="348.0" y="188.0" text-anchor="middle" class="tick">60</text></svg><figcaption><span class="jg" data-i="ogive">Ogive</span>: always rises to 100%. Read '% below X'.</figcaption></figure></div><div class="drill"><p class="sc">Score: 0 / 0</p><div class="it" data-a="H"><span class="t">How many days were between 20 and 30?</span><span class="o"><button data-k="H" data-m="bars of class counts">Histogram</button><button data-k="P" data-m="a line joining class midpoints">Polygon</button><button data-k="O" data-m="a cumulative line">Ogive</button></span><div class="f" data-why="A count per class: histogram."></div></div><div class="it" data-a="O"><span class="t">What percentage of days were below 40?</span><span class="o"><button data-k="H" data-m="bars of class counts">Histogram</button><button data-k="P" data-m="a line joining class midpoints">Polygon</button><button data-k="O" data-m="a cumulative line">Ogive</button></span><div class="f" data-why="A running total: ogive. Reads 70%."></div></div><div class="it" data-a="P"><span class="t">Compare the shapes of two distributions on one graph</span><span class="o"><button data-k="H" data-m="bars of class counts">Histogram</button><button data-k="P" data-m="a line joining class midpoints">Polygon</button><button data-k="O" data-m="a cumulative line">Ogive</button></span><div class="f" data-why="Lines overlay easily: polygon."></div></div><button class="rt">↻ Retry all</button></div><div class="remember"><b>Remember:</b> Histogram = counts. Polygon = shape. Ogive = running total.</div></section><section class="story" id="c5"><h3><span class="n">3.5</span>🌿 Stem-and-leaf, scatter, time series</h3><p class="simple"><b class="k">In simple words:</b> Three more pictures for numbers.</p><p><b><span class="jg" data-i="sl">Stem-and-leaf display</span></b>: like a histogram, but the numbers themselves are the bars.</p><div class="tbl" style="max-width:260px"><table><tr><th>Stem</th><th>Leaves</th></tr><tr><td>1</td><td class='mono'>6 7 7 8 8 8 9 9</td></tr><tr><td>2</td><td class='mono'>0 0 1 2 2 5 7</td></tr><tr><td>3</td><td class='mono'>2 8</td></tr><tr><td>4</td><td class='mono'>2</td></tr></table></div><div class="figs"><figure class="fig"><svg class="ch" viewBox="0 0 360 210" role="img" aria-label="scatter plot" preserveAspectRatio="xMidYMid meet"><line class="ax" x1="40" y1="176" x2="348" y2="176"/><line class="ax" x1="40" y1="14" x2="40" y2="176"/><text x="194.0" y="206.0" text-anchor="middle" class="lab">Volume per day</text><text class="lab" transform="translate(11,95) rotate(-90)" text-anchor="middle">Cost per day</text><line class="grid" x1="40" y1="176.0" x2="348" y2="176.0"/><text x="36.0" y="179.5" text-anchor="end" class="tick">100</text><line class="grid" x1="40" y1="135.5" x2="348" y2="135.5"/><text x="36.0" y="139.0" text-anchor="end" class="tick">130</text><line class="grid" x1="40" y1="95.0" x2="348" y2="95.0"/><text x="36.0" y="98.5" text-anchor="end" class="tick">160</text><line class="grid" x1="40" y1="54.5" x2="348" y2="54.5"/><text x="36.0" y="58.0" text-anchor="end" class="tick">190</text><line class="grid" x1="40" y1="14.0" x2="348" y2="14.0"/><text x="36.0" y="17.5" text-anchor="end" class="tick">220</text><text x="40.0" y="188.0" text-anchor="middle" class="tick">20</text><text x="117.0" y="188.0" text-anchor="middle" class="tick">30</text><text x="194.0" y="188.0" text-anchor="middle" class="tick">40</text><text x="271.0" y="188.0" text-anchor="middle" class="tick">50</text><text x="348.0" y="188.0" text-anchor="middle" class="tick">60</text><circle class="dot" cx="63.1" cy="142.2" r="3.5"/><circle class="dot" cx="86.2" cy="122.0" r="3.5"/><circle class="dot" cx="109.3" cy="113.9" r="3.5"/><circle class="dot" cx="140.1" cy="95.0" r="3.5"/><circle class="dot" cx="178.6" cy="85.5" r="3.5"/><circle class="dot" cx="209.4" cy="81.5" r="3.5"/><circle class="dot" cx="271.0" cy="57.2" r="3.5"/><circle class="dot" cx="309.5" cy="47.8" r="3.5"/><circle class="dot" cx="348.0" cy="41.0" r="3.5"/></svg><figcaption><span class="jg" data-i="scat">Scatter diagram</span>: two numeric variables. Cost rises with volume.</figcaption></figure><figure class="fig"><svg class="ch" viewBox="0 0 360 210" role="img" aria-label="scatter plot" preserveAspectRatio="xMidYMid meet"><line class="ax" x1="40" y1="176" x2="348" y2="176"/><line class="ax" x1="40" y1="14" x2="40" y2="176"/><text x="194.0" y="206.0" text-anchor="middle" class="lab">Year</text><text class="lab" transform="translate(11,95) rotate(-90)" text-anchor="middle">Franchises</text><line class="grid" x1="40" y1="176.0" x2="348" y2="176.0"/><text x="36.0" y="179.5" text-anchor="end" class="tick">0</text><line class="grid" x1="40" y1="135.5" x2="348" y2="135.5"/><text x="36.0" y="139.0" text-anchor="end" class="tick">30</text><line class="grid" x1="40" y1="95.0" x2="348" y2="95.0"/><text x="36.0" y="98.5" text-anchor="end" class="tick">60</text><line class="grid" x1="40" y1="54.5" x2="348" y2="54.5"/><text x="36.0" y="58.0" text-anchor="end" class="tick">90</text><line class="grid" x1="40" y1="14.0" x2="348" y2="14.0"/><text x="36.0" y="17.5" text-anchor="end" class="tick">120</text><text x="40.0" y="188.0" text-anchor="middle" class="tick">1996</text><text x="117.0" y="188.0" text-anchor="middle" class="tick">1998</text><text x="194.0" y="188.0" text-anchor="middle" class="tick">2000</text><text x="271.0" y="188.0" text-anchor="middle" class="tick">2002</text><text x="348.0" y="188.0" text-anchor="middle" class="tick">2004</text><polyline class="ln" points="40.0,118.0 78.5,103.1 117.0,95.0 155.5,77.5 194.0,65.3 232.5,47.8 271.0,31.6 309.5,42.3 348.0,47.8"/><circle class="dot" cx="40.0" cy="118.0" r="3.5"/><circle class="dot" cx="78.5" cy="103.1" r="3.5"/><circle class="dot" cx="117.0" cy="95.0" r="3.5"/><circle class="dot" cx="155.5" cy="77.5" r="3.5"/><circle class="dot" cx="194.0" cy="65.3" r="3.5"/><circle class="dot" cx="232.5" cy="47.8" r="3.5"/><circle class="dot" cx="271.0" cy="31.6" r="3.5"/><circle class="dot" cx="309.5" cy="42.3" r="3.5"/><circle class="dot" cx="348.0" cy="47.8" r="3.5"/></svg><figcaption><span class="jg" data-i="ts">Time-series plot</span>: one variable over time.</figcaption></figure></div><div class="remember"><b>Remember:</b> Two numbers → scatter. Number over time → time series.</div></section><h2 id="gD">Part 4. Chart picker</h2><section class="story" id="c6"><h3><span class="n">3.6</span>🎯 Which chart? Test yourself</h3><p class="simple"><b class="k">In simple words:</b> Match each question to the best display. Click any answer. Wrong ones explain themselves.</p><div class="drill"><p class="sc">Score: 0 / 0</p><div class="it" data-a="P"><span class="t">Show which customer-complaint causes to fix first</span><span class="o"><button data-k="P" data-m="sorted bars and a cumulative line">Pareto</button><button data-k="Q" data-m="shares of a whole">Pie</button><button data-k="S" data-m="two categorical variables">Side-by-side</button><button data-k="T" data-m="two numeric variables">Scatter</button><button data-k="L" data-m="a number over time">Time series</button><button data-k="H" data-m="numeric classes, touching bars">Histogram</button></span><div class="f" data-why="Sorted bars and a cumulative line: Pareto."></div></div><div class="it" data-a="Q"><span class="t">Show each region's share of total sales</span><span class="o"><button data-k="P" data-m="sorted bars and a cumulative line">Pareto</button><button data-k="Q" data-m="shares of a whole">Pie</button><button data-k="S" data-m="two categorical variables">Side-by-side</button><button data-k="T" data-m="two numeric variables">Scatter</button><button data-k="L" data-m="a number over time">Time series</button><button data-k="H" data-m="numeric classes, touching bars">Histogram</button></span><div class="f" data-why="Parts of a whole: pie."></div></div><div class="it" data-a="S"><span class="t">Compare error rates across three invoice sizes</span><span class="o"><button data-k="P" data-m="sorted bars and a cumulative line">Pareto</button><button data-k="Q" data-m="shares of a whole">Pie</button><button data-k="S" data-m="two categorical variables">Side-by-side</button><button data-k="T" data-m="two numeric variables">Scatter</button><button data-k="L" data-m="a number over time">Time series</button><button data-k="H" data-m="numeric classes, touching bars">Histogram</button></span><div class="f" data-why="Two categorical variables: side-by-side."></div></div><div class="it" data-a="T"><span class="t">Does ad spend rise with sales?</span><span class="o"><button data-k="P" data-m="sorted bars and a cumulative line">Pareto</button><button data-k="Q" data-m="shares of a whole">Pie</button><button data-k="S" data-m="two categorical variables">Side-by-side</button><button data-k="T" data-m="two numeric variables">Scatter</button><button data-k="L" data-m="a number over time">Time series</button><button data-k="H" data-m="numeric classes, touching bars">Histogram</button></span><div class="f" data-why="Two numeric variables: scatter."></div></div><div class="it" data-a="L"><span class="t">Show monthly sales across 3 years</span><span class="o"><button data-k="P" data-m="sorted bars and a cumulative line">Pareto</button><button data-k="Q" data-m="shares of a whole">Pie</button><button data-k="S" data-m="two categorical variables">Side-by-side</button><button data-k="T" data-m="two numeric variables">Scatter</button><button data-k="L" data-m="a number over time">Time series</button><button data-k="H" data-m="numeric classes, touching bars">Histogram</button></span><div class="f" data-why="A number over time: time series."></div></div><div class="it" data-a="H"><span class="t">Show how daily temperatures are spread</span><span class="o"><button data-k="P" data-m="sorted bars and a cumulative line">Pareto</button><button data-k="Q" data-m="shares of a whole">Pie</button><button data-k="S" data-m="two categorical variables">Side-by-side</button><button data-k="T" data-m="two numeric variables">Scatter</button><button data-k="L" data-m="a number over time">Time series</button><button data-k="H" data-m="numeric classes, touching bars">Histogram</button></span><div class="f" data-why="Numeric classes with touching bars: histogram."></div></div><button class="rt">↻ Retry all</button></div></section><section class="story" id="c7"><h3><span class="n">3.7</span>🚫 Good and bad charts</h3><p>A chart exists to make a pattern easy to see. Anything that hides it is bad. <b>Chartjunk</b> means decoration that adds no information: 3D bars, heavy backgrounds, pictures, too many colours. 3D especially distorts, because a bar looks bigger or smaller than its true height. Other faults: a vertical axis that does not start at zero makes small gaps look huge, and a pie with many slices cannot be read.</p><p><b>Clustered versus stacked bars.</b> When a bar chart has two categories (for example bank and gender), a <b>clustered</b> (side-by-side) chart puts the bars next to each other and compares groups directly. A <b>stacked</b> chart piles one category on top of the other and shows the total and its parts.</p><p><b>Metric and non-metric data.</b> Metric data are numbers you can do arithmetic on (interval and ratio, Topic 1). Non-metric data are labels and ranks (nominal and ordinal). Metric data go into histograms and scatter plots. Non-metric data go into bar and pie charts.</p><div class="remember"><b>Remember:</b> Plain beats fancy. Axis from zero. Stacked shows totals, clustered compares groups.</div></section><h2 id="take">Key takeaways</h2><div class="take"><ul><li><b>Table by data type</b>: summary table (one category), contingency table (two categories), ordered array or frequency distribution (numbers).</li><li><b>Class width</b> = range ÷ classes, rounded up. Frequencies add to n. Relative frequencies add to 1.</li><li><b>Categorical charts</b>: bar (compare), pie (share), Pareto (priorities), side-by-side (two variables).</li><li><b>Numeric charts</b>: histogram (counts), polygon (shape), ogive (cumulative), stem-and-leaf, scatter, time series.</li><li><b>Bar</b> has gaps. <b>Histogram</b> touches.</li></ul></div><template id="i-sumt"><h3>Summary table</h3><p class="one">Counts or percentages for each category.</p><div class="ln"><i>🧠</i><span>A tally sheet.</span></div><div class="ln"><i>✏️</i><span>In person 41%, internet 24%.</span></div></template><template id="i-cont_2"><h3>Contingency table <span class="say">(kon-TIN-jen-see)</span></h3><p class="one">A two-way count table: one variable down, one across.</p><div class="ln"><i>🧠</i><span>A seating chart of two traits.</span></div><div class="ln"><i>✏️</i><span>Invoice size × errors.</span></div></template><template id="i-oa"><h3>Ordered array</h3><p class="one">The raw data sorted small to large.</p><div class="ln"><i>🧠</i><span>Lining up students by height.</span></div><div class="ln"><i>✏️</i><span>Gives min, max and rough shape at once.</span></div></template><template id="i-fd"><h3>Frequency distribution</h3><p class="one">How many values fall in each class.</p><div class="ln"><i>🧠</i><span>Sorting coins into trays by size.</span></div><div class="ln"><i>✏️</i><span>10 to under 20: 6 values.</span></div></template><template id="i-cw"><h3>Class width</h3><p class="one">The size of each class interval.</p><div class="ln"><i>🧠</i><span>The width of each tray.</span></div><div class="ln"><i>✏️</i><span>Range ÷ number of classes.</span></div></template><template id="i-rf"><h3>Relative frequency</h3><p class="one">Frequency ÷ total. A share of the whole.</p><div class="ln"><i>🧠</i><span>Slice of a pizza.</span></div><div class="ln"><i>✏️</i><span>6 of 20 = 0.30.</span></div></template><template id="i-cf"><h3>Cumulative frequency</h3><p class="one">A running total up to this class.</p><div class="ln"><i>🧠</i><span>A running score.</span></div><div class="ln"><i>✏️</i><span>3, 9, 14, 18, 20.</span></div></template><template id="i-bar"><h3>Bar chart</h3><p class="one">Separate bars for categories.</p><div class="ln"><i>🧠</i><span>Shop shelves, each labelled.</span></div><div class="ln"><i>✏️</i><span>Gaps between bars. Categorical data.</span></div></template><template id="i-pie_2"><h3>Pie chart</h3><p class="one">Slices show shares of a whole.</p><div class="ln"><i>🧠</i><span>A pizza.</span></div><div class="ln"><i>✏️</i><span>Use when parts add to 100%.</span></div></template><template id="i-par_2"><h3>Pareto chart <span class="say">(pa-RAY-toh)</span></h3><p class="one">Bars sorted high to low plus a cumulative line.</p><div class="ln"><i>🧠</i><span>A priority list: fix the biggest first.</span></div><div class="ln"><i>✏️</i><span>The vital few causes.</span></div></template><template id="i-sbs"><h3>Side-by-side chart</h3><p class="one">Bars for two categorical variables together.</p><div class="ln"><i>🧠</i><span>Two shelves compared.</span></div><div class="ln"><i>✏️</i><span>Errors by invoice size.</span></div></template><template id="i-sl"><h3>Stem-and-leaf display</h3><p class="one">Digits split into stem and leaf. Shows shape and keeps the data.</p><div class="ln"><i>🧠</i><span>A histogram made of the actual numbers.</span></div><div class="ln"><i>✏️</i><span>Stem 1, leaves 6 7 7 = 16, 17, 17.</span></div></template><template id="i-hist_2"><h3>Histogram</h3><p class="one">Touching bars for numeric classes.</p><div class="ln"><i>🧠</i><span>Bars with no gaps, because the axis is continuous.</span></div><div class="ln"><i>✏️</i><span>Height = frequency.</span></div><div class="ln"><i>⚠️</i><span>Bars touch. A bar chart has gaps.</span></div></template><template id="i-poly"><h3>Polygon</h3><p class="one">Midpoints of the histogram joined by a line.</p><div class="ln"><i>🧠</i><span>Connect the tops of the bars.</span></div><div class="ln"><i>✏️</i><span>Starts and ends at zero.</span></div></template><template id="i-ogive"><h3>Ogive <span class="say">(OH-jive)</span></h3><p class="one">A cumulative line. Always rises.</p><div class="ln"><i>🧠</i><span>A staircase up to 100%.</span></div><div class="ln"><i>✏️</i><span>Read '% below X'.</span></div></template><template id="i-scat"><h3>Scatter diagram</h3><p class="one">Dots of two numeric variables.</p><div class="ln"><i>🧠</i><span>A map of pairs.</span></div><div class="ln"><i>✏️</i><span>Volume vs cost.</span></div></template><template id="i-ts"><h3>Time-series plot</h3><p class="one">One variable over time, joined by a line.</p><div class="ln"><i>🧠</i><span>A heartbeat monitor.</span></div><div class="ln"><i>✏️</i><span>Franchises by year.</span></div></template><template id="i-cat1"><h3>One categorical variable</h3><p class="one">Each person falls in one group.</p><div class="ln"><i>🧠</i><span>Sorting socks by colour.</span></div><div class="ln"><i>✏️</i><span>Banking channel used.</span></div><div class="ln"><i>💡</i><span>Show it in a summary table, then a bar or pie chart.</span></div></template><template id="i-cat2"><h3>Two categorical variables</h3><p class="one">Each person has two labels.</p><div class="ln"><i>🧠</i><span>Sock colour and sock size.</span></div><div class="ln"><i>✏️</i><span>Invoice size and error or no error.</span></div><div class="ln"><i>💡</i><span>Cross them in a contingency table, then a side-by-side chart.</span></div></template><template id="i-num1"><h3>One numeric variable</h3><p class="one">Each person has a number.</p><div class="ln"><i>🧠</i><span>Heights in a class.</span></div><div class="ln"><i>✏️</i><span>Daily high temperature.</span></div><div class="ln"><i>💡</i><span>Sort it, or group into classes. Then histogram.</span></div></template><template id="i-d"><h3>Your data</h3><p class="one">First ask what kind of data you hold.</p><div class="ln"><i>🧠</i><span>Check the label on the box before cooking.</span></div><div class="ln"><i>✏️</i><span>Categories or numbers? One variable or two?</span></div></template>
+<footer>Business Statistics · topic-wise study notes<br><a href="#" onclick="openAll(true);return false">Open all solutions</a> · <a href="#" onclick="openAll(false);return false">Close all</a></footer>
+</main>
+<div class="shift"><header class="top" style="position:static;border-top:1px solid var(--line)"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="t02.html">← T2</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><a class="sym" href="appendix.html">Symbols</a><span class="sp"></span><a href="t04.html">T4 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header></div>
+</body></html>

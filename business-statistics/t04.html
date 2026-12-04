@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BS S4 Averages and Spread of Data</title>
+<meta name="description" content="Mean, median, mode, geometric mean, range, IQR, variance, SD, CV, and which one to use when.">
+<style>
+:root{
+  --bg:#fbfaf7; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e4e1d8;
+  --accent:#1f5f8b; --accent-soft:#e8f1f8;
+  --fac:#7a4b00; --fac-soft:#fff6e5;
+  --spot:#0f6b4f; --spot-soft:#e8f6f0;
+  --hook:#6b3fa0; --hook-soft:#f3edfb;
+  --tip:#9a2b2b; --tip-soft:#fbecec;
+  --nfc:#555; --nfc-soft:#f1f1ef;
+  --code:#f4f2ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px 48px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.bar{max-width:1600px;margin:0 auto;padding:6px 24px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav.bar a,nav.bar span.dis{font-size:14px;text-decoration:none;padding:5px 9px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);white-space:nowrap}
+nav.bar span.dis{opacity:.4}
+nav.bar .sp{flex:1}
+h1{font-size:1.6rem;line-height:1.25;margin:22px 0 4px}
+h2{font-size:1.25rem;margin:34px 0 10px;padding-top:6px;border-top:2px solid var(--line)}
+h3{font-size:1.1rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 12px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.meta dt{font-weight:600;color:var(--muted);float:left;clear:left;width:118px}
+.meta dd{margin:0 0 4px 124px}
+@media (max-width:520px){.meta dt{float:none;width:auto}.meta dd{margin:0 0 6px 0}}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.toc a{font-size:13px;text-decoration:none;padding:4px 9px;border-radius:999px;background:var(--accent-soft)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:0}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.gloss b{display:block;color:var(--accent)}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.concept h3 .n{color:var(--muted);font-weight:500;margin-right:6px}
+.blk{border-radius:8px;padding:10px 12px;margin:10px 0}
+.lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+.lbl em{text-transform:none;font-weight:500;letter-spacing:0}
+.plain{background:var(--accent-soft)} .plain .lbl{color:var(--accent)}
+.fac{background:var(--fac-soft);border-left:4px solid var(--fac)} .fac .lbl{color:var(--fac)}
+.spot{background:var(--spot-soft)} .spot .lbl{color:var(--spot)}
+.hook{background:var(--hook-soft);border:1px dashed var(--hook)} .hook .lbl{color:var(--hook)}
+.tips{background:var(--tip-soft)} .tips .lbl{color:var(--tip)}
+.nfc{background:var(--nfc-soft);border:1.5px dashed var(--nfc);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.nfc .lbl{color:var(--nfc)}
+.nfc.check{border-color:var(--tip)} .nfc.check .lbl{color:var(--tip)}
+.blk p,.nfc p{margin:.3em 0}
+.blk ul,.nfc ul{margin:.2em 0;padding-left:1.2em}
+.blk li,.nfc li{margin:.15em 0}
+blockquote{margin:.3em 0;font-style:italic}
+.ex{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.ex .lbl{color:var(--ink)}
+.ex details{margin-top:6px}
+.ex summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+.ex .ans{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.src{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.tbl{overflow-x:auto}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.tag.no{background:var(--tip-soft);color:var(--tip)}
+.tag.ok{background:var(--spot-soft);color:var(--spot)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h3 a{text-decoration:none}
+code,.mono{background:var(--code);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:6px 10px;border-radius:6px;display:inline-block;margin:4px 0}
+footer{margin-top:30px;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin:8px 0}
+.legend span{padding:2px 8px;border-radius:6px}
+.themebtn{cursor:pointer;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+
+.overview{background:var(--accent-soft);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;margin:16px 0}
+.overview .lbl{color:var(--accent)}
+.overview p{margin:.4em 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;text-align:center}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+.flow.col>div{text-align:left}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.diag .cap{font-size:12px;color:var(--muted);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.tiles div{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.tiles b{display:block;color:var(--accent)}
+.orbit{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto auto auto;gap:6px;align-items:center;text-align:center;margin:8px 0}
+.orbit div{background:var(--accent-soft);border-radius:8px;padding:8px;font-size:14px}
+.orbit .mid{background:var(--fac-soft);border:2px solid var(--fac);font-weight:700;grid-column:2;grid-row:2}
+.orbit .t{grid-column:2;grid-row:1}.orbit .l{grid-column:1;grid-row:2}.orbit .r{grid-column:3;grid-row:2}.orbit .b{grid-column:2;grid-row:3}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px}
+.qa b{color:var(--accent)}
+.sess{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px}
+.sess a{text-decoration:none;padding:2px 8px;border-radius:999px;background:var(--accent-soft)}
+.one{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:8px 12px;margin:12px 0;font-weight:600}
+.story p{margin:.6em 0}.story ul,.story ol{margin:.4em 0 .6em;padding-left:1.3em}.story li{margin:.2em 0}
+.mine{color:var(--muted);font-size:.9em}
+.say{color:var(--muted);font-size:.82em;font-weight:400;font-style:italic}
+
+.story{margin:26px 0}
+.story h3{font-size:1.2rem;border-top:2px solid var(--line);padding-top:12px}
+.story .n{color:var(--muted);font-weight:500;margin-right:6px}
+.story p{margin:.7em 0}
+.defn{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0}
+.defn small{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--fac);margin-bottom:2px}
+.hk{color:var(--hook);margin:.8em 0}
+.mine{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--hook);border:1px dashed var(--hook);border-radius:999px;padding:0 6px;margin-right:4px;white-space:nowrap}
+.story ul,.story ol{margin:.4em 0;padding-left:1.3em}
+.story li{margin:.2em 0}
+.idx3{columns:3;column-gap:20px;list-style:none;padding:0;margin:8px 0}.idx3 li{break-inside:avoid;margin:4px 0;font-size:14px}.idx3 small{color:var(--muted)}@media(max-width:520px){.idx3{columns:2;column-gap:12px}}.bookidx{columns:3;column-gap:28px;margin:8px 0}.bookidx .grp{break-inside:avoid;margin:0 0 14px}.bookidx .L{font-size:20px;font-weight:700;color:var(--accent,#3b82f6);border-bottom:1px solid var(--line,#8884);margin:0 0 4px;padding-bottom:2px}.bookidx ul{list-style:none;padding:0;margin:0}.bookidx li{margin:3px 0;font-size:14px;line-height:1.35}.bookidx li a{margin-left:4px;font-size:12.5px}@media(max-width:820px){.bookidx{columns:2}}@media(max-width:420px){.bookidx{columns:1}}
+/* ---- collapsible left sidebar ---- */
+.side{position:fixed;top:0;left:0;bottom:0;width:290px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);
+  z-index:20;padding:10px 12px 40px;transition:transform .2s ease;font-size:14px;line-height:1.35}
+html.side-closed .side{transform:translateX(-100%)}
+.side .sh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;position:sticky;top:-10px;background:var(--card);padding:6px 0}
+.side .sh b{font-size:15px}
+.side button,.menubtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 9px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{margin:0}
+.side a{display:block;text-decoration:none;color:var(--ink);padding:4px 6px;border-radius:6px}
+.side a:hover{background:var(--accent-soft)}
+.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side .g>a{font-weight:700;margin-top:8px}
+.side .s a{padding-left:16px;color:var(--muted)}
+.side .s a.on{color:var(--accent)}
+.side .n{color:var(--muted);font-size:12px;margin-right:4px}
+.side .letters{display:flex;flex-wrap:wrap;gap:2px;padding:2px 6px 0 16px}
+.side .letters a{display:inline-block;padding:2px 6px;font-size:13px;color:var(--accent)}
+.side details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.side summary{cursor:pointer;font-weight:700;padding:4px 6px}
+.side .here{font-weight:700;color:var(--accent)}
+.menubtn{margin-right:2px}
+@media (min-width:1000px){html:not(.side-closed) .shift{margin-left:290px}}
+.shift{transition:margin-left .2s ease}
+@media (max-width:999px){.side{box-shadow:4px 0 18px rgba(0,0,0,.25)}}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0}
+.tiles2 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tiles2 a:hover{border-color:var(--accent)}
+.tiles2 b{color:var(--accent)}
+.tiles2 .tt{font-size:17px;line-height:1.35}
+.tiles2 small{color:var(--muted);display:block;margin-top:6px;line-height:1.45;font-size:14px}
+.simple{font-size:1.08rem;line-height:1.6;margin:10px 0 12px}
+.simple b.k{color:var(--accent)}
+.pic{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.pic b.k{color:var(--spot)}
+.clue{border-left:4px solid var(--hook);background:var(--hook-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.clue b.k{color:var(--hook)}
+.trap{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.trap b.k{color:var(--tip)}
+.remember{background:#10324a;color:#fff;border:1px solid #2a5a7c;border-radius:10px;padding:11px 14px;margin:14px 0 4px;font-size:1.02rem}
+.remember b{color:#9fd3ff}
+.remember .mine{color:#fff;border-color:#fff;opacity:.75}
+.tipx{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.tipx b.k{color:var(--fac)}
+.take{background:var(--spot-soft);border-radius:10px;padding:8px 14px}
+.take li{margin:.35em 0}
+.spotter td:first-child{width:45%}
+.revsrc{font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;text-decoration:none;color:var(--muted);vertical-align:middle}
+.rv2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.box h4{margin:4px 0 6px;font-size:.98rem}
+.fxk{font-size:.85em;color:var(--muted);margin:-4px 0 8px 4px}
+.fx{font-family:ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+.qa{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;margin:8px 0}
+.qa .q{margin:0 0 4px} .qa .q b{color:var(--accent)} .qa .a{margin:0} .qa .a>b:first-child{color:#2e7d4f}
+.ladder{list-style:none;counter-reset:none;padding:0;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.ladder li{padding:6px 12px;border-top:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.ladder li:first-child{border-top:0}
+.ladder.pr li{font-family:inherit;font-size:15px;line-height:1.55}
+.ladder.pr{counter-reset:st}.ladder.pr li{counter-increment:st}.ladder.pr li::before{content:counter(st);display:inline-block;min-width:1.5em;margin-right:8px;font-weight:700;color:var(--accent)}
+.rc dl{display:grid;grid-template-columns:78px 1fr;gap:4px 10px;margin:4px 0 6px;font-size:14px}
+.rc dt{font-weight:600;color:var(--muted)} .rc dd{margin:0}
+.fxi{font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+.rev h2{margin-top:34px}
+@media(max-width:640px){table.gt,table.gt tbody,table.gt tr,table.gt td{display:block;width:auto}table.gt tr:first-child{display:none}table.gt tr{border-bottom:1px solid var(--line);padding:4px 0}table.gt td{border:0;padding:3px 10px}table.gt td.mg{margin-top:10px;border-radius:6px}}
+td.mg{background:var(--accent-soft);font-weight:600;white-space:normal} td.mg small{display:block;font-weight:400;color:var(--muted)}
+@media (max-width:520px){nav.bar a.sym{display:none}nav.bar{gap:4px;padding:6px 10px;flex-wrap:nowrap}nav.bar a,nav.bar span.dis{padding:4px 7px;font-size:13px}.themebtn{padding:2px 6px}}
+
+/* ---- charts and learning aids ---- */
+.fig{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+svg.ch{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+svg.ch text{fill:var(--ink);font-family:inherit}
+svg.ch .tick{font-size:10px;fill:var(--muted)} svg.ch .val{font-size:10px} svg.ch .val2{font-size:9px;fill:var(--tip)}
+svg.ch .lab{font-size:11px;font-weight:600} svg.ch .pv{font-size:10px;fill:#fff;font-weight:700} svg.ch .aval{font-size:12px;font-weight:700;fill:var(--accent)}
+svg.ch .rv{font-size:10px;font-weight:700;fill:var(--tip)}
+svg.ch .ax{stroke:var(--muted);stroke-width:1} svg.ch .grid{stroke:var(--line);stroke-width:1}
+svg.ch .b1{fill:var(--accent)} svg.ch .b2{fill:var(--fac)} svg.ch .b3{fill:var(--spot)} svg.ch .b4{fill:var(--hook)} svg.ch .b5{fill:var(--tip)} svg.ch .b6{fill:var(--muted)}
+svg.ch .sl{stroke:var(--card);stroke-width:1.5} svg.ch .edge{stroke:var(--card);stroke-width:1}
+svg.ch .ln{stroke:var(--tip);stroke-width:2;fill:none} svg.ch .dot{fill:var(--accent)} svg.ch .dot2{fill:var(--tip)}
+svg.ch .curve{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .area{fill:var(--accent);opacity:.35}
+svg.ch .acc{fill:var(--spot);opacity:.25} svg.ch .rej{fill:var(--tip);opacity:.55}
+svg.ch .mid{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 2} svg.ch .meanl{stroke:var(--tip);stroke-width:1.5;stroke-dasharray:1 2}
+svg.ch .c1{stroke:var(--accent);stroke-width:2;fill:none} svg.ch .c2{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .c3{stroke:var(--tip);stroke-width:2;fill:none}
+svg.ch .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5} svg.ch .med{stroke:var(--tip);stroke-width:2.5} svg.ch .wh{stroke:var(--ink);stroke-width:1.5}
+svg.ch .frame{fill:none;stroke:var(--muted)} svg.ch .va{fill:var(--accent);opacity:.3;stroke:var(--accent)} svg.ch .vb{fill:var(--fac);opacity:.3;stroke:var(--fac)}
+.family{border:2px solid var(--accent);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.family>.lbl{color:var(--accent)} .family .not{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:15px}
+.family .not b{color:var(--tip)}
+.decide{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.decide .lbl{color:var(--spot)} .decide ol{margin:.3em 0;padding-left:1.4em} .decide li{margin:.25em 0}
+.look td:first-child{font-weight:600} .look th{background:var(--tip-soft)}
+.tmpl{border:1.5px dashed var(--fac);border-radius:8px;padding:9px 12px;margin:12px 0;background:var(--fac-soft)}
+.tmpl .lbl{color:var(--fac)} .tmpl ol{margin:.3em 0;padding-left:1.4em}
+.lesson{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.lesson b.k{color:var(--tip)}
+@media print{.side,.menubtn{display:none}.shift{margin-left:0!important}header.top{position:static}.ex details{display:block}.ex details>*{display:block}}
+
+.tree{overflow-x:auto;padding:6px 0 14px}
+.tree ul{display:flex;justify-content:center;list-style:none;margin:0;padding:18px 0 0;position:relative;width:max-content;min-width:100%}
+.tree li{position:relative;padding:18px 8px 0;text-align:center;list-style:none}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;border-top:2px solid var(--line);width:50%;height:18px}
+.tree li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0}
+.tree li:last-child::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:18px}
+.tree>ul{padding-top:0}
+.nd{font:inherit;cursor:pointer;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:12px;padding:8px 14px 8px;min-width:104px;font-weight:700;position:relative;line-height:1.25}
+.nd small{display:block;font-weight:500;font-size:.74em;color:var(--muted);margin-top:2px}
+.nd::after{content:"i";position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--card);font:700 11px/18px Georgia,serif;text-align:center}
+.nd:hover,.nd.on{box-shadow:0 0 0 3px var(--accent-soft),0 2px 8px rgba(0,0,0,.18);transform:translateY(-1px)}
+.nd.cN{border-color:var(--accent);background:var(--accent-soft)}.nd.cN::after{background:var(--accent)}
+.nd.cO{border-color:var(--spot);background:var(--spot-soft)}.nd.cO::after{background:var(--spot)}
+.nd.cI{border-color:var(--fac);background:var(--fac-soft)}.nd.cI::after{background:var(--fac)}
+.nd.cR{border-color:var(--hook);background:var(--hook-soft)}.nd.cR::after{background:var(--hook)}
+.nd.cX{border-color:var(--muted);background:var(--code)}.nd.cX::after{background:var(--muted)}
+.hint{color:var(--muted);font-size:.85em;margin:2px 0 8px}
+/* popover beside the tapped item */
+#pop{position:absolute;z-index:70;width:340px;max-width:calc(100vw - 24px);background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:12px 14px 12px;display:none}
+#pop.open{display:block}
+#pop h3{margin:0 26px 2px 0;font-size:1.1em;line-height:1.2}
+#pop .say{font-size:.8em;color:var(--muted);font-weight:500}
+#pop .x{position:absolute;top:6px;right:8px;border:0;background:var(--code);color:var(--ink);width:26px;height:26px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1}
+#pop .one{font-size:1.02em;font-weight:600;margin:6px 0 8px}
+#pop .ln{display:flex;gap:8px;margin:6px 0;font-size:.93em;line-height:1.35}
+#pop .ln i{font-style:normal;flex:0 0 22px;font-size:1.15em}
+#pop details{margin-top:6px;font-size:.85em;color:var(--muted)}
+#pop details summary{cursor:pointer;font-weight:700}
+.popon{outline:3px solid var(--ink);outline-offset:2px}
+.jg{border-bottom:2px dotted var(--accent);cursor:pointer;color:inherit;font-weight:600;background:var(--accent-soft);border-radius:4px;padding:0 3px}
+.jg:hover{background:var(--fac-soft)}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:80}
+/* ladder */
+.lad{display:flex;flex-direction:column-reverse;gap:8px;margin:12px 0;max-width:560px}
+.lad .rung{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;cursor:pointer;border:2px solid;border-radius:14px;padding:10px 14px;color:var(--ink)}
+.lad .rung .em{font-size:1.9em;line-height:1}
+.lad .rung b{font-size:1.1em;display:block}
+.lad .rung span.p{font-size:.88em;color:var(--muted)}
+.lad .rung.cN{margin-left:0;border-color:var(--accent);background:var(--accent-soft)}
+.lad .rung.cO{margin-left:22px;border-color:var(--spot);background:var(--spot-soft)}
+.lad .rung.cI{margin-left:44px;border-color:var(--fac);background:var(--fac-soft)}
+.lad .rung.cR{margin-left:66px;border-color:var(--hook);background:var(--hook-soft)}
+@media(max-width:520px){.lad .rung.cO{margin-left:10px}.lad .rung.cI{margin-left:20px}.lad .rung.cR{margin-left:30px}}
+.lad .rung:hover{box-shadow:0 2px 10px rgba(0,0,0,.2)}
+/* flip glossary */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.gl .fc{font:inherit;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);text-align:left;min-height:84px}
+.gl .fc b{display:block;font-size:1em}
+.gl .fc small{display:block;color:var(--muted);margin-top:2px}
+.gl .fc .bk{display:none;font-size:.86em}
+.gl .fc.fl{background:var(--fac-soft);border-color:var(--fac)}
+.gl .fc.fl .ft{display:none}.gl .fc.fl .bk{display:block}
+.big{font-size:1.5em;line-height:1.1}
+.mission{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;background:var(--card);margin:10px 0}
+.mission b{font-size:1.05em}
+.emo{font-size:1.4em;margin-right:6px}
+/* wizard */
+.wiz{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card);margin:12px 0}
+.wiz .trail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wiz .trail span{font-size:.78em;padding:2px 9px;border-radius:99px;background:var(--code);color:var(--muted)}
+.wiz .q{font-size:1.12em;font-weight:700;margin:4px 0 4px}
+.wiz .sub{color:var(--muted);font-size:.9em;margin:0 0 10px}
+.wiz .bt{display:flex;gap:10px;flex-wrap:wrap}
+.wiz button{font:inherit;cursor:pointer;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:8px 18px;font-weight:700}
+.wiz button.no{border-color:var(--muted);background:var(--code)}
+.wiz .res{padding:12px 14px;border-radius:12px;font-size:1.05em}
+.wiz .res b.big{font-size:1.5em;display:block}
+.wiz .rs{margin-top:10px;font-size:.85em;background:none;border:1px solid var(--line);color:var(--muted);padding:4px 12px}
+.res.cN{background:var(--accent-soft)}.res.cO{background:var(--spot-soft)}.res.cI{background:var(--fac-soft)}.res.cR{background:var(--hook-soft)}
+/* sorter board */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.board .col{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+.board .col h4{margin:0 0 6px;font-size:.95em;padding:4px 8px;border-radius:8px}
+.board .col h4 small{display:block;font-weight:500;color:var(--muted)}
+.board .col.cN h4{background:var(--accent-soft);color:var(--accent)}
+.board .col.cO h4{background:var(--spot-soft);color:var(--spot)}
+.board .col.cI h4{background:var(--fac-soft);color:var(--fac)}
+.board .col.cR h4{background:var(--hook-soft);color:var(--hook)}
+.board .col.cN{border-color:var(--accent)}.board .col.cO{border-color:var(--spot)}.board .col.cI{border-color:var(--fac)}.board .col.cR{border-color:var(--hook)}
+.chip{display:block;width:100%;text-align:left;font:inherit;font-size:.86em;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;margin:4px 0}
+.chip:hover{border-color:var(--ink)}
+.chip.star{border-style:dashed;font-weight:700}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.board{grid-template-columns:1fr}}
+/* same thing two records */
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:8px 0}
+.pair .s{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.pair .s b{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.85em;margin-top:4px;color:#fff}
+.pair .m{align-self:center;font-size:1.3em;color:var(--muted)}
+.pair .s.cO b{background:var(--spot)}.pair .s.cR b{background:var(--hook)}.pair .s.cN b{background:var(--accent)}.pair .s.cI b{background:var(--fac)}
+.pair .s small{display:block;color:var(--muted)}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.pair .m{transform:rotate(90deg);text-align:center}}
+/* matrix */
+.mx{overflow-x:auto;margin:10px 0}
+.mx table{border-collapse:separate;border-spacing:3px;width:100%;min-width:640px;font-size:.88em}
+.mx th{font-weight:700;padding:6px 4px;text-align:center}
+.mx th.g{background:var(--code);border-radius:8px}
+.mx td{text-align:center;padding:7px 4px;border-radius:8px}
+.mx td.rh{text-align:left;font-weight:700;white-space:nowrap}
+.mx td.y{background:var(--spot-soft);color:var(--spot);font-weight:700}
+.mx td.n{background:var(--tip-soft);color:var(--tip);opacity:.75}
+.mx td.p{background:var(--fac-soft);color:var(--fac);font-weight:700}
+.mx td.rh.cN{background:var(--accent-soft);color:var(--accent)}.mx td.rh.cO{background:var(--spot-soft);color:var(--spot)}
+.mx td.rh.cI{background:var(--fac-soft);color:var(--fac)}.mx td.rh.cR{background:var(--hook-soft);color:var(--hook)}
+.legend{font-size:.82em;color:var(--muted)}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pairs .pp{border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--card);font-weight:700}
+.pairs .pp i{font-style:normal;color:var(--muted);padding:0 6px}
+.notspread{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.notspread span{border:2px dashed var(--tip);background:var(--tip-soft);color:var(--tip);border-radius:10px;padding:5px 12px;font-weight:700;font-size:.9em}
+.notspread span small{display:block;font-weight:500;color:var(--muted)}
+/* drill */
+.drill{margin:10px 0}
+.drill .it{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;background:var(--card)}
+.drill .it .t{flex:1 1 220px;font-weight:600}
+.drill .it .o{display:flex;flex-wrap:wrap;gap:4px}
+.drill .it .o button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 10px;margin-left:4px}
+.drill .it .f{flex:1 1 100%;font-size:.9em;display:none;padding:6px 10px;border-radius:8px}
+.drill .it.ok .f{display:block;background:var(--spot-soft)}
+.drill .it.bad .f{display:block;background:var(--tip-soft)}
+.drill .it.ok.bad .f{background:var(--spot-soft)}
+.drill .it .o button.right{border-color:var(--spot);background:var(--spot-soft)}
+.drill .it .o button.wrong{border-color:var(--tip);background:var(--tip-soft)}
+.drill .sc{font-weight:700;margin:6px 0}
+.drill .rt{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:4px 12px;margin-top:4px}
+.drill .o button:disabled{opacity:.6;cursor:default}
+/* line-up */
+.lu{position:relative;margin:14px 0 54px}
+.lu .row{display:grid;gap:3px}
+.lu .p{aspect-ratio:1;border-radius:6px;min-width:10px}
+.lu .mk{position:absolute;top:100%;transform:translateX(-50%);text-align:center;font-size:.75em;font-weight:700;margin-top:2px;line-height:1.15}
+.lu .mk::before{content:"▲";display:block;color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82em;color:var(--muted);margin-bottom:8px}
+.key .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chip.plain{cursor:default}
+.dg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.dg .gb{border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}
+.dg .gb small{display:block;color:var(--muted);font-size:.78em;margin-bottom:2px}
+.dg .dots{display:grid;grid-template-columns:repeat(3,18px);gap:6px}
+.dg .dt{width:18px;height:18px;border-radius:50%;background:var(--line)}
+.dg .dt.pk{background:var(--tip);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tip)}
+.zn{margin:10px 0;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.zn svg{width:100%;height:auto;max-height:230px}
+.zn .zc{fill:none;stroke:var(--ink);stroke-width:2}.zn .zr{fill:#c0392b;opacity:.45}.zn .zg{fill:#2e8b6f;opacity:.22}
+.zn .zt{font-size:9.5px;fill:var(--muted);text-anchor:middle}.zn .zk{font-size:10px;font-weight:700;text-anchor:middle}
+.zn .zd{fill:var(--ink);stroke:var(--card);stroke-width:2}.zn .zv{stroke:var(--ink);stroke-dasharray:3 3}
+.zn input{width:100%}.zn .zo{font-weight:600;margin:6px 0 0}.zn .zo.rj{color:#b03a2e}.zn .zo.kp{color:#1e7d5f}
+/* mistakes */
+.mist{display:grid;gap:8px;margin:10px 0}
+.mist .r{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.mist .bad{background:var(--tip-soft);border-radius:8px;padding:5px 9px;text-decoration:line-through;text-decoration-color:var(--tip)}
+.mist .good{background:var(--spot-soft);border-radius:8px;padding:5px 9px;font-weight:700}
+.mist .w{grid-column:1/-1;font-size:.82em;color:var(--muted)}
+@media(max-width:600px){.mist .r{grid-template-columns:1fr}.mist .r span.ar{display:none}}
+.ans4{overflow-x:auto}
+</style><script>
+(function(){
+ try{var t=localStorage.getItem('notes-theme'); if(t) document.documentElement.setAttribute('data-theme',t);}catch(e){}
+ window.toggleTheme=function(){
+   var cur=document.documentElement.getAttribute('data-theme');
+   var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+   var next=(cur?cur==='dark':dark)?'light':'dark';
+   document.documentElement.setAttribute('data-theme',next);
+   try{localStorage.setItem('notes-theme',next);}catch(e){}
+ };
+ window.openAll=function(open){document.querySelectorAll('main details').forEach(function(d){d.open=open;});};
+ var narrow=window.innerWidth<1000, st=null;
+ try{st=localStorage.getItem('notes-side');}catch(e){}
+ if(narrow||st==='closed') document.documentElement.classList.add('side-closed');
+ window.toggleSide=function(){
+   var c=document.documentElement.classList.toggle('side-closed');
+   if(window.innerWidth>=1000){try{localStorage.setItem('notes-side',c?'closed':'open');}catch(e){}}
+ };
+ document.addEventListener('DOMContentLoaded',function(){
+   var side=document.querySelector('.side'); if(!side) return;
+   side.addEventListener('click',function(e){ if(e.target.closest('a')&&window.innerWidth<1000) document.documentElement.classList.add('side-closed'); });
+   var links=[].slice.call(side.querySelectorAll('a[href^="#"]'));
+   var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+   function mark(){
+     var y=window.scrollY+90, cur=-1;
+     for(var i=0;i<targets.length;i++){ if(targets[i]&&targets[i].getBoundingClientRect().top+window.scrollY<=y) cur=i; }
+     links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+   }
+   window.addEventListener('scroll',mark,{passive:true}); mark();
+ });
+})();
+</script><script>
+(function(){
+ function $(s,r){return (r||document).querySelector(s)}
+ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+ document.addEventListener('DOMContentLoaded',function(){
+  var p=document.createElement('div');p.id='pop';p.setAttribute('role','dialog');document.body.appendChild(p);
+  var pr=document.createElement('div');pr.id='prog';document.body.appendChild(pr);
+  window.addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+  var last=null;
+  function close(){p.classList.remove('open');if(last)last.classList.remove('popon');last=null}
+  function place(el){
+    var r=el.getBoundingClientRect(),sx=window.pageXOffset,sy=window.pageYOffset,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+    var W=Math.min(340,vw-24);p.style.width=W+'px';
+    var h=p.offsetHeight,left,top;
+    if(el.classList.contains('nd')){left=Math.min(Math.max(8,r.left+r.width/2-W/2),vw-W-8);top=r.bottom+10}
+    else if(vw>=700&&r.right+12+W<=vw-8){left=r.right+12;top=r.top}
+    else if(vw>=700&&r.left-12-W>=8){left=r.left-12-W;top=r.top}
+    else{left=Math.min(Math.max(8,r.left),vw-W-8);top=r.bottom+10;if(top+h>vh-8&&r.top-10-h>8)top=r.top-10-h}
+    if(top+h>vh-8)top=Math.max(8,vh-8-h);
+    if(top<8)top=8;
+    p.style.left=(left+sx)+'px';p.style.top=(top+sy)+'px';
+  }
+  function open(id,el){
+    var t=document.getElementById('i-'+id);if(!t)return;
+    p.innerHTML='<button class="x" aria-label="Close">×</button>'+t.innerHTML;
+    $('.x',p).onclick=close;p.classList.add('open');
+    if(last)last.classList.remove('popon');el.classList.add('popon');last=el;place(el);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-i]');
+    if(b){e.stopPropagation();if(last===b&&p.classList.contains('open')){close();return}open(b.getAttribute('data-i'),b);return}
+    if(p.classList.contains('open')&&!e.target.closest('#pop'))close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('resize',function(){if(last&&p.classList.contains('open'))place(last)});
+  $$('.fc').forEach(function(f){f.onclick=function(){f.classList.toggle('fl')}});
+  /* wizard */
+  $$('.wiz').forEach(function(w){
+    var d=JSON.parse(w.getAttribute('data-w')),trail=[];
+    function show(id){
+      var n=d.n[id],h='';
+      h+='<div class="trail">'+trail.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>';
+      if(n.res){
+        h+='<div class="res '+n.c+'"><b class="big">'+n.res+'</b>'+n.why+'</div><button class="rs">Start again</button>';
+      }else{
+        h+='<div class="q">'+n.q+'</div>'+(n.sub?'<p class="sub">Topic-wise study notes</p>':'')+'<div class="bt"><button class="yes">Yes</button><button class="no">No</button></div>';
+      }
+      w.innerHTML=h;
+      var y=$('.yes',w),no=$('.no',w),rs=$('.rs',w);
+      if(y)y.onclick=function(){trail.push(n.t+' Yes');show(n.y)};
+      if(no)no.onclick=function(){trail.push(n.t+' No');show(n.n)};
+      if(rs)rs.onclick=function(){trail=[];show(d.start)};
+    }
+    show(d.start);
+  });
+  /* drill: any option clickable, retry allowed */
+  $$('.drill').forEach(function(dr){
+    var items=$$('.it',dr),sc=$('.sc',dr);
+    function score(){var s=0,f=0;items.forEach(function(it){if(it.classList.contains('ok')){s++;if(!it.getAttribute('data-tried'))f++}});sc.textContent='Solved '+s+' of '+items.length+' · first try '+f}
+    items.forEach(function(it){
+      var fb=$('.f',it);
+      $$('.o button',it).forEach(function(b){
+        b.onclick=function(){
+          var done=it.classList.contains('ok');
+          if(done){
+            if(b.getAttribute('data-k')===it.getAttribute('data-a'))return;
+            b.classList.add('wrong');
+            fb.innerHTML='✓ '+fb.getAttribute('data-why')+'<br>✗ Not '+b.textContent+'. '+b.textContent+' = '+b.getAttribute('data-m')+'.';
+            return;
+          }
+          if(b.getAttribute('data-k')===it.getAttribute('data-a')){
+            it.classList.remove('bad');it.classList.add('ok');b.classList.add('right');
+            fb.innerHTML='✓ '+fb.getAttribute('data-why');
+          }else{
+            it.classList.add('bad');it.setAttribute('data-tried','1');b.classList.add('wrong');
+            fb.innerHTML='✗ Not '+b.textContent+'. '+b.textContent+' = '+b.getAttribute('data-m')+'. Try another.';
+          }
+          score();
+        };
+      });
+    });
+    $('.rt',dr).onclick=function(){items.forEach(function(it){it.classList.remove('ok','bad');it.removeAttribute('data-tried');$('.f',it).innerHTML='';$$('.o button',it).forEach(function(b){b.classList.remove('right','wrong');b.disabled=false})});sc.textContent='Score: 0 / 0'};
+  });
+
+  /* z explorer */
+  function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+  function cdf(z){return 0.5*(1+erf(z/Math.SQRT2))}
+  function pdf(z){return Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)}
+  $$('.zx').forEach(function(w){
+    var sl=$('input',w),mode='L',X=function(z){return 180+z*50},Y=function(z){return 128-pdf(z)*290};
+    var pl=$('.zl',w),pf=$('.zf',w),zz=$('.zz',w),zt=$('.zt',w),zv=$('.zv',w),zo=$('.zo',w);
+    var curve='';for(var z=-3.6;z<=3.601;z+=0.1)curve+=(curve?'L':'M')+X(z).toFixed(1)+' '+Y(z).toFixed(1);pl.setAttribute('d',curve);
+    function shade(a,b){var d='M'+X(a).toFixed(1)+' 128';for(var z=a;z<=b+1e-9;z+=0.05)d+='L'+X(z).toFixed(1)+' '+Y(z).toFixed(1);return d+'L'+X(b).toFixed(1)+' 128Z'}
+    function upd(){var z=parseFloat(sl.value),a,b,p,txt;
+      if(mode==='L'){a=-3.6;b=z;p=cdf(z);txt='P(Z < '+z.toFixed(2)+')'}
+      else if(mode==='R'){a=z;b=3.6;p=1-cdf(z);txt='P(Z > '+z.toFixed(2)+')'}
+      else if(mode==='M'){a=Math.min(0,z);b=Math.max(0,z);p=Math.abs(cdf(z)-0.5);txt='Area from the mean to z = '+z.toFixed(2)}
+      else{var q=Math.abs(z);a=-q;b=q;p=2*cdf(q)-1;txt='P(−'+q.toFixed(2)+' < Z < '+q.toFixed(2)+')'}
+      if(b<a){var t=a;a=b;b=t}
+      pf.setAttribute('d',shade(a,b));zz.setAttribute('x1',X(z));zz.setAttribute('x2',X(z));zt.setAttribute('x',X(z));zt.textContent='z='+z.toFixed(2);
+      zv.textContent=z.toFixed(2);zo.textContent=txt+' = '+p.toFixed(4)+' ('+(p*100).toFixed(2)+'%)'}
+    sl.oninput=upd;$$('.zb button',w).forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-m');$$('.zb button',w).forEach(function(x){x.classList.remove('on2')});b.classList.add('on2');upd()}});upd();
+  });
+
+  /* decision zones */
+  $$('.zn').forEach(function(w){
+    var K=w.getAttribute('data-k'),C=parseFloat(w.getAttribute('data-c')),SE=parseFloat(w.getAttribute('data-se')),U=w.getAttribute('data-u'),CN=w.getAttribute('data-n');
+    var x=parseFloat(w.getAttribute('data-x')),sl=w.getAttribute('data-s')==='1';
+    var crit=K==='T'?1.96:1.645,NS='http://www.w3.org/2000/svg';
+    var X=function(z){return 180+z*48},Y=function(z){return 118-Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*245};
+    function path(a,b,close){var d='',z;for(z=a;z<=b+1e-9;z+=0.05)d+=(d?'L':'M')+X(z).toFixed(1)+' '+Y(z).toFixed(1);return close?d+'L'+X(b).toFixed(1)+' 118L'+X(a).toFixed(1)+' 118Z':d}
+    function fmt(v){return (Math.round(v*100)/100)+''}
+    var h='<svg viewBox="0 0 360 165" role="img" aria-label="decision picture">';
+    var zones=K==='L'?[[-3.6,-crit,1],[-crit,3.6,0]]:K==='R'?[[-3.6,crit,0],[crit,3.6,1]]:[[-3.6,-crit,1],[-crit,crit,0],[crit,3.6,1]];
+    zones.forEach(function(z){h+='<path class="'+(z[2]?'zr':'zg')+'" d="'+path(z[0],z[1],1)+'"/>'});
+    h+='<path class="zc" d="'+path(-3.6,3.6,0)+'"/><line x1="10" y1="118" x2="350" y2="118" stroke="var(--muted)"/>';
+    var rx=K==='R'?X(2.7):X(-2.7);
+    if(K!=='R')h+='<text class="zk" x="'+X(-2.75)+'" y="82" fill="#b03a2e">REJECT</text><text class="zt" x="'+X(-2.75)+'" y="93" fill="#b03a2e">H₀ here</text>';
+    if(K!=='L')h+='<text class="zk" x="'+X(2.75)+'" y="82" fill="#b03a2e">REJECT</text><text class="zt" x="'+X(2.75)+'" y="93" fill="#b03a2e">H₀ here</text>';
+    h+='<text class="zk" x="180" y="92" fill="#1e7d5f">KEEP H₀</text><text class="zt" x="180" y="104">could easily be luck</text>';
+    [-2,0,2].forEach(function(z){h+='<text class="zt" x="'+X(z)+'" y="132">'+fmt(C+z*SE)+(U?' '+U:'')+'</text><text class="zt" x="'+X(z)+'" y="144" opacity=".7">'+(z===0?CN:(z>0?'+':'−')+Math.abs(z)+' steps')+'</text>'});
+    h+='<text class="zt" x="30" y="158">← lower</text><text class="zt" x="330" y="158">higher →</text>';
+    h+='<line class="zv" x1="0" y1="118" x2="0" y2="40"/><circle class="zd" cx="0" cy="0" r="5"/><text class="zt" x="0" y="30" font-weight="700" style="fill:var(--ink)"></text></svg>';
+    if(sl)h+='<input type="range" min="'+(C-3.5*SE)+'" max="'+(C+3.5*SE)+'" step="'+(SE/20)+'" value="'+x+'" aria-label="sample value">';
+    h+='<p class="zo"></p>';w.innerHTML=h;
+    var dot=$('.zd',w),ln=$('.zv',w),lab=$('text[font-weight]',w),zo=$('.zo',w);
+    function upd(){var v=sl?parseFloat($('input',w).value):x,z=(v-C)/SE,zc=Math.max(-3.5,Math.min(3.5,z));
+      dot.setAttribute('cx',X(zc));dot.setAttribute('cy',Y(zc));ln.setAttribute('x1',X(zc));ln.setAttribute('x2',X(zc));ln.setAttribute('y2',Y(zc)-6);ln.setAttribute('y1',118);lab.setAttribute('x',Math.max(60,Math.min(300,X(zc))));lab.setAttribute('y',12);lab.textContent='your sample '+fmt(v)+(U?' '+U:'');
+      var red=K==='L'?z<-crit:K==='R'?z>crit:Math.abs(z)>crit;
+      var side=z<0?'below':'above';
+      zo.className='zo '+(red?'rj':'kp');
+      zo.textContent='Your sample is '+Math.abs(z).toFixed(2)+' steps '+side+' the '+CN+'. '+(red?'That is inside the red zone, so REJECT H₀: too far to blame on luck.':'That is in the green zone, so KEEP H₀: this gap can easily be luck.')}
+    if(sl)$('input',w).oninput=upd;upd();
+  });
+ });
+})();
+</script></head>
+<body><aside class="side" aria-label="Contents"><div class="sh"><b>On this page</b><button onclick="toggleSide()" aria-label="Hide contents" title="Hide">«</button></div><ul><li class="g"><a href="#gA">Part 1. Two questions, two families</a></li><li class="s"><a href="#c1"><span class="n">4.1</span>🧭 Where is the middle? How wide is it?</a></li><li class="g"><a href="#gB">Part 2. The centres</a></li><li class="s"><a href="#c2"><span class="n">4.2</span>⚖️ Mean, median, mode</a></li><li class="s"><a href="#c3"><span class="n">4.3</span>📈 Geometric mean: for growth</a></li><li class="s"><a href="#c4"><span class="n">4.4</span>🔪 Quartiles: cut the queue in four</a></li><li class="g"><a href="#gC">Part 3. The spreads</a></li><li class="s"><a href="#c5"><span class="n">4.5</span>📏 Range and IQR</a></li><li class="s"><a href="#c6"><span class="n">4.6</span>📐 Variance, SD and CV</a></li><li class="g"><a href="#gD">Part 4. Choose the pair</a></li><li class="s"><a href="#c7"><span class="n">4.7</span>🧪 The golden pairing rule</a></li><li class="s"><a href="#c8"><span class="n">4.8</span>🧮 When the data comes in classes (grouped data)</a></li><li class="s"><a href="#c9"><span class="n">4.9</span>🔢 Sample or population: divide by n or n − 1?</a></li><li class="g"><a href="#take">Key takeaways</a></li></ul><details><summary>All topics</summary><ul><li><a href="index.html"><span class="n"></span>Home: index and exams</a></li><li><a href="t01.html"><span class="n">T1</span>Data and Measurement Scales (NOIR)</a></li><li><a href="t02.html"><span class="n">T2</span>Collecting Data: Population, Sample and Sampling</a></li><li><a href="t03.html"><span class="n">T3</span>Organising and Displaying Data</a></li><li><a href="t04.html" class="here"><span class="n">T4</span>Averages and Spread of Data</a></li><li><a href="t05.html"><span class="n">T5</span>Shape, Position and Covariance</a></li><li><a href="t06.html"><span class="n">T6</span>Probability</a></li><li><a href="t07.html"><span class="n">T7</span>Random Variables and Discrete Distributions</a></li><li><a href="t08.html"><span class="n">T8</span>The Normal Distribution: Finding Chances for Measured Data</a></li><li><a href="t09.html"><span class="n">T9</span>From a Sample to the Truth: Sampling Distributions and Confidence Intervals</a></li><li><a href="t10.html"><span class="n">T10</span>Hypothesis Testing: Is the Claim Wrong, or Is It Just Luck?</a></li><li><a href="t11.html"><span class="n">T11</span>Chi-Square, F Test and ANOVA: Comparing Spreads, Counts and Many Averages</a></li><li><a href="t12.html"><span class="n">T12</span>Correlation and Regression</a></li><li><a href="t13.html"><span class="n">T13</span>Non-Parametric Tests</a></li><li><a href="t14.html"><span class="n">T14</span>Linear Programming</a></li><li><a href="t15.html"><span class="n">T15</span>Decision Analysis: Choosing Between Options When the Outcome Is Uncertain</a></li><li><a href="t16.html"><span class="n">T16</span>Exam Game Plan: 8 Hours, Reading Questions, Finding Pages in an Open Book</a></li><li><a href="quick-revision.html"><span class="n"></span>Quick revision</a></li><li><a href="appendix.html"><span class="n">A</span>Appendix: symbols</a></li></ul></details></aside><header class="top shift"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="t03.html">← T3</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><a class="sym" href="appendix.html">Symbols</a><span class="sp"></span><a href="t05.html">T5 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header>
+<main class="wrap shift">
+<p class="sub">Topic-wise study notes</p><h1>Averages and Spread of Data</h1><dl class="meta"><dt>Goal</dt><dd>Know the five averages and spreads, and pick the right pair for any data</dd><dt>EC-2 lesson</dt><dd>Ordinal satisfaction was answered with mean and SD (standard deviation). It needs median and IQR (interquartile range)</dd></dl><h2 id="gA">Part 1. Two questions, two families</h2><section class="story" id="c1"><h3><span class="n">4.1</span>🧭 Where is the middle? How wide is it?</h3><p><b>Situation.</b> A manager has 500 salaries. Nobody can read 500 numbers, so she wants two summaries. <b>Where is the centre?</b> A typical salary, called <span class="jg" data-i="ct">central tendency</span>. <b>How spread out is it?</b> Whether people earn about the same or wildly different amounts, called <span class="jg" data-i="disp">dispersion</span>. Centre without spread can mislead: two teams can both average 50 marks, one with everyone near 50 and one with half at 0 and half at 100.</p><p class="hint">👆 Tap any box. Four centres and five spreads.</p><div class="tree"><ul><li><button class="nd cX" data-i="d">Describe the data<small>two questions</small></button><ul><li><button class="nd cR" data-i="ct">Centre<small>where is the middle?</small></button><ul><li><button class="nd cR" data-i="mean_2">Mean<small>balance point</small></button></li><li><button class="nd cR" data-i="med_2">Median<small>middle value</small></button></li><li><button class="nd cR" data-i="mode_2">Mode<small>most common</small></button></li><li><button class="nd cR" data-i="gm_2">Geometric mean<small>growth rates</small></button></li></ul></li><li><button class="nd cO" data-i="disp">Spread<small>how wide?</small></button><ul><li><button class="nd cO" data-i="rng_2">Range<small>max − min</small></button></li><li><button class="nd cO" data-i="iqr_2">IQR<small>Q3 − Q1</small></button></li><li><button class="nd cO" data-i="var_2">Variance<small>squared distance</small></button></li><li><button class="nd cO" data-i="sd_2">SD<small>typical distance</small></button></li><li><button class="nd cO" data-i="cv_2">CV<small>SD ÷ mean</small></button></li></ul></li></ul></li></ul></div><p><b>Not spreads:</b> these look like spreads but are not.</p><div class="notspread"><span>✗ <span class="jg" data-i="med_2">Median</span><small>a centre</small></span><span>✗ <span class="jg" data-i="box">Box plot</span><small>a chart</small></span><span>✗ <span class="jg" data-i="z">z-score</span><small>a position</small></span><span>✗ <span class="jg" data-i="skew">Skewed</span> / kurtosis<small>a shape</small></span></div><div class="trap"><b class="k">Trap:</b> EC-2 Q1(b) asked for a dispersion measure. The answer said 'box plot' and 'z-score'. Neither is a measure. Name one of the <b>five</b>: range, IQR, variance, SD, CV (coefficient of variation).</div><div class="remember"><b>Remember:</b> Four centres, five spreads. Say them in full.</div></section><h2 id="gB">Part 2. The centres</h2><section class="story" id="c2"><h3><span class="n">4.2</span>⚖️ Mean, median, mode</h3><p>Three ways to name a centre, each answering a slightly different question. The <span class="jg" data-i="mean_2">arithmetic mean</span> (add all, divide by how many) is the balance point, but one huge value drags it. The <span class="jg" data-i="med_2">median</span> is the middle value after sorting, like the middle person in a queue, so extremes do not move it. The <span class="jg" data-i="mode_2">mode</span> is the most frequent value, like the shoe size that sells most. It is the only one that works for names.</p><p><b>Example:</b> House prices ($ thousand): 2,000, 500, 300, 100, 100. <b>Mean = 600. Median = 300. Mode = 100.</b> One mansion drags the mean above four of five houses. Report the <b>median</b>.</p><div class="drill"><p class="sc">Score: 0 / 0</p><div class="it" data-a="MD"><span class="t">House prices with one mansion (ratio, skewed)</span><span class="o"><button data-k="ME" data-m="needs real numbers without extremes">Mean</button><button data-k="MD" data-m="safe for order and for skewed data">Median</button><button data-k="MO" data-m="the only choice for names">Mode</button></span><div class="f" data-why="An extreme value drags the mean. Use the median."></div></div><div class="it" data-a="MO"><span class="t">Blood groups of 200 donors (nominal)</span><span class="o"><button data-k="ME" data-m="needs real numbers without extremes">Mean</button><button data-k="MD" data-m="safe for order and for skewed data">Median</button><button data-k="MO" data-m="the only choice for names">Mode</button></span><div class="f" data-why="Names cannot be added or ordered. Only the mode works."></div></div><div class="it" data-a="ME"><span class="t">Heights of adults (ratio, symmetric, no outliers)</span><span class="o"><button data-k="ME" data-m="needs real numbers without extremes">Mean</button><button data-k="MD" data-m="safe for order and for skewed data">Median</button><button data-k="MO" data-m="the only choice for names">Mode</button></span><div class="f" data-why="No distortion. The mean uses all the data."></div></div><div class="it" data-a="MD"><span class="t">Satisfaction: very dissatisfied to very satisfied (ordinal)</span><span class="o"><button data-k="ME" data-m="needs real numbers without extremes">Mean</button><button data-k="MD" data-m="safe for order and for skewed data">Median</button><button data-k="MO" data-m="the only choice for names">Mode</button></span><div class="f" data-why="Codes 1 to 5 cannot be averaged. Median, or mode."></div></div><button class="rt">↻ Retry all</button></div><p><b>How many modes?</b> One peak is <b>unimodal</b>, two peaks <b>bimodal</b>, more than two <b>multimodal</b>. Two peaks often mean two different groups mixed together. Quartiles, deciles and percentiles are together called <b>partition values</b> because they partition sorted data into equal parts (see 4.8).</p><div class="remember"><b>Remember:</b> Symmetric numbers → mean. Skewed or ordinal → median. Names → mode.</div></section><section class="story" id="c3"><h3><span class="n">4.3</span>📈 Geometric mean: for growth</h3><p class="simple"><b class="k">In simple words:</b> When values multiply (growth, returns), the average growth rate is the <span class="jg" data-i="gm_2">geometric mean</span>.</p><p><b>Example:</b> ₹1,00,000 falls 50% then rises 100%, back to ₹1,00,000. The simple average of −50% and +100% is 25%. Wrong, you earned nothing. Geometric: (0.5 × 2)<sup>1/2</sup> − 1 = <b>0%</b>.</p><div class="fx">GM = (x₁ × x₂ × … × xₙ)^(1/n)</div><div class="fx">Growth rate = GM of growth factors − 1</div><div class="fxk"><b>where</b> GM = geometric mean</div><div class="remember"><b>Remember:</b> Compounding → geometric mean of factors, then subtract 1.</div></section><section class="story" id="c4"><h3><span class="n">4.4</span>🔪 Quartiles: cut the queue in four</h3><p class="simple"><b class="k">In simple words:</b> <span class="jg" data-i="quart">Quartiles</span> cut sorted data into four equal parts. Q1 has 25% below it, Q2 is the median, Q3 has 75% below it.</p><div class="fx">Raw data positions: Q1 = (n + 1) ÷ 4,  Q2 = (n + 1) ÷ 2,  Q3 = 3(n + 1) ÷ 4</div><p><b>Example:</b> 11, 12, 13, 16, 16, 17, 18, 21, 22 (n = 9). Q1 at position 2.5 → (12 + 13) ÷ 2 = <b>12.5</b>. Q2 at 5 → <b>16</b>. Q3 at 7.5 → (18 + 21) ÷ 2 = <b>19.5</b>.</p><div class="trap"><b class="k">Trap:</b> The formula gives a <b>position</b>, not the value. 2.5 means halfway between the 2nd and 3rd values.</div><div class="remember"><b>Remember:</b> Quartile formula gives a position. Then read the value.</div></section><h2 id="gC">Part 3. The spreads</h2><section class="story" id="c5"><h3><span class="n">4.5</span>📏 Range and IQR</h3><p class="simple"><b class="k">In simple words:</b> <span class="jg" data-i="rng_2">Range</span> = max − min. It is wrecked by one extreme. <span class="jg" data-i="iqr_2">IQR</span> = Q3 − Q1. It ignores the extremes.</p><p><b>Example:</b> 12, 30, 45, 57, 70: range = 58. Q1 = 30, Q3 = 57, IQR = <b>27</b>. Change 70 to 700 and the range explodes. The IQR stays 27.</p><div class="figs"><figure class="fig"><svg class="ch" viewBox="0 0 360 170" role="img" aria-label="box-and-whisker plot" preserveAspectRatio="xMidYMid meet"><line class="ax" x1="70" y1="146" x2="348" y2="146"/><line class="grid" x1="70.0" y1="8" x2="70.0" y2="146"/><text x="70.0" y="160.0" text-anchor="middle" class="tick">0</text><line class="grid" x1="125.6" y1="8" x2="125.6" y2="146"/><text x="125.6" y="160.0" text-anchor="middle" class="tick">100</text><line class="grid" x1="181.2" y1="8" x2="181.2" y2="146"/><text x="181.2" y="160.0" text-anchor="middle" class="tick">200</text><line class="grid" x1="236.8" y1="8" x2="236.8" y2="146"/><text x="236.8" y="160.0" text-anchor="middle" class="tick">300</text><line class="grid" x1="292.4" y1="8" x2="292.4" y2="146"/><text x="292.4" y="160.0" text-anchor="middle" class="tick">400</text><line class="grid" x1="348.0" y1="8" x2="348.0" y2="146"/><text x="348.0" y="160.0" text-anchor="middle" class="tick">500</text><text x="64.0" y="36.0" text-anchor="end" class="tick">Group A</text><line class="wh" x1="125.6" y1="32" x2="125.6" y2="32"/><line class="wh" x1="125.6" y1="32" x2="125.6" y2="32"/><line class="wh" x1="125.6" y1="24" x2="125.6" y2="40"/><line class="wh" x1="125.6" y1="24" x2="125.6" y2="40"/><rect class="box" x="125.6" y="18" width="0.0" height="28"/><line class="med" x1="125.6" y1="18" x2="125.6" y2="46"/><text x="64.0" y="82.0" text-anchor="end" class="tick">Group B</text><line class="wh" x1="120.0" y1="78" x2="122.8" y2="78"/><line class="wh" x1="127.8" y1="78" x2="128.4" y2="78"/><line class="wh" x1="120.0" y1="70" x2="120.0" y2="86"/><line class="wh" x1="128.4" y1="70" x2="128.4" y2="86"/><rect class="box" x="122.8" y="64" width="5.0" height="28"/><line class="med" x1="126.7" y1="64" x2="126.7" y2="92"/><text x="64.0" y="128.0" text-anchor="end" class="tick">Group C</text><line class="wh" x1="70.6" y1="124" x2="70.8" y2="124"/><line class="wh" x1="207.3" y1="124" x2="341.9" y2="124"/><line class="wh" x1="70.6" y1="116" x2="70.6" y2="132"/><line class="wh" x1="341.9" y1="116" x2="341.9" y2="132"/><rect class="box" x="70.8" y="110" width="136.5" height="28"/><line class="med" x1="71.7" y1="110" x2="71.7" y2="138"/></svg><figcaption>Same mean 100, three spreads: none, small, huge.</figcaption></figure></div><div class="remember"><b>Remember:</b> Extremes in the data → IQR, not range.</div></section><section class="story" id="c6"><h3><span class="n">4.6</span>📐 Variance, SD and CV</h3><p><b>Why not just average the gaps from the mean?</b> Gaps above and below cancel to exactly zero. So we square them first. The average squared gap is the <span class="jg" data-i="var_2">variance</span>. Squaring changes the units (rupees become rupees squared), so we take the square root to return to rupees: the <span class="jg" data-i="sd_2">standard deviation</span> (SD). To compare the steadiness of things measured in different units or on different scales, divide SD by the mean: the <span class="jg" data-i="cv_2">coefficient of variation</span> (CV), a percentage with no units.</p><div class="fx">Sample: s² = Σ<span class="say"> (capital sigma, meaning sum of)</span>(x − x̄<span class="say"> (x-bar)</span>)² ÷ (n − 1),  s = √<span class="say"> (square root)</span>s²</div><div class="fx">Population: σ<span class="say"> (sigma)</span>² = Σ(x − μ<span class="say"> (mu)</span>)² ÷ N</div><div class="fx">CV = s ÷ x̄ × 100</div><div class="fxk"><b>where</b> CV = coefficient of variation</div><p><b>Example:</b> 10, 12, 14, 15, 17, 18, 18, 24. x̄ = 128 ÷ 8 = 16. Σ(x − 16)² = 130. s² = 130 ÷ 7 = 18.57. <b>s = 4.31</b>.</p><p><b>Example:</b> Grouped returns, n = 60: x̄ = 17.33, Σf(x − x̄)² = 2,448.33. s = √(2,448.33 ÷ 59) = <b>6.44</b>. Use class midpoints for x.</p><aside class="nfc"><span class="lbl">Not from class · <em>textbook T1 Ch 3</em></span><p>Sample variance divides by <b>n − 1</b>. Population variance divides by <b>N</b>.</p></aside><div class="remember"><b>Remember:</b> Sample divides by n − 1. CV compares different units.</div></section><h2 id="gD">Part 4. Choose the pair</h2><section class="story" id="c7"><h3><span class="n">4.7</span>🧪 The golden pairing rule</h3><p class="simple"><b class="k">In simple words:</b> Centre and spread travel in pairs. Pick the pair from the data type and shape.</p><div class="pairs"><span class="pp"><span class="jg" data-i="mean_2">Mean</span><i>↔</i><span class="jg" data-i="sd_2">SD</span></span><span class="pp"><span class="jg" data-i="med_2">Median</span><i>↔</i><span class="jg" data-i="iqr_2">IQR</span></span><span class="pp"><span class="jg" data-i="mode_2">Mode</span><i>↔</i>no spread</span></div><div class="mx"><table><tr><th></th><th class="g" colspan="4">Centre</th><th class="g" colspan="4">Spread</th></tr><tr><th></th><th>Mode</th><th>Median</th><th>Mean</th><th>GM (geometric mean)</th><th>Range</th><th>IQR</th><th>SD</th><th>CV</th></tr><tr><td class="rh cN">Nominal</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr><tr><td class="rh cO">Ordinal</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr><tr><td class="rh cI">Interval</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr><tr><td class="rh cR">Ratio</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></table></div><p class="legend">✓ allowed &nbsp; ✗ not allowed &nbsp; △ allowed with a condition (see the note below the table)</p><p>For skewed ratio data, use <b>median and IQR</b>. For symmetric ratio data without outliers, <b>mean and SD</b>.</p><p><b>Every route at a glance.</b> Answer the questions from the top. The first row that matches your data gives the test.</p><div class="mx"><table><tr><th>Your answers</th><th>Use this</th></tr><tr><td><span class="wq">1. Are the values just names or groups?</span> <b>Yes</b></td><td><b>Mode only</b><br><small>Names have no order and no distance. Report the most common.</small></td></tr><tr><td><span class="wq">1. Are the values just names or groups?</span> <b>No</b><br><span class="wq">2. Ordered labels, ranks or bands?</span> <b>Yes</b></td><td><b>Median and IQR</b><br><small>Order-safe and extreme-safe.</small></td></tr><tr><td><span class="wq">1. Are the values just names or groups?</span> <b>No</b><br><span class="wq">2. Ordered labels, ranks or bands?</span> <b>No</b><br><span class="wq">3. Strong skew or extreme values?</span> <b>Yes</b></td><td><b>Median and IQR</b><br><small>Order-safe and extreme-safe.</small></td></tr><tr><td><span class="wq">1. Are the values just names or groups?</span> <b>No</b><br><span class="wq">2. Ordered labels, ranks or bands?</span> <b>No</b><br><span class="wq">3. Strong skew or extreme values?</span> <b>No</b><br><span class="wq">4. Comparing spreads in different units or scales?</span> <b>Yes</b></td><td><b>CV (with mean and SD)</b><br><small>Unit-free, so you can compare. Needs a ratio scale.</small></td></tr><tr><td><span class="wq">1. Are the values just names or groups?</span> <b>No</b><br><span class="wq">2. Ordered labels, ranks or bands?</span> <b>No</b><br><span class="wq">3. Strong skew or extreme values?</span> <b>No</b><br><span class="wq">4. Comparing spreads in different units or scales?</span> <b>No</b></td><td><b>Mean and SD</b><br><small>Symmetric real numbers. Uses every value.</small></td></tr></table></div><p><b>Try it yourself.</b> Click Yes or No. You will land on a green or purple box headed <b>Answer</b>, which is the test to use. The table above lists every possible ending, so nothing is hidden.</p><div class="wiz" data-w="{&quot;start&quot;: &quot;a1&quot;, &quot;n&quot;: {&quot;a1&quot;: {&quot;t&quot;: &quot;Names?&quot;, &quot;q&quot;: &quot;Are the values just names or groups?&quot;, &quot;sub&quot;: &quot;Blood group, city, yes/no.&quot;, &quot;y&quot;: &quot;m&quot;, &quot;n&quot;: &quot;a2&quot;}, &quot;a2&quot;: {&quot;t&quot;: &quot;Ordinal?&quot;, &quot;q&quot;: &quot;Ordered labels, ranks or bands?&quot;, &quot;sub&quot;: &quot;Satisfaction, grades, age groups.&quot;, &quot;y&quot;: &quot;mq&quot;, &quot;n&quot;: &quot;a3&quot;}, &quot;a3&quot;: {&quot;t&quot;: &quot;Skewed?&quot;, &quot;q&quot;: &quot;Strong skew or extreme values?&quot;, &quot;sub&quot;: &quot;Salary, house prices.&quot;, &quot;y&quot;: &quot;mq&quot;, &quot;n&quot;: &quot;a4&quot;}, &quot;a4&quot;: {&quot;t&quot;: &quot;Different units?&quot;, &quot;q&quot;: &quot;Comparing spreads in different units or scales?&quot;, &quot;sub&quot;: &quot;Height in cm vs weight in kg.&quot;, &quot;y&quot;: &quot;cv&quot;, &quot;n&quot;: &quot;ms&quot;}, &quot;m&quot;: {&quot;res&quot;: &quot;\u2705 Answer: Mode only&quot;, &quot;c&quot;: &quot;cN&quot;, &quot;why&quot;: &quot;Names have no order and no distance. Report the most common.&quot;}, &quot;mq&quot;: {&quot;res&quot;: &quot;\u2705 Answer: Median and IQR&quot;, &quot;c&quot;: &quot;cO&quot;, &quot;why&quot;: &quot;Order-safe and extreme-safe.&quot;}, &quot;cv&quot;: {&quot;res&quot;: &quot;\u2705 Answer: CV (with mean and SD)&quot;, &quot;c&quot;: &quot;cR&quot;, &quot;why&quot;: &quot;Unit-free, so you can compare. Needs a ratio scale.&quot;}, &quot;ms&quot;: {&quot;res&quot;: &quot;\u2705 Answer: Mean and SD&quot;, &quot;c&quot;: &quot;cR&quot;, &quot;why&quot;: &quot;Symmetric real numbers. Uses every value.&quot;}}}"></div><div class="lesson"><b class="k">Exam lesson:</b> EC-2 Q1(b): satisfaction (ordinal) was answered 'mean and SD'. The answer must be <b>median and IQR</b>.</div><div class="drill"><p class="sc">Score: 0 / 0</p><div class="it" data-a="MQ"><span class="t">Customer satisfaction on a 5-point scale</span><span class="o"><button data-k="M" data-m="for names">Mode only</button><button data-k="MQ" data-m="order-safe and extreme-safe">Median + IQR</button><button data-k="MS" data-m="symmetric real numbers">Mean + SD</button><button data-k="CV" data-m="unit-free comparison">CV</button></span><div class="f" data-why="Ordinal, so median and IQR."></div></div><div class="it" data-a="MQ"><span class="t">Salaries with a few very high earners</span><span class="o"><button data-k="M" data-m="for names">Mode only</button><button data-k="MQ" data-m="order-safe and extreme-safe">Median + IQR</button><button data-k="MS" data-m="symmetric real numbers">Mean + SD</button><button data-k="CV" data-m="unit-free comparison">CV</button></span><div class="f" data-why="Skewed, so median and IQR."></div></div><div class="it" data-a="MS"><span class="t">Heights of 100 adults, roughly symmetric</span><span class="o"><button data-k="M" data-m="for names">Mode only</button><button data-k="MQ" data-m="order-safe and extreme-safe">Median + IQR</button><button data-k="MS" data-m="symmetric real numbers">Mean + SD</button><button data-k="CV" data-m="unit-free comparison">CV</button></span><div class="f" data-why="Symmetric ratio data: mean and SD."></div></div><div class="it" data-a="CV"><span class="t">Compare variability of share price (₹) and trading volume (shares)</span><span class="o"><button data-k="M" data-m="for names">Mode only</button><button data-k="MQ" data-m="order-safe and extreme-safe">Median + IQR</button><button data-k="MS" data-m="symmetric real numbers">Mean + SD</button><button data-k="CV" data-m="unit-free comparison">CV</button></span><div class="f" data-why="Different units: use the CV."></div></div><div class="it" data-a="M"><span class="t">Most common colour of cars sold</span><span class="o"><button data-k="M" data-m="for names">Mode only</button><button data-k="MQ" data-m="order-safe and extreme-safe">Median + IQR</button><button data-k="MS" data-m="symmetric real numbers">Mean + SD</button><button data-k="CV" data-m="unit-free comparison">CV</button></span><div class="f" data-why="Nominal: mode only."></div></div><button class="rt">↻ Retry all</button></div><div class="remember"><b>Remember:</b> Names → mode. Ordinal or skewed → median + IQR. Symmetric numbers → mean + SD. Different units → CV.</div></section><section class="story" id="c8"><h3><span class="n">4.8</span>🧮 When the data comes in classes (grouped data)</h3><p><b>Situation.</b> A report gives only a frequency table of 30 customers' bills in classes, not the 30 raw bills. You cannot add the raw values, so every formula works from the class <b>mid-points</b> and counts (an approximation). Below: n = 30 and the numbers are just an example.</p><div class="tbl"><table><tr><th>Bill class (₹)</th><th>Frequency f</th><th>Mid-point m</th><th>f × m</th><th>Cumulative f</th></tr><tr><td>0 to 10</td><td>5</td><td>5</td><td>25</td><td>5</td></tr><tr><td>10 to 20</td><td>8</td><td>15</td><td>120</td><td>13</td></tr><tr><td>20 to 30</td><td>12</td><td>25</td><td>300</td><td>25</td></tr><tr><td>30 to 40</td><td>5</td><td>35</td><td>175</td><td>30</td></tr><tr><td><b>Total</b></td><td>30</td><td></td><td>620</td><td></td></tr></table></div><div class="fx">Mean = Σ<span class="say"> (capital sigma, meaning sum of)</span>(f × m) ÷ n</div><div class="fx">Median = L + [(n ÷ 2 − cf) ÷ f] × w</div><div class="fx">Mode = L + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × w</div><div class="fx">Quartile Qk = L + [(k × n ÷ 4 − cf) ÷ f] × w</div><p><b>Where the letters come from:</b> L = lower limit of the class that holds the answer. cf = cumulative frequency of the class just before it. f = frequency of that class. w = class width (10 here). For the mode, f₁ = frequency of the most frequent (modal) class, f₀ = frequency of the class before it, f₂ = frequency of the class after it.</p><div class="ex"><span class="lbl">✍️ Practice question</span><p>Find the mean, median, mode and Q1 and Q3 of the table above.</p><details><summary>Show step-by-step solution</summary><div class="ans"><ol class="ladder pr"><li><b>Mean</b> = 620 ÷ 30 = <b>20.67</b>.</li><li><b>Median.</b> n ÷ 2 = 15. Cumulative frequency first passes 15 in the class 20 to 30 (cf before it = 13, f = 12). Median = 20 + (15 − 13) ÷ 12 × 10 = <b>21.67</b>.</li><li><b>Mode.</b> The most frequent class is 20 to 30 (f₁ = 12, f₀ = 8, f₂ = 5). Mode = 20 + (12 − 8) ÷ (24 − 8 − 5) × 10 = 20 + 4 ÷ 11 × 10 = <b>23.64</b>.</li><li><b>Q1.</b> n ÷ 4 = 7.5, in the class 10 to 20 (cf = 5, f = 8): 10 + (7.5 − 5) ÷ 8 × 10 = <b>13.13</b>. <b>Q3.</b> 3n ÷ 4 = 22.5, in 20 to 30 (cf = 13): 20 + (22.5 − 13) ÷ 12 × 10 = <b>27.92</b>.</li></ol></div></details></div><p><b>Deciles and percentiles</b> cut the sorted data into 10 and 100 equal parts. The kth decile uses k × n ÷ 10 in place of n ÷ 4, and the kth percentile uses k × n ÷ 100. The median is the 5th decile and the 50th percentile. Q1 is the 25th percentile.</p><div class="remember"><b>Remember:</b> Grouped data: mid-points for the mean, and 'L + (position − cf) ÷ f × w' for median, quartiles, deciles, percentiles.</div></section><section class="story" id="c9"><h3><span class="n">4.9</span>🔢 Sample or population: divide by n or n − 1?</h3><p><b>Situation.</b> Data 2, 4, 6 has mean 4. The squared gaps are 4, 0, 4, total 8. If these 3 numbers are the <b>whole population</b>, variance = 8 ÷ 3 = 2.67. If they are a <b>sample</b> from a bigger group, divide by n − 1 = 2 instead, giving 4.</p><p><b>Why n − 1 for a sample?</b> A sample sits closer to its own mean than to the true population mean, so the gaps come out a little too small. Dividing by the slightly smaller n − 1 corrects this. The sample SD is then s = 2, the population SD is σ<span class="say"> (sigma)</span> = 1.63.</p><div class="fx">Population variance σ² = Σ<span class="say"> (capital sigma, meaning sum of)</span>(x − μ<span class="say"> (mu)</span>)² ÷ N</div><div class="fx">Sample variance s² = Σ(x − x̄<span class="say"> (x-bar)</span>)² ÷ (n − 1)</div><p>μ (mu) = population mean. N = population size. x̄ (x-bar) = sample mean. n = sample size. In Excel: =VAR.S and =STDEV.S for a sample, =VAR.P and =STDEV.P for a population. Unless told the data is the whole population, assume a sample.</p><div class="remember"><b>Remember:</b> Sample → divide by n − 1. Whole population → divide by N.</div></section><h2 id="take">Key takeaways</h2><div class="take"><ul><li><b>Centres</b>: mean, median, mode, geometric mean. <b>Spreads</b>: range, IQR, variance, standard deviation (SD), coefficient of variation (CV).</li><li>Box plot, z-score, skewness and the median are <b>not</b> dispersion measures.</li><li>Names → mode. Ordinal or skewed → median + IQR. Symmetric numbers → mean + SD. Different units → CV.</li><li>Geometric mean for growth: (product of factors)^(1/n) − 1.</li><li>Quartile formula gives a position. Q1 = (n+1)/4, Q3 = 3(n+1)/4.</li><li>Sample variance divides by n − 1.</li></ul></div><template id="i-quart"><h3>Quartile <span class="say">(KWOR-tile)</span></h3><p class="one">Cut points that split the ordered data into four equal parts.</p><div class="ln"><i>🧠</i><span>Cutting a queue into four.</span></div><div class="ln"><i>✏️</i><span>Q1 = quarter way, Q2 = median, Q3 = three quarters.</span></div></template><template id="i-skew"><h3>Skewed <span class="say">(skyood)</span></h3><p class="one">Bunched on one side with a long tail on the other.</p><div class="ln"><i>🧠</i><span>Most incomes are modest, a few are huge.</span></div><div class="ln"><i>✏️</i><span>Salaries are right-skewed.</span></div></template><template id="i-z"><h3>z-score</h3><p class="one">How many SDs a value sits from the mean.</p><div class="ln"><i>🧠</i><span>How many steps from the average.</span></div><div class="ln"><i>✏️</i><span>A position, not a spread.</span></div></template><template id="i-box"><h3>Box plot</h3><p class="one">A picture of Q1, median and Q3 with whiskers.</p><div class="ln"><i>🧠</i><span>A summary sketch of the line-up.</span></div><div class="ln"><i>✏️</i><span>A chart, not a measure.</span></div></template><template id="i-d"><h3>Your data</h3><p class="one">First ask what kind of data you hold.</p><div class="ln"><i>🧠</i><span>Check the label on the box before cooking.</span></div><div class="ln"><i>✏️</i><span>Categories or numbers? One variable or two?</span></div></template><template id="i-ct"><h3>Central tendency</h3><p class="one">Where the data centres. One typical value.</p><div class="ln"><i>🧠</i><span>The middle seat of a bus.</span></div><div class="ln"><i>✏️</i><span>Mean, median, mode, geometric mean.</span></div></template><template id="i-disp"><h3>Dispersion <span class="say">(dis-PER-zhun)</span></h3><p class="one">How spread out the data is.</p><div class="ln"><i>🧠</i><span>How far the passengers are scattered along the bus.</span></div><div class="ln"><i>✏️</i><span>Range, IQR, variance, SD, CV.</span></div></template><template id="i-mean_2"><h3>Arithmetic mean</h3><p class="one">Add up, divide by how many. The balance point.</p><div class="ln"><i>🧠</i><span>A seesaw balanced on one point.</span></div><div class="ln"><i>✏️</i><span>(4 + 6 + 8 + 10 + 12) ÷ 5 = 8.</span></div><div class="ln"><i>⚠️</i><span>One huge value drags it. Needs real numbers.</span></div></template><template id="i-med_2"><h3>Median</h3><p class="one">The middle value after sorting.</p><div class="ln"><i>🧠</i><span>The middle person in a queue.</span></div><div class="ln"><i>✏️</i><span>Odd n: the middle. Even n: average the two middles.</span></div><div class="ln"><i>⚠️</i><span>Not dragged by extremes.</span></div></template><template id="i-mode_2"><h3>Mode</h3><p class="one">The most common value.</p><div class="ln"><i>🧠</i><span>The best-selling shoe size.</span></div><div class="ln"><i>✏️</i><span>Only average that works for names.</span></div></template><template id="i-gm_2"><h3>Geometric mean</h3><p class="one">The average growth rate over compounding periods.</p><div class="ln"><i>🧠</i><span>The steady rate that gives the same final amount.</span></div><div class="ln"><i>✏️</i><span>Returns −50% then +100%: GM = 0%, not 25%.</span></div></template><template id="i-rng_2"><h3>Range</h3><p class="one">Max minus min.</p><div class="ln"><i>🧠</i><span>Distance between first and last runner.</span></div><div class="ln"><i>✏️</i><span>Changes totally if one value moves.</span></div></template><template id="i-iqr_2"><h3>IQR (interquartile range) <span class="say">(eye-cue-are)</span></h3><p class="one">Q3 minus Q1. The spread of the middle half.</p><div class="ln"><i>🧠</i><span>Ignore the extremes at both ends.</span></div><div class="ln"><i>✏️</i><span>Q1 = 30, Q3 = 57 gives 27.</span></div></template><template id="i-var_2"><h3>Variance</h3><p class="one">The average squared distance from the mean.</p><div class="ln"><i>🧠</i><span>How far on average, but in squared units.</span></div><div class="ln"><i>✏️</i><span>s² = Σ(x − x̄)² ÷ (n − 1).</span></div></template><template id="i-sd_2"><h3>Standard deviation (SD)</h3><p class="one">The typical distance from the mean, in original units.</p><div class="ln"><i>🧠</i><span>Average step away from the centre.</span></div><div class="ln"><i>✏️</i><span>s = √variance.</span></div></template><template id="i-cv_2"><h3>Coefficient of variation (CV)</h3><p class="one">SD as a percentage of the mean. Unit-free.</p><div class="ln"><i>🧠</i><span>Compare the wobble of an ant and an elephant by their size.</span></div><div class="ln"><i>✏️</i><span>CV = SD ÷ mean × 100.</span></div><div class="ln"><i>⚠️</i><span>Needs a ratio scale.</span></div></template>
+<footer>Business Statistics · topic-wise study notes<br><a href="#" onclick="openAll(true);return false">Open all solutions</a> · <a href="#" onclick="openAll(false);return false">Close all</a></footer>
+</main>
+<div class="shift"><header class="top" style="position:static;border-top:1px solid var(--line)"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="t03.html">← T3</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><a class="sym" href="appendix.html">Symbols</a><span class="sp"></span><a href="t05.html">T5 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header></div>
+</body></html>

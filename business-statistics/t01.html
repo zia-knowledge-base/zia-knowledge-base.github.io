@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BS S1 Data and Measurement Scales (NOIR)</title>
+<meta name="description" content="Label, count or measure? The four scales Nominal, Ordinal, Interval, Ratio. What you may calculate for each. Tap-and-learn cards, drills and the EC-2 Q1 answer.">
+<style>
+:root{
+  --bg:#fbfaf7; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e4e1d8;
+  --accent:#1f5f8b; --accent-soft:#e8f1f8;
+  --fac:#7a4b00; --fac-soft:#fff6e5;
+  --spot:#0f6b4f; --spot-soft:#e8f6f0;
+  --hook:#6b3fa0; --hook-soft:#f3edfb;
+  --tip:#9a2b2b; --tip-soft:#fbecec;
+  --nfc:#555; --nfc-soft:#f1f1ef;
+  --code:#f4f2ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#a3abb9; --line:#2d333d;
+    --accent:#7fb7e0; --accent-soft:#1d2b38;
+    --fac:#f0c27a; --fac-soft:#2e2615;
+    --spot:#6fd3ad; --spot-soft:#15302a;
+    --hook:#c7a6f0; --hook-soft:#2a2238;
+    --tip:#f09a9a; --tip-soft:#352020;
+    --nfc:#b8bcc4; --nfc-soft:#23272e; --code:#232831;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px 48px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.bar{max-width:1600px;margin:0 auto;padding:6px 24px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav.bar a,nav.bar span.dis{font-size:14px;text-decoration:none;padding:5px 9px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);white-space:nowrap}
+nav.bar span.dis{opacity:.4}
+nav.bar .sp{flex:1}
+h1{font-size:1.6rem;line-height:1.25;margin:22px 0 4px}
+h2{font-size:1.25rem;margin:34px 0 10px;padding-top:6px;border-top:2px solid var(--line)}
+h3{font-size:1.1rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 12px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.meta dt{font-weight:600;color:var(--muted);float:left;clear:left;width:118px}
+.meta dd{margin:0 0 4px 124px}
+@media (max-width:520px){.meta dt{float:none;width:auto}.meta dd{margin:0 0 6px 0}}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.toc a{font-size:13px;text-decoration:none;padding:4px 9px;border-radius:999px;background:var(--accent-soft)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:0}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.gloss b{display:block;color:var(--accent)}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.concept h3 .n{color:var(--muted);font-weight:500;margin-right:6px}
+.blk{border-radius:8px;padding:10px 12px;margin:10px 0}
+.lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+.lbl em{text-transform:none;font-weight:500;letter-spacing:0}
+.plain{background:var(--accent-soft)} .plain .lbl{color:var(--accent)}
+.fac{background:var(--fac-soft);border-left:4px solid var(--fac)} .fac .lbl{color:var(--fac)}
+.spot{background:var(--spot-soft)} .spot .lbl{color:var(--spot)}
+.hook{background:var(--hook-soft);border:1px dashed var(--hook)} .hook .lbl{color:var(--hook)}
+.tips{background:var(--tip-soft)} .tips .lbl{color:var(--tip)}
+.nfc{background:var(--nfc-soft);border:1.5px dashed var(--nfc);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.nfc .lbl{color:var(--nfc)}
+.nfc.check{border-color:var(--tip)} .nfc.check .lbl{color:var(--tip)}
+.blk p,.nfc p{margin:.3em 0}
+.blk ul,.nfc ul{margin:.2em 0;padding-left:1.2em}
+.blk li,.nfc li{margin:.15em 0}
+blockquote{margin:.3em 0;font-style:italic}
+.ex{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.ex .lbl{color:var(--ink)}
+.ex details{margin-top:6px}
+.ex summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+.ex .ans{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.src{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.tbl{overflow-x:auto}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.tag.no{background:var(--tip-soft);color:var(--tip)}
+.tag.ok{background:var(--spot-soft);color:var(--spot)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h3 a{text-decoration:none}
+code,.mono{background:var(--code);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:6px 10px;border-radius:6px;display:inline-block;margin:4px 0}
+footer{margin-top:30px;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin:8px 0}
+.legend span{padding:2px 8px;border-radius:6px}
+.themebtn{cursor:pointer;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+
+.overview{background:var(--accent-soft);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;margin:16px 0}
+.overview .lbl{color:var(--accent)}
+.overview p{margin:.4em 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;text-align:center}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+.flow.col>div{text-align:left}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.diag .cap{font-size:12px;color:var(--muted);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.tiles div{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.tiles b{display:block;color:var(--accent)}
+.orbit{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto auto auto;gap:6px;align-items:center;text-align:center;margin:8px 0}
+.orbit div{background:var(--accent-soft);border-radius:8px;padding:8px;font-size:14px}
+.orbit .mid{background:var(--fac-soft);border:2px solid var(--fac);font-weight:700;grid-column:2;grid-row:2}
+.orbit .t{grid-column:2;grid-row:1}.orbit .l{grid-column:1;grid-row:2}.orbit .r{grid-column:3;grid-row:2}.orbit .b{grid-column:2;grid-row:3}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px}
+.qa b{color:var(--accent)}
+.sess{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px}
+.sess a{text-decoration:none;padding:2px 8px;border-radius:999px;background:var(--accent-soft)}
+.one{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:8px 12px;margin:12px 0;font-weight:600}
+.story p{margin:.6em 0}.story ul,.story ol{margin:.4em 0 .6em;padding-left:1.3em}.story li{margin:.2em 0}
+.mine{color:var(--muted);font-size:.9em}
+.say{color:var(--muted);font-size:.82em;font-weight:400;font-style:italic}
+
+.story{margin:26px 0}
+.story h3{font-size:1.2rem;border-top:2px solid var(--line);padding-top:12px}
+.story .n{color:var(--muted);font-weight:500;margin-right:6px}
+.story p{margin:.7em 0}
+.defn{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0}
+.defn small{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--fac);margin-bottom:2px}
+.hk{color:var(--hook);margin:.8em 0}
+.mine{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--hook);border:1px dashed var(--hook);border-radius:999px;padding:0 6px;margin-right:4px;white-space:nowrap}
+.story ul,.story ol{margin:.4em 0;padding-left:1.3em}
+.story li{margin:.2em 0}
+.idx3{columns:3;column-gap:20px;list-style:none;padding:0;margin:8px 0}.idx3 li{break-inside:avoid;margin:4px 0;font-size:14px}.idx3 small{color:var(--muted)}@media(max-width:520px){.idx3{columns:2;column-gap:12px}}.bookidx{columns:3;column-gap:28px;margin:8px 0}.bookidx .grp{break-inside:avoid;margin:0 0 14px}.bookidx .L{font-size:20px;font-weight:700;color:var(--accent,#3b82f6);border-bottom:1px solid var(--line,#8884);margin:0 0 4px;padding-bottom:2px}.bookidx ul{list-style:none;padding:0;margin:0}.bookidx li{margin:3px 0;font-size:14px;line-height:1.35}.bookidx li a{margin-left:4px;font-size:12.5px}@media(max-width:820px){.bookidx{columns:2}}@media(max-width:420px){.bookidx{columns:1}}
+/* ---- collapsible left sidebar ---- */
+.side{position:fixed;top:0;left:0;bottom:0;width:290px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);
+  z-index:20;padding:10px 12px 40px;transition:transform .2s ease;font-size:14px;line-height:1.35}
+html.side-closed .side{transform:translateX(-100%)}
+.side .sh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;position:sticky;top:-10px;background:var(--card);padding:6px 0}
+.side .sh b{font-size:15px}
+.side button,.menubtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 9px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{margin:0}
+.side a{display:block;text-decoration:none;color:var(--ink);padding:4px 6px;border-radius:6px}
+.side a:hover{background:var(--accent-soft)}
+.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side .g>a{font-weight:700;margin-top:8px}
+.side .s a{padding-left:16px;color:var(--muted)}
+.side .s a.on{color:var(--accent)}
+.side .n{color:var(--muted);font-size:12px;margin-right:4px}
+.side .letters{display:flex;flex-wrap:wrap;gap:2px;padding:2px 6px 0 16px}
+.side .letters a{display:inline-block;padding:2px 6px;font-size:13px;color:var(--accent)}
+.side details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.side summary{cursor:pointer;font-weight:700;padding:4px 6px}
+.side .here{font-weight:700;color:var(--accent)}
+.menubtn{margin-right:2px}
+@media (min-width:1000px){html:not(.side-closed) .shift{margin-left:290px}}
+.shift{transition:margin-left .2s ease}
+@media (max-width:999px){.side{box-shadow:4px 0 18px rgba(0,0,0,.25)}}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0}
+.tiles2 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tiles2 a:hover{border-color:var(--accent)}
+.tiles2 b{color:var(--accent)}
+.tiles2 .tt{font-size:17px;line-height:1.35}
+.tiles2 small{color:var(--muted);display:block;margin-top:6px;line-height:1.45;font-size:14px}
+.simple{font-size:1.08rem;line-height:1.6;margin:10px 0 12px}
+.simple b.k{color:var(--accent)}
+.pic{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.pic b.k{color:var(--spot)}
+.clue{border-left:4px solid var(--hook);background:var(--hook-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.clue b.k{color:var(--hook)}
+.trap{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.trap b.k{color:var(--tip)}
+.remember{background:#10324a;color:#fff;border:1px solid #2a5a7c;border-radius:10px;padding:11px 14px;margin:14px 0 4px;font-size:1.02rem}
+.remember b{color:#9fd3ff}
+.remember .mine{color:#fff;border-color:#fff;opacity:.75}
+.tipx{border-left:4px solid var(--fac);background:var(--fac-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.tipx b.k{color:var(--fac)}
+.take{background:var(--spot-soft);border-radius:10px;padding:8px 14px}
+.take li{margin:.35em 0}
+.spotter td:first-child{width:45%}
+.revsrc{font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;text-decoration:none;color:var(--muted);vertical-align:middle}
+.rv2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.box h4{margin:4px 0 6px;font-size:.98rem}
+.fxk{font-size:.85em;color:var(--muted);margin:-4px 0 8px 4px}
+.fx{font-family:ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+.qa{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;margin:8px 0}
+.qa .q{margin:0 0 4px} .qa .q b{color:var(--accent)} .qa .a{margin:0} .qa .a>b:first-child{color:#2e7d4f}
+.ladder{list-style:none;counter-reset:none;padding:0;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.ladder li{padding:6px 12px;border-top:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.ladder li:first-child{border-top:0}
+.ladder.pr li{font-family:inherit;font-size:15px;line-height:1.55}
+.ladder.pr{counter-reset:st}.ladder.pr li{counter-increment:st}.ladder.pr li::before{content:counter(st);display:inline-block;min-width:1.5em;margin-right:8px;font-weight:700;color:var(--accent)}
+.rc dl{display:grid;grid-template-columns:78px 1fr;gap:4px 10px;margin:4px 0 6px;font-size:14px}
+.rc dt{font-weight:600;color:var(--muted)} .rc dd{margin:0}
+.fxi{font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+.rev h2{margin-top:34px}
+@media(max-width:640px){table.gt,table.gt tbody,table.gt tr,table.gt td{display:block;width:auto}table.gt tr:first-child{display:none}table.gt tr{border-bottom:1px solid var(--line);padding:4px 0}table.gt td{border:0;padding:3px 10px}table.gt td.mg{margin-top:10px;border-radius:6px}}
+td.mg{background:var(--accent-soft);font-weight:600;white-space:normal} td.mg small{display:block;font-weight:400;color:var(--muted)}
+@media (max-width:520px){nav.bar a.sym{display:none}nav.bar{gap:4px;padding:6px 10px;flex-wrap:nowrap}nav.bar a,nav.bar span.dis{padding:4px 7px;font-size:13px}.themebtn{padding:2px 6px}}
+
+/* ---- charts and learning aids ---- */
+.fig{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+svg.ch{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+svg.ch text{fill:var(--ink);font-family:inherit}
+svg.ch .tick{font-size:10px;fill:var(--muted)} svg.ch .val{font-size:10px} svg.ch .val2{font-size:9px;fill:var(--tip)}
+svg.ch .lab{font-size:11px;font-weight:600} svg.ch .pv{font-size:10px;fill:#fff;font-weight:700} svg.ch .aval{font-size:12px;font-weight:700;fill:var(--accent)}
+svg.ch .rv{font-size:10px;font-weight:700;fill:var(--tip)}
+svg.ch .ax{stroke:var(--muted);stroke-width:1} svg.ch .grid{stroke:var(--line);stroke-width:1}
+svg.ch .b1{fill:var(--accent)} svg.ch .b2{fill:var(--fac)} svg.ch .b3{fill:var(--spot)} svg.ch .b4{fill:var(--hook)} svg.ch .b5{fill:var(--tip)} svg.ch .b6{fill:var(--muted)}
+svg.ch .sl{stroke:var(--card);stroke-width:1.5} svg.ch .edge{stroke:var(--card);stroke-width:1}
+svg.ch .ln{stroke:var(--tip);stroke-width:2;fill:none} svg.ch .dot{fill:var(--accent)} svg.ch .dot2{fill:var(--tip)}
+svg.ch .curve{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .area{fill:var(--accent);opacity:.35}
+svg.ch .acc{fill:var(--spot);opacity:.25} svg.ch .rej{fill:var(--tip);opacity:.55}
+svg.ch .mid{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 2} svg.ch .meanl{stroke:var(--tip);stroke-width:1.5;stroke-dasharray:1 2}
+svg.ch .c1{stroke:var(--accent);stroke-width:2;fill:none} svg.ch .c2{stroke:var(--ink);stroke-width:2;fill:none} svg.ch .c3{stroke:var(--tip);stroke-width:2;fill:none}
+svg.ch .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5} svg.ch .med{stroke:var(--tip);stroke-width:2.5} svg.ch .wh{stroke:var(--ink);stroke-width:1.5}
+svg.ch .frame{fill:none;stroke:var(--muted)} svg.ch .va{fill:var(--accent);opacity:.3;stroke:var(--accent)} svg.ch .vb{fill:var(--fac);opacity:.3;stroke:var(--fac)}
+.family{border:2px solid var(--accent);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.family>.lbl{color:var(--accent)} .family .not{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:15px}
+.family .not b{color:var(--tip)}
+.decide{border-left:4px solid var(--spot);background:var(--spot-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.decide .lbl{color:var(--spot)} .decide ol{margin:.3em 0;padding-left:1.4em} .decide li{margin:.25em 0}
+.look td:first-child{font-weight:600} .look th{background:var(--tip-soft)}
+.tmpl{border:1.5px dashed var(--fac);border-radius:8px;padding:9px 12px;margin:12px 0;background:var(--fac-soft)}
+.tmpl .lbl{color:var(--fac)} .tmpl ol{margin:.3em 0;padding-left:1.4em}
+.lesson{border-left:4px solid var(--tip);background:var(--tip-soft);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0}
+.lesson b.k{color:var(--tip)}
+@media print{.side,.menubtn{display:none}.shift{margin-left:0!important}header.top{position:static}.ex details{display:block}.ex details>*{display:block}}
+
+.tree{overflow-x:auto;padding:6px 0 14px}
+.tree ul{display:flex;justify-content:center;list-style:none;margin:0;padding:18px 0 0;position:relative;width:max-content;min-width:100%}
+.tree li{position:relative;padding:18px 8px 0;text-align:center;list-style:none}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;border-top:2px solid var(--line);width:50%;height:18px}
+.tree li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0}
+.tree li:last-child::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:18px}
+.tree>ul{padding-top:0}
+.nd{font:inherit;cursor:pointer;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:12px;padding:8px 14px 8px;min-width:104px;font-weight:700;position:relative;line-height:1.25}
+.nd small{display:block;font-weight:500;font-size:.74em;color:var(--muted);margin-top:2px}
+.nd::after{content:"i";position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--card);font:700 11px/18px Georgia,serif;text-align:center}
+.nd:hover,.nd.on{box-shadow:0 0 0 3px var(--accent-soft),0 2px 8px rgba(0,0,0,.18);transform:translateY(-1px)}
+.nd.cN{border-color:var(--accent);background:var(--accent-soft)}.nd.cN::after{background:var(--accent)}
+.nd.cO{border-color:var(--spot);background:var(--spot-soft)}.nd.cO::after{background:var(--spot)}
+.nd.cI{border-color:var(--fac);background:var(--fac-soft)}.nd.cI::after{background:var(--fac)}
+.nd.cR{border-color:var(--hook);background:var(--hook-soft)}.nd.cR::after{background:var(--hook)}
+.nd.cX{border-color:var(--muted);background:var(--code)}.nd.cX::after{background:var(--muted)}
+.hint{color:var(--muted);font-size:.85em;margin:2px 0 8px}
+/* popover beside the tapped item */
+#pop{position:absolute;z-index:70;width:340px;max-width:calc(100vw - 24px);background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:12px 14px 12px;display:none}
+#pop.open{display:block}
+#pop h3{margin:0 26px 2px 0;font-size:1.1em;line-height:1.2}
+#pop .say{font-size:.8em;color:var(--muted);font-weight:500}
+#pop .x{position:absolute;top:6px;right:8px;border:0;background:var(--code);color:var(--ink);width:26px;height:26px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1}
+#pop .one{font-size:1.02em;font-weight:600;margin:6px 0 8px}
+#pop .ln{display:flex;gap:8px;margin:6px 0;font-size:.93em;line-height:1.35}
+#pop .ln i{font-style:normal;flex:0 0 22px;font-size:1.15em}
+#pop details{margin-top:6px;font-size:.85em;color:var(--muted)}
+#pop details summary{cursor:pointer;font-weight:700}
+.popon{outline:3px solid var(--ink);outline-offset:2px}
+.jg{border-bottom:2px dotted var(--accent);cursor:pointer;color:inherit;font-weight:600;background:var(--accent-soft);border-radius:4px;padding:0 3px}
+.jg:hover{background:var(--fac-soft)}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:80}
+/* ladder */
+.lad{display:flex;flex-direction:column-reverse;gap:8px;margin:12px 0;max-width:560px}
+.lad .rung{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;cursor:pointer;border:2px solid;border-radius:14px;padding:10px 14px;color:var(--ink)}
+.lad .rung .em{font-size:1.9em;line-height:1}
+.lad .rung b{font-size:1.1em;display:block}
+.lad .rung span.p{font-size:.88em;color:var(--muted)}
+.lad .rung.cN{margin-left:0;border-color:var(--accent);background:var(--accent-soft)}
+.lad .rung.cO{margin-left:22px;border-color:var(--spot);background:var(--spot-soft)}
+.lad .rung.cI{margin-left:44px;border-color:var(--fac);background:var(--fac-soft)}
+.lad .rung.cR{margin-left:66px;border-color:var(--hook);background:var(--hook-soft)}
+@media(max-width:520px){.lad .rung.cO{margin-left:10px}.lad .rung.cI{margin-left:20px}.lad .rung.cR{margin-left:30px}}
+.lad .rung:hover{box-shadow:0 2px 10px rgba(0,0,0,.2)}
+/* flip glossary */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.gl .fc{font:inherit;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);text-align:left;min-height:84px}
+.gl .fc b{display:block;font-size:1em}
+.gl .fc small{display:block;color:var(--muted);margin-top:2px}
+.gl .fc .bk{display:none;font-size:.86em}
+.gl .fc.fl{background:var(--fac-soft);border-color:var(--fac)}
+.gl .fc.fl .ft{display:none}.gl .fc.fl .bk{display:block}
+.big{font-size:1.5em;line-height:1.1}
+.mission{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;background:var(--card);margin:10px 0}
+.mission b{font-size:1.05em}
+.emo{font-size:1.4em;margin-right:6px}
+/* wizard */
+.wiz{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card);margin:12px 0}
+.wiz .trail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wiz .trail span{font-size:.78em;padding:2px 9px;border-radius:99px;background:var(--code);color:var(--muted)}
+.wiz .q{font-size:1.12em;font-weight:700;margin:4px 0 4px}
+.wiz .sub{color:var(--muted);font-size:.9em;margin:0 0 10px}
+.wiz .bt{display:flex;gap:10px;flex-wrap:wrap}
+.wiz button{font:inherit;cursor:pointer;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:8px 18px;font-weight:700}
+.wiz button.no{border-color:var(--muted);background:var(--code)}
+.wiz .res{padding:12px 14px;border-radius:12px;font-size:1.05em}
+.wiz .res b.big{font-size:1.5em;display:block}
+.wiz .rs{margin-top:10px;font-size:.85em;background:none;border:1px solid var(--line);color:var(--muted);padding:4px 12px}
+.res.cN{background:var(--accent-soft)}.res.cO{background:var(--spot-soft)}.res.cI{background:var(--fac-soft)}.res.cR{background:var(--hook-soft)}
+/* sorter board */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.board .col{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+.board .col h4{margin:0 0 6px;font-size:.95em;padding:4px 8px;border-radius:8px}
+.board .col h4 small{display:block;font-weight:500;color:var(--muted)}
+.board .col.cN h4{background:var(--accent-soft);color:var(--accent)}
+.board .col.cO h4{background:var(--spot-soft);color:var(--spot)}
+.board .col.cI h4{background:var(--fac-soft);color:var(--fac)}
+.board .col.cR h4{background:var(--hook-soft);color:var(--hook)}
+.board .col.cN{border-color:var(--accent)}.board .col.cO{border-color:var(--spot)}.board .col.cI{border-color:var(--fac)}.board .col.cR{border-color:var(--hook)}
+.chip{display:block;width:100%;text-align:left;font:inherit;font-size:.86em;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;margin:4px 0}
+.chip:hover{border-color:var(--ink)}
+.chip.star{border-style:dashed;font-weight:700}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.board{grid-template-columns:1fr}}
+/* same thing two records */
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:8px 0}
+.pair .s{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.pair .s b{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.85em;margin-top:4px;color:#fff}
+.pair .m{align-self:center;font-size:1.3em;color:var(--muted)}
+.pair .s.cO b{background:var(--spot)}.pair .s.cR b{background:var(--hook)}.pair .s.cN b{background:var(--accent)}.pair .s.cI b{background:var(--fac)}
+.pair .s small{display:block;color:var(--muted)}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.pair .m{transform:rotate(90deg);text-align:center}}
+/* matrix */
+.mx{overflow-x:auto;margin:10px 0}
+.mx table{border-collapse:separate;border-spacing:3px;width:100%;min-width:640px;font-size:.88em}
+.mx th{font-weight:700;padding:6px 4px;text-align:center}
+.mx th.g{background:var(--code);border-radius:8px}
+.mx td{text-align:center;padding:7px 4px;border-radius:8px}
+.mx td.rh{text-align:left;font-weight:700;white-space:nowrap}
+.mx td.y{background:var(--spot-soft);color:var(--spot);font-weight:700}
+.mx td.n{background:var(--tip-soft);color:var(--tip);opacity:.75}
+.mx td.p{background:var(--fac-soft);color:var(--fac);font-weight:700}
+.mx td.rh.cN{background:var(--accent-soft);color:var(--accent)}.mx td.rh.cO{background:var(--spot-soft);color:var(--spot)}
+.mx td.rh.cI{background:var(--fac-soft);color:var(--fac)}.mx td.rh.cR{background:var(--hook-soft);color:var(--hook)}
+.legend{font-size:.82em;color:var(--muted)}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pairs .pp{border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--card);font-weight:700}
+.pairs .pp i{font-style:normal;color:var(--muted);padding:0 6px}
+.notspread{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.notspread span{border:2px dashed var(--tip);background:var(--tip-soft);color:var(--tip);border-radius:10px;padding:5px 12px;font-weight:700;font-size:.9em}
+.notspread span small{display:block;font-weight:500;color:var(--muted)}
+/* drill */
+.drill{margin:10px 0}
+.drill .it{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;background:var(--card)}
+.drill .it .t{flex:1 1 220px;font-weight:600}
+.drill .it .o{display:flex;flex-wrap:wrap;gap:4px}
+.drill .it .o button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 10px;margin-left:4px}
+.drill .it .f{flex:1 1 100%;font-size:.9em;display:none;padding:6px 10px;border-radius:8px}
+.drill .it.ok .f{display:block;background:var(--spot-soft)}
+.drill .it.bad .f{display:block;background:var(--tip-soft)}
+.drill .it.ok.bad .f{background:var(--spot-soft)}
+.drill .it .o button.right{border-color:var(--spot);background:var(--spot-soft)}
+.drill .it .o button.wrong{border-color:var(--tip);background:var(--tip-soft)}
+.drill .sc{font-weight:700;margin:6px 0}
+.drill .rt{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:4px 12px;margin-top:4px}
+.drill .o button:disabled{opacity:.6;cursor:default}
+/* line-up */
+.lu{position:relative;margin:14px 0 54px}
+.lu .row{display:grid;gap:3px}
+.lu .p{aspect-ratio:1;border-radius:6px;min-width:10px}
+.lu .mk{position:absolute;top:100%;transform:translateX(-50%);text-align:center;font-size:.75em;font-weight:700;margin-top:2px;line-height:1.15}
+.lu .mk::before{content:"▲";display:block;color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82em;color:var(--muted);margin-bottom:8px}
+.key .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chip.plain{cursor:default}
+.dg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.dg .gb{border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}
+.dg .gb small{display:block;color:var(--muted);font-size:.78em;margin-bottom:2px}
+.dg .dots{display:grid;grid-template-columns:repeat(3,18px);gap:6px}
+.dg .dt{width:18px;height:18px;border-radius:50%;background:var(--line)}
+.dg .dt.pk{background:var(--tip);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tip)}
+.zn{margin:10px 0;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.zn svg{width:100%;height:auto;max-height:230px}
+.zn .zc{fill:none;stroke:var(--ink);stroke-width:2}.zn .zr{fill:#c0392b;opacity:.45}.zn .zg{fill:#2e8b6f;opacity:.22}
+.zn .zt{font-size:9.5px;fill:var(--muted);text-anchor:middle}.zn .zk{font-size:10px;font-weight:700;text-anchor:middle}
+.zn .zd{fill:var(--ink);stroke:var(--card);stroke-width:2}.zn .zv{stroke:var(--ink);stroke-dasharray:3 3}
+.zn input{width:100%}.zn .zo{font-weight:600;margin:6px 0 0}.zn .zo.rj{color:#b03a2e}.zn .zo.kp{color:#1e7d5f}
+/* mistakes */
+.mist{display:grid;gap:8px;margin:10px 0}
+.mist .r{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.mist .bad{background:var(--tip-soft);border-radius:8px;padding:5px 9px;text-decoration:line-through;text-decoration-color:var(--tip)}
+.mist .good{background:var(--spot-soft);border-radius:8px;padding:5px 9px;font-weight:700}
+.mist .w{grid-column:1/-1;font-size:.82em;color:var(--muted)}
+@media(max-width:600px){.mist .r{grid-template-columns:1fr}.mist .r span.ar{display:none}}
+.ans4{overflow-x:auto}
+</style><script>
+(function(){
+ try{var t=localStorage.getItem('notes-theme'); if(t) document.documentElement.setAttribute('data-theme',t);}catch(e){}
+ window.toggleTheme=function(){
+   var cur=document.documentElement.getAttribute('data-theme');
+   var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+   var next=(cur?cur==='dark':dark)?'light':'dark';
+   document.documentElement.setAttribute('data-theme',next);
+   try{localStorage.setItem('notes-theme',next);}catch(e){}
+ };
+ window.openAll=function(open){document.querySelectorAll('main details').forEach(function(d){d.open=open;});};
+ var narrow=window.innerWidth<1000, st=null;
+ try{st=localStorage.getItem('notes-side');}catch(e){}
+ if(narrow||st==='closed') document.documentElement.classList.add('side-closed');
+ window.toggleSide=function(){
+   var c=document.documentElement.classList.toggle('side-closed');
+   if(window.innerWidth>=1000){try{localStorage.setItem('notes-side',c?'closed':'open');}catch(e){}}
+ };
+ document.addEventListener('DOMContentLoaded',function(){
+   var side=document.querySelector('.side'); if(!side) return;
+   side.addEventListener('click',function(e){ if(e.target.closest('a')&&window.innerWidth<1000) document.documentElement.classList.add('side-closed'); });
+   var links=[].slice.call(side.querySelectorAll('a[href^="#"]'));
+   var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+   function mark(){
+     var y=window.scrollY+90, cur=-1;
+     for(var i=0;i<targets.length;i++){ if(targets[i]&&targets[i].getBoundingClientRect().top+window.scrollY<=y) cur=i; }
+     links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+   }
+   window.addEventListener('scroll',mark,{passive:true}); mark();
+ });
+})();
+</script><script>
+(function(){
+ function $(s,r){return (r||document).querySelector(s)}
+ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+ document.addEventListener('DOMContentLoaded',function(){
+  var p=document.createElement('div');p.id='pop';p.setAttribute('role','dialog');document.body.appendChild(p);
+  var pr=document.createElement('div');pr.id='prog';document.body.appendChild(pr);
+  window.addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+  var last=null;
+  function close(){p.classList.remove('open');if(last)last.classList.remove('popon');last=null}
+  function place(el){
+    var r=el.getBoundingClientRect(),sx=window.pageXOffset,sy=window.pageYOffset,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+    var W=Math.min(340,vw-24);p.style.width=W+'px';
+    var h=p.offsetHeight,left,top;
+    if(el.classList.contains('nd')){left=Math.min(Math.max(8,r.left+r.width/2-W/2),vw-W-8);top=r.bottom+10}
+    else if(vw>=700&&r.right+12+W<=vw-8){left=r.right+12;top=r.top}
+    else if(vw>=700&&r.left-12-W>=8){left=r.left-12-W;top=r.top}
+    else{left=Math.min(Math.max(8,r.left),vw-W-8);top=r.bottom+10;if(top+h>vh-8&&r.top-10-h>8)top=r.top-10-h}
+    if(top+h>vh-8)top=Math.max(8,vh-8-h);
+    if(top<8)top=8;
+    p.style.left=(left+sx)+'px';p.style.top=(top+sy)+'px';
+  }
+  function open(id,el){
+    var t=document.getElementById('i-'+id);if(!t)return;
+    p.innerHTML='<button class="x" aria-label="Close">×</button>'+t.innerHTML;
+    $('.x',p).onclick=close;p.classList.add('open');
+    if(last)last.classList.remove('popon');el.classList.add('popon');last=el;place(el);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-i]');
+    if(b){e.stopPropagation();if(last===b&&p.classList.contains('open')){close();return}open(b.getAttribute('data-i'),b);return}
+    if(p.classList.contains('open')&&!e.target.closest('#pop'))close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('resize',function(){if(last&&p.classList.contains('open'))place(last)});
+  $$('.fc').forEach(function(f){f.onclick=function(){f.classList.toggle('fl')}});
+  /* wizard */
+  $$('.wiz').forEach(function(w){
+    var d=JSON.parse(w.getAttribute('data-w')),trail=[];
+    function show(id){
+      var n=d.n[id],h='';
+      h+='<div class="trail">'+trail.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>';
+      if(n.res){
+        h+='<div class="res '+n.c+'"><b class="big">'+n.res+'</b>'+n.why+'</div><button class="rs">Start again</button>';
+      }else{
+        h+='<div class="q">'+n.q+'</div>'+(n.sub?'<p class="sub">Topic-wise study notes</p>':'')+'<div class="bt"><button class="yes">Yes</button><button class="no">No</button></div>';
+      }
+      w.innerHTML=h;
+      var y=$('.yes',w),no=$('.no',w),rs=$('.rs',w);
+      if(y)y.onclick=function(){trail.push(n.t+' Yes');show(n.y)};
+      if(no)no.onclick=function(){trail.push(n.t+' No');show(n.n)};
+      if(rs)rs.onclick=function(){trail=[];show(d.start)};
+    }
+    show(d.start);
+  });
+  /* drill: any option clickable, retry allowed */
+  $$('.drill').forEach(function(dr){
+    var items=$$('.it',dr),sc=$('.sc',dr);
+    function score(){var s=0,f=0;items.forEach(function(it){if(it.classList.contains('ok')){s++;if(!it.getAttribute('data-tried'))f++}});sc.textContent='Solved '+s+' of '+items.length+' · first try '+f}
+    items.forEach(function(it){
+      var fb=$('.f',it);
+      $$('.o button',it).forEach(function(b){
+        b.onclick=function(){
+          var done=it.classList.contains('ok');
+          if(done){
+            if(b.getAttribute('data-k')===it.getAttribute('data-a'))return;
+            b.classList.add('wrong');
+            fb.innerHTML='✓ '+fb.getAttribute('data-why')+'<br>✗ Not '+b.textContent+'. '+b.textContent+' = '+b.getAttribute('data-m')+'.';
+            return;
+          }
+          if(b.getAttribute('data-k')===it.getAttribute('data-a')){
+            it.classList.remove('bad');it.classList.add('ok');b.classList.add('right');
+            fb.innerHTML='✓ '+fb.getAttribute('data-why');
+          }else{
+            it.classList.add('bad');it.setAttribute('data-tried','1');b.classList.add('wrong');
+            fb.innerHTML='✗ Not '+b.textContent+'. '+b.textContent+' = '+b.getAttribute('data-m')+'. Try another.';
+          }
+          score();
+        };
+      });
+    });
+    $('.rt',dr).onclick=function(){items.forEach(function(it){it.classList.remove('ok','bad');it.removeAttribute('data-tried');$('.f',it).innerHTML='';$$('.o button',it).forEach(function(b){b.classList.remove('right','wrong');b.disabled=false})});sc.textContent='Score: 0 / 0'};
+  });
+
+  /* z explorer */
+  function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+  function cdf(z){return 0.5*(1+erf(z/Math.SQRT2))}
+  function pdf(z){return Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)}
+  $$('.zx').forEach(function(w){
+    var sl=$('input',w),mode='L',X=function(z){return 180+z*50},Y=function(z){return 128-pdf(z)*290};
+    var pl=$('.zl',w),pf=$('.zf',w),zz=$('.zz',w),zt=$('.zt',w),zv=$('.zv',w),zo=$('.zo',w);
+    var curve='';for(var z=-3.6;z<=3.601;z+=0.1)curve+=(curve?'L':'M')+X(z).toFixed(1)+' '+Y(z).toFixed(1);pl.setAttribute('d',curve);
+    function shade(a,b){var d='M'+X(a).toFixed(1)+' 128';for(var z=a;z<=b+1e-9;z+=0.05)d+='L'+X(z).toFixed(1)+' '+Y(z).toFixed(1);return d+'L'+X(b).toFixed(1)+' 128Z'}
+    function upd(){var z=parseFloat(sl.value),a,b,p,txt;
+      if(mode==='L'){a=-3.6;b=z;p=cdf(z);txt='P(Z < '+z.toFixed(2)+')'}
+      else if(mode==='R'){a=z;b=3.6;p=1-cdf(z);txt='P(Z > '+z.toFixed(2)+')'}
+      else if(mode==='M'){a=Math.min(0,z);b=Math.max(0,z);p=Math.abs(cdf(z)-0.5);txt='Area from the mean to z = '+z.toFixed(2)}
+      else{var q=Math.abs(z);a=-q;b=q;p=2*cdf(q)-1;txt='P(−'+q.toFixed(2)+' < Z < '+q.toFixed(2)+')'}
+      if(b<a){var t=a;a=b;b=t}
+      pf.setAttribute('d',shade(a,b));zz.setAttribute('x1',X(z));zz.setAttribute('x2',X(z));zt.setAttribute('x',X(z));zt.textContent='z='+z.toFixed(2);
+      zv.textContent=z.toFixed(2);zo.textContent=txt+' = '+p.toFixed(4)+' ('+(p*100).toFixed(2)+'%)'}
+    sl.oninput=upd;$$('.zb button',w).forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-m');$$('.zb button',w).forEach(function(x){x.classList.remove('on2')});b.classList.add('on2');upd()}});upd();
+  });
+
+  /* decision zones */
+  $$('.zn').forEach(function(w){
+    var K=w.getAttribute('data-k'),C=parseFloat(w.getAttribute('data-c')),SE=parseFloat(w.getAttribute('data-se')),U=w.getAttribute('data-u'),CN=w.getAttribute('data-n');
+    var x=parseFloat(w.getAttribute('data-x')),sl=w.getAttribute('data-s')==='1';
+    var crit=K==='T'?1.96:1.645,NS='http://www.w3.org/2000/svg';
+    var X=function(z){return 180+z*48},Y=function(z){return 118-Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*245};
+    function path(a,b,close){var d='',z;for(z=a;z<=b+1e-9;z+=0.05)d+=(d?'L':'M')+X(z).toFixed(1)+' '+Y(z).toFixed(1);return close?d+'L'+X(b).toFixed(1)+' 118L'+X(a).toFixed(1)+' 118Z':d}
+    function fmt(v){return (Math.round(v*100)/100)+''}
+    var h='<svg viewBox="0 0 360 165" role="img" aria-label="decision picture">';
+    var zones=K==='L'?[[-3.6,-crit,1],[-crit,3.6,0]]:K==='R'?[[-3.6,crit,0],[crit,3.6,1]]:[[-3.6,-crit,1],[-crit,crit,0],[crit,3.6,1]];
+    zones.forEach(function(z){h+='<path class="'+(z[2]?'zr':'zg')+'" d="'+path(z[0],z[1],1)+'"/>'});
+    h+='<path class="zc" d="'+path(-3.6,3.6,0)+'"/><line x1="10" y1="118" x2="350" y2="118" stroke="var(--muted)"/>';
+    var rx=K==='R'?X(2.7):X(-2.7);
+    if(K!=='R')h+='<text class="zk" x="'+X(-2.75)+'" y="82" fill="#b03a2e">REJECT</text><text class="zt" x="'+X(-2.75)+'" y="93" fill="#b03a2e">H₀ here</text>';
+    if(K!=='L')h+='<text class="zk" x="'+X(2.75)+'" y="82" fill="#b03a2e">REJECT</text><text class="zt" x="'+X(2.75)+'" y="93" fill="#b03a2e">H₀ here</text>';
+    h+='<text class="zk" x="180" y="92" fill="#1e7d5f">KEEP H₀</text><text class="zt" x="180" y="104">could easily be luck</text>';
+    [-2,0,2].forEach(function(z){h+='<text class="zt" x="'+X(z)+'" y="132">'+fmt(C+z*SE)+(U?' '+U:'')+'</text><text class="zt" x="'+X(z)+'" y="144" opacity=".7">'+(z===0?CN:(z>0?'+':'−')+Math.abs(z)+' steps')+'</text>'});
+    h+='<text class="zt" x="30" y="158">← lower</text><text class="zt" x="330" y="158">higher →</text>';
+    h+='<line class="zv" x1="0" y1="118" x2="0" y2="40"/><circle class="zd" cx="0" cy="0" r="5"/><text class="zt" x="0" y="30" font-weight="700" style="fill:var(--ink)"></text></svg>';
+    if(sl)h+='<input type="range" min="'+(C-3.5*SE)+'" max="'+(C+3.5*SE)+'" step="'+(SE/20)+'" value="'+x+'" aria-label="sample value">';
+    h+='<p class="zo"></p>';w.innerHTML=h;
+    var dot=$('.zd',w),ln=$('.zv',w),lab=$('text[font-weight]',w),zo=$('.zo',w);
+    function upd(){var v=sl?parseFloat($('input',w).value):x,z=(v-C)/SE,zc=Math.max(-3.5,Math.min(3.5,z));
+      dot.setAttribute('cx',X(zc));dot.setAttribute('cy',Y(zc));ln.setAttribute('x1',X(zc));ln.setAttribute('x2',X(zc));ln.setAttribute('y2',Y(zc)-6);ln.setAttribute('y1',118);lab.setAttribute('x',Math.max(60,Math.min(300,X(zc))));lab.setAttribute('y',12);lab.textContent='your sample '+fmt(v)+(U?' '+U:'');
+      var red=K==='L'?z<-crit:K==='R'?z>crit:Math.abs(z)>crit;
+      var side=z<0?'below':'above';
+      zo.className='zo '+(red?'rj':'kp');
+      zo.textContent='Your sample is '+Math.abs(z).toFixed(2)+' steps '+side+' the '+CN+'. '+(red?'That is inside the red zone, so REJECT H₀: too far to blame on luck.':'That is in the green zone, so KEEP H₀: this gap can easily be luck.')}
+    if(sl)$('input',w).oninput=upd;upd();
+  });
+ });
+})();
+</script></head>
+<body><aside class="side" aria-label="Contents"><div class="sh"><b>On this page</b><button onclick="toggleSide()" aria-label="Hide contents" title="Hide">«</button></div><ul><li class="g"><a href="#gA">Part 1. Warm-up</a></li><li class="s"><a href="#c1"><span class="n">1.1</span>🎯 The mission: four suspects</a></li><li class="s"><a href="#c2"><span class="n">1.2</span>🏷️ Step 1: label, count or measure?</a></li><li class="g"><a href="#gB">Part 2. The four scales</a></li><li class="s"><a href="#c3"><span class="n">1.3</span>🪜 Step 2: the NOIR ladder</a></li><li class="s"><a href="#c4"><span class="n">1.4</span>🕵️ Step 3: spot the scale</a></li><li class="s"><a href="#c5"><span class="n">1.5</span>🧪 Try it: tap N, O, I or R</a></li><li class="g"><a href="#gC">Part 3. What am I allowed to calculate?</a></li><li class="s"><a href="#c6"><span class="n">1.6</span>🧰 Step 4: the toolbox grid</a></li><li class="s"><a href="#c7"><span class="n">1.7</span>👀 Step 5: see it on 21 people</a></li><li class="g"><a href="#gD">Part 4. Final boss</a></li><li class="s"><a href="#c8"><span class="n">1.8</span>🏆 EC-2 Q1: solve it</a></li><li class="g"><a href="#gE">Part 5. Jargon you will hear</a></li><li class="s"><a href="#c9"><span class="n">1.9</span>🗣️ Jargon flashcards: tap to flip</a></li><li class="g"><a href="#take">Key takeaways</a></li></ul><details><summary>All topics</summary><ul><li><a href="index.html"><span class="n"></span>Home: index and exams</a></li><li><a href="t01.html" class="here"><span class="n">T1</span>Data and Measurement Scales (NOIR)</a></li><li><a href="t02.html"><span class="n">T2</span>Collecting Data: Population, Sample and Sampling</a></li><li><a href="t03.html"><span class="n">T3</span>Organising and Displaying Data</a></li><li><a href="t04.html"><span class="n">T4</span>Averages and Spread of Data</a></li><li><a href="t05.html"><span class="n">T5</span>Shape, Position and Covariance</a></li><li><a href="t06.html"><span class="n">T6</span>Probability</a></li><li><a href="t07.html"><span class="n">T7</span>Random Variables and Discrete Distributions</a></li><li><a href="t08.html"><span class="n">T8</span>The Normal Distribution: Finding Chances for Measured Data</a></li><li><a href="t09.html"><span class="n">T9</span>From a Sample to the Truth: Sampling Distributions and Confidence Intervals</a></li><li><a href="t10.html"><span class="n">T10</span>Hypothesis Testing: Is the Claim Wrong, or Is It Just Luck?</a></li><li><a href="t11.html"><span class="n">T11</span>Chi-Square, F Test and ANOVA: Comparing Spreads, Counts and Many Averages</a></li><li><a href="t12.html"><span class="n">T12</span>Correlation and Regression</a></li><li><a href="t13.html"><span class="n">T13</span>Non-Parametric Tests</a></li><li><a href="t14.html"><span class="n">T14</span>Linear Programming</a></li><li><a href="t15.html"><span class="n">T15</span>Decision Analysis: Choosing Between Options When the Outcome Is Uncertain</a></li><li><a href="t16.html"><span class="n">T16</span>Exam Game Plan: 8 Hours, Reading Questions, Finding Pages in an Open Book</a></li><li><a href="quick-revision.html"><span class="n"></span>Quick revision</a></li><li><a href="appendix.html"><span class="n">A</span>Appendix: symbols</a></li></ul></details></aside><header class="top shift"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="index.html">← Index</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><a class="sym" href="appendix.html">Symbols</a><span class="sp"></span><a href="t02.html">T2 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header>
+<main class="wrap shift">
+<p class="sub">Topic-wise study notes</p><h1>Data and Measurement Scales (NOIR)</h1><dl class="meta"><dt>Goal</dt><dd>Pick the right scale, average and spread. This was a whole exam question</dd><dt>How to use</dt><dd>Read one card at a time. <b>Tap the dotted words and boxes</b>: a note opens right beside them</dd></dl><h2 id="gA">Part 1. Warm-up</h2><section class="story" id="c1"><h3><span class="n">1.1</span>🎯 The mission: four suspects</h3><p class="simple"><b class="k">In simple words:</b> EC-2 Q1 gave four variables for 100 employees. For each: pick the <span class="jg" data-i="noir">scale</span>, then an <span class="jg" data-i="ct">average</span> and a <span class="jg" data-i="disp">spread</span>. We will solve it by the end.</p><div class="pairs"><span class="pp">A 😊 Satisfaction<i>very dissatisfied … very satisfied</i></span><span class="pp">B 💰 Monthly salary<i>₹</i></span><span class="pp">C 🚗 Car length<i>≤3, 4, 5, 6, >6 m</i></span><span class="pp">D 🎓 Trainings attended<i>per year</i></span></div><div class="remember"><b>Remember:</b> Scale first. Everything else follows from it.</div></section><section class="story" id="c2"><h3><span class="n">1.2</span>🏷️ Step 1: label, count or measure?</h3><p class="simple"><b class="k">In simple words:</b> Look at one value and ask: is it a <b>label</b>, a <b>count</b> or a <b>measurement</b>?</p><p class="hint">👆 Tap any box to see its meaning, an analogy and an example.</p><div class="tree"><ul><li><button class="nd cX" data-i="var">Variable<small>changes item to item</small></button><ul><li><button class="nd cX" data-i="cat">Categorical<small>labels</small></button></li><li><button class="nd cX" data-i="num">Numerical<small>quantities</small></button><ul><li><button class="nd cX" data-i="disc">Discrete<small>counted</small></button></li><li><button class="nd cX" data-i="cont">Continuous<small>measured</small></button></li></ul></li></ul></li></ul></div><p><b>Quick check</b></p><div class="drill"><p class="sc">Score: 0 / 0</p><div class="it" data-a="L"><span class="t">Blood group</span><span class="o"><button data-k="L" data-m="a name or group, not an amount">Label</button><button data-k="C" data-m="whole numbers from counting">Count</button><button data-k="M" data-m="any value from measuring, fractions allowed">Measure</button></span><div class="f" data-why="A label."></div></div><div class="it" data-a="C"><span class="t">Number of complaints today</span><span class="o"><button data-k="L" data-m="a name or group, not an amount">Label</button><button data-k="C" data-m="whole numbers from counting">Count</button><button data-k="M" data-m="any value from measuring, fractions allowed">Measure</button></span><div class="f" data-why="Counted, whole numbers."></div></div><div class="it" data-a="M"><span class="t">Weight of a parcel</span><span class="o"><button data-k="L" data-m="a name or group, not an amount">Label</button><button data-k="C" data-m="whole numbers from counting">Count</button><button data-k="M" data-m="any value from measuring, fractions allowed">Measure</button></span><div class="f" data-why="Measured, fractions possible."></div></div><div class="it" data-a="L"><span class="t">PIN code</span><span class="o"><button data-k="L" data-m="a name or group, not an amount">Label</button><button data-k="C" data-m="whole numbers from counting">Count</button><button data-k="M" data-m="any value from measuring, fractions allowed">Measure</button></span><div class="f" data-why="A number used as a label. Averaging it is pointless."></div></div><button class="rt">↻ Retry all</button></div></section><h2 id="gB">Part 2. The four scales</h2><section class="story" id="c3"><h3><span class="n">1.3</span>🪜 Step 2: the NOIR ladder</h3><p class="simple"><b class="k">In simple words:</b> Four rungs. Each rung keeps every power below it and adds one.</p><div class="lad"><button class="rung cN" data-i="nom"><span class="em">🏷️</span><span><b>Nominal</b><span class="p">adds: names</span></span></button><button class="rung cO" data-i="ord"><span class="em">🏁</span><span><b>Ordinal</b><span class="p">adds: order</span></span></button><button class="rung cI" data-i="int"><span class="em">🌡️</span><span><b>Interval</b><span class="p">adds: equal gaps</span></span></button><button class="rung cR" data-i="rat"><span class="em">📏</span><span><b>Ratio</b><span class="p">adds: true zero</span></span></button></div><div class="mx"><table><tr><th></th><th class="g" colspan="4">What you can say</th></tr><tr><th></th><th>Different</th><th>Higher</th><th>Same gap</th><th>Twice as much</th></tr><tr><td class="rh cN">Nominal</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr><tr><td class="rh cO">Ordinal</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td></tr><tr><td class="rh cI">Interval</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr><tr><td class="rh cR">Ratio</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></table></div><p class="legend">✓ allowed &nbsp; ✗ not allowed &nbsp; △ allowed with a condition (see the note below the table)</p><p>Nominal and ordinal are <span class="jg" data-i="nonm">non-metric</span>. Interval and ratio are <span class="jg" data-i="metr">metric</span>. <span class="jg" data-i="tz">True zero</span> = zero means none.</p><div class="remember"><b>Remember:</b> <b>N</b>ames → <b>O</b>rder → <b>I</b>nterval gaps → <b>R</b>atio zero.</div></section><section class="story" id="c4"><h3><span class="n">1.4</span>🕵️ Step 3: spot the scale</h3><p class="simple"><b class="k">In simple words:</b> <b>The record decides</b>, not the topic. Same thing, different record, different scale:</p><div class="pair"><div class="s cR">Car length 4.32 m<small>recorded as a number</small><b>Ratio</b></div><div class="m">⇄</div><div class="s cO">Car length ≤3, 4, 5, 6, >6 m<small>recorded as bands</small><b>Ordinal</b></div></div><div class="pair"><div class="s cR">Age 34 years<small>recorded as a number</small><b>Ratio</b></div><div class="m">⇄</div><div class="s cO">Age group 26 to 35<small>recorded as a band</small><b>Ordinal</b></div></div><p><b>Answer 3 questions:</b></p><p><b>Every route at a glance.</b> Answer the questions from the top. The first row that matches your data gives the test.</p><div class="mx"><table><tr><th>Your answers</th><th>Use this</th></tr><tr><td><span class="wq">1. Look at one recorded value. Is it only a name or label, with no sense of more or less (for example blood group A, a PIN code, or Yes/No)?</span> <b>Yes</b></td><td><b>🏷️ Nominal</b><br><small>Names only. The only average allowed is the mode.</small></td></tr><tr><td><span class="wq">1. Look at one recorded value. Is it only a name or label, with no sense of more or less (for example blood group A, a PIN code, or Yes/No)?</span> <b>No</b><br><span class="wq">2. The values have an order, but is each one recorded as a label, rank, star rating or band (for example 'satisfied', 4 stars, 'age 26 to 35')?</span> <b>Yes</b></td><td><b>🏁 Ordinal</b><br><small>Order but unknown gaps. Use median and IQR (interquartile range). Bands are always ordinal.</small></td></tr><tr><td><span class="wq">1. Look at one recorded value. Is it only a name or label, with no sense of more or less (for example blood group A, a PIN code, or Yes/No)?</span> <b>No</b><br><span class="wq">2. The values have an order, but is each one recorded as a label, rank, star rating or band (for example 'satisfied', 4 stars, 'age 26 to 35')?</span> <b>No</b><br><span class="wq">3. The value is an exact number. Does 0 mean 'none of it', so that 'twice as much' makes sense (rupees, kg, minutes, counts)?</span> <b>Yes</b></td><td><b>📏 Ratio</b><br><small>True zero. Everything is allowed, even the CV (coefficient of variation).</small></td></tr><tr><td><span class="wq">1. Look at one recorded value. Is it only a name or label, with no sense of more or less (for example blood group A, a PIN code, or Yes/No)?</span> <b>No</b><br><span class="wq">2. The values have an order, but is each one recorded as a label, rank, star rating or band (for example 'satisfied', 4 stars, 'age 26 to 35')?</span> <b>No</b><br><span class="wq">3. The value is an exact number. Does 0 mean 'none of it', so that 'twice as much' makes sense (rupees, kg, minutes, counts)?</span> <b>No</b></td><td><b>🌡️ Interval</b><br><small>Equal gaps but no true zero. Mean and SD (standard deviation) are fine. No 'twice as much', no CV.</small></td></tr></table></div><p><b>Try it yourself.</b> Click Yes or No. You will land on a green or purple box headed <b>Answer</b>, which is the test to use. The table above lists every possible ending, so nothing is hidden.</p><div class="wiz" data-w="{&quot;start&quot;: &quot;q1&quot;, &quot;n&quot;: {&quot;q1&quot;: {&quot;t&quot;: &quot;Only names?&quot;, &quot;q&quot;: &quot;Look at one recorded value. Is it only a name or label, with no sense of more or less (for example blood group A, a PIN code, or Yes/No)?&quot;, &quot;sub&quot;: &quot;Yes means the values just tell items apart. No means there is some order or amount in the values. Answer Yes if swapping the labels around would lose nothing.&quot;, &quot;y&quot;: &quot;nom&quot;, &quot;n&quot;: &quot;q2&quot;}, &quot;q2&quot;: {&quot;t&quot;: &quot;Order only?&quot;, &quot;q&quot;: &quot;The values have an order, but is each one recorded as a label, rank, star rating or band (for example &#x27;satisfied&#x27;, 4 stars, &#x27;age 26 to 35&#x27;)?&quot;, &quot;sub&quot;: &quot;Yes means we know which is higher, but not by how much. No means each value is an exact number.&quot;, &quot;y&quot;: &quot;ord&quot;, &quot;n&quot;: &quot;q3&quot;}, &quot;q3&quot;: {&quot;t&quot;: &quot;Zero = none?&quot;, &quot;q&quot;: &quot;The value is an exact number. Does 0 mean &#x27;none of it&#x27;, so that &#x27;twice as much&#x27; makes sense (rupees, kg, minutes, counts)?&quot;, &quot;sub&quot;: &quot;Yes means a true zero. No means zero is only a reference point, like 0 \u00b0C or the year 0, where 40 \u00b0C is not &#x27;twice as hot&#x27; as 20 \u00b0C.&quot;, &quot;y&quot;: &quot;rat&quot;, &quot;n&quot;: &quot;int&quot;}, &quot;nom&quot;: {&quot;res&quot;: &quot;\u2705 Answer: \ud83c\udff7\ufe0f Nominal&quot;, &quot;c&quot;: &quot;cN&quot;, &quot;why&quot;: &quot;Names only. The only average allowed is the mode.&quot;}, &quot;ord&quot;: {&quot;res&quot;: &quot;\u2705 Answer: \ud83c\udfc1 Ordinal&quot;, &quot;c&quot;: &quot;cO&quot;, &quot;why&quot;: &quot;Order but unknown gaps. Use median and IQR. Bands are always ordinal.&quot;}, &quot;rat&quot;: {&quot;res&quot;: &quot;\u2705 Answer: \ud83d\udccf Ratio&quot;, &quot;c&quot;: &quot;cR&quot;, &quot;why&quot;: &quot;True zero. Everything is allowed, even the CV.&quot;}, &quot;int&quot;: {&quot;res&quot;: &quot;\u2705 Answer: \ud83c\udf21\ufe0f Interval&quot;, &quot;c&quot;: &quot;cI&quot;, &quot;why&quot;: &quot;Equal gaps but no true zero. Mean and SD are fine. No &#x27;twice as much&#x27;, no CV.&quot;}}}"></div><p><b>Where tricky cases land.</b> Tap a chip. Dashed = costs marks most often.</p><div class="board"><div class="col cN"><h4>🏷️ Nominal<small>names only</small></h4><button class="chip star" data-i="k7">PIN code, employee ID, phone number</button><button class="chip" data-i="k8">Yes / No (coded 0 and 1)</button><button class="chip" data-i="k9">Blood group, city, brand</button></div><div class="col cO"><h4>🏁 Ordinal<small>order, unknown gaps</small></h4><button class="chip star" data-i="k1">Car length in bands (≤3, 4, 5, 6, >6 m)</button><button class="chip" data-i="k2">Income: Low, Medium, High</button><button class="chip" data-i="k3">Age group 18 to 25, 26 to 35, 36+</button><button class="chip star" data-i="k4">Satisfaction: very dissatisfied … very satisfied</button><button class="chip" data-i="k5">Rating 1 to 5 stars</button><button class="chip" data-i="k6">Rank, grade A to F</button></div><div class="col cI"><h4>🌡️ Interval<small>equal gaps, no true zero</small></h4><button class="chip star" data-i="k10">Temperature in °C or °F</button><button class="chip" data-i="k11">Calendar year, date of birth</button><button class="chip" data-i="k12">Clock time (3 pm)</button><button class="chip" data-i="k13">Standardised score, IQ</button></div><div class="col cR"><h4>📏 Ratio<small>equal gaps, true zero</small></h4><button class="chip" data-i="k14">Salary, sales, price in ₹</button><button class="chip star" data-i="k15">Number of complaints, children, defects</button><button class="chip" data-i="k16">Exact length 4.32 m, age, weight</button><button class="chip" data-i="k17">Time taken (3 hours)</button><button class="chip" data-i="k18">Market share %, defect rate %</button><button class="chip" data-i="k19">Exam marks out of 100</button></div></div><div class="lesson"><b class="k">Exam lesson:</b> EC-2 Q1(a): car length in bands was answered <b>ratio</b> because 'length has a true zero'. Wrong. It was recorded as bands, so <b>ordinal</b>.</div><aside class="nfc check"><span class="lbl">Not from class — check: class vs standard view · <em>textbook T1 Ch 1 and general practice</em></span><p>Star ratings are strictly <span class="jg" data-i="ord">ordinal</span>. Researchers often average them anyway. In an exam write median and mode unless told otherwise.</p></aside></section><section class="story" id="c5"><h3><span class="n">1.5</span>🧪 Try it: tap N, O, I or R</h3><div class="drill"><p class="sc">Score: 0 / 0</p><div class="it" data-a="O"><span class="t">A 😊 Satisfaction: very dissatisfied … very satisfied</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="Ordered labels."></div></div><div class="it" data-a="R"><span class="t">B 💰 Monthly salary in ₹</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="₹0 means no salary."></div></div><div class="it" data-a="O"><span class="t">C 🚗 Car length: ≤3, 4, 5, 6, >6 m</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="Bands with an open end."></div></div><div class="it" data-a="R"><span class="t">D 🎓 Number of trainings attended</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="A count with a true zero."></div></div><div class="it" data-a="N"><span class="t">Employee ID</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="A number used as a name."></div></div><div class="it" data-a="I"><span class="t">Temperature in °C</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="0 °C is not none."></div></div><div class="it" data-a="I"><span class="t">Year of joining</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="Year 0 is not &#x27;no time&#x27;."></div></div><div class="it" data-a="O"><span class="t">Customer rating 1 to 5 stars</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="Ordered codes."></div></div><div class="it" data-a="N"><span class="t">Blood group</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="Names."></div></div><div class="it" data-a="R"><span class="t">Exact car length 4.32 m</span><span class="o"><button data-k="N" data-m="names only, no order">N</button><button data-k="O" data-m="order, but unknown gaps">O</button><button data-k="I" data-m="equal gaps, but zero is not &#x27;none&#x27;">I</button><button data-k="R" data-m="equal gaps and a true zero">R</button></span><div class="f" data-why="Exact, true zero."></div></div><button class="rt">↻ Retry all</button></div></section><h2 id="gC">Part 3. What am I allowed to calculate?</h2><section class="story" id="c6"><h3><span class="n">1.6</span>🧰 Step 4: the toolbox grid</h3><p class="simple"><b class="k">In simple words:</b> Find the scale, read across. Green = allowed. Red = no.</p><div class="mx"><table><tr><th></th><th class="g" colspan="4">Average</th><th class="g" colspan="4">Spread</th><th class="g" colspan="2">Chart</th></tr><tr><th></th><th>Mode</th><th>Median</th><th>Mean</th><th>Geo-mean</th><th>IQR</th><th>Range</th><th>SD / variance</th><th>CV</th><th>Bar / pie</th><th>Histogram, ogive, box plot</th></tr><tr><td class="rh cN">Nominal</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td></tr><tr><td class="rh cO">Ordinal</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="p">△</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td></tr><tr><td class="rh cI">Interval</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="p">△</td><td class="y">✓</td></tr><tr><td class="rh cR">Ratio</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="p">△</td><td class="y">✓</td></tr></table></div><p class="legend">✓ allowed &nbsp; ✗ not allowed &nbsp; △ allowed with a condition (see the note below the table)</p><p>△ <span class="jg" data-i="rng_2">Range</span> for ordinal = lowest to highest label. △ <span class="jg" data-i="pie">Pie</span> for numbers only after grouping into bands.</p><p><b>Spread partners:</b></p><div class="pairs"><span class="pp"><span class="jg" data-i="mode_2">Mode</span><i>↔</i>counts, %</span><span class="pp"><span class="jg" data-i="med_2">Median</span><i>↔</i><span class="jg" data-i="iqr_2">IQR</span></span><span class="pp"><span class="jg" data-i="mean_2">Mean</span><i>↔</i><span class="jg" data-i="sd_2">SD</span> / <span class="jg" data-i="var_2">variance</span></span><span class="pp">different units<i>↔</i><span class="jg" data-i="cv_2">CV</span></span></div><p><b>Not spread (they cost marks):</b></p><div class="notspread"><span>✗ <span class="jg" data-i="box">Box plot</span><small>a chart</small></span><span>✗ <span class="jg" data-i="z">z-score</span><small>a position</small></span><span>✗ <span class="jg" data-i="skew">Skewed</span> / kurtosis<small>a shape</small></span><span>✗ <span class="jg" data-i="quart">Quartiles</span> Q1, Q3<small>positions</small></span></div><div class="lesson"><b class="k">Exam lesson:</b> EC-2 Q1(b) answered the dispersion with 'box plot, z-score'. Neither is a spread measure. Name one of: range, IQR, variance, SD, CV.</div><div class="remember"><b>Remember:</b> Nominal: mode. Ordinal: median + IQR. Metric: mean + SD, or median + IQR if skewed. CV: ratio only.</div></section><section class="story" id="c7"><h3><span class="n">1.7</span>👀 Step 5: see it on 21 people</h3><p class="simple"><b class="k">In simple words:</b> Staff queue up from unhappy to happy. The <span class="jg" data-i="med_2">median</span> and <span class="jg" data-i="quart">quartiles</span> are just <b>places in the queue</b>. They land on a label, not a number.</p><div class="key"><span><span class="sw" style="background:#e5736d"></span>Very dissatisfied (2)</span><span><span class="sw" style="background:#f0a469"></span>Dissatisfied (4)</span><span><span class="sw" style="background:#e9d36b"></span>Neutral (5)</span><span><span class="sw" style="background:#8fcf9a"></span>Satisfied (8)</span><span><span class="sw" style="background:#4fa56b"></span>Very satisfied (2)</span></div><div class="lu"><div class="row" style="grid-template-columns:repeat(21,1fr)"><div class="p" style="background:#e5736d"></div><div class="p" style="background:#e5736d"></div><div class="p" style="background:#f0a469"></div><div class="p" style="background:#f0a469"></div><div class="p" style="background:#f0a469"></div><div class="p" style="background:#f0a469"></div><div class="p" style="background:#e9d36b"></div><div class="p" style="background:#e9d36b"></div><div class="p" style="background:#e9d36b"></div><div class="p" style="background:#e9d36b"></div><div class="p" style="background:#e9d36b"></div><div class="p" style="background:#8fcf9a"></div><div class="p" style="background:#8fcf9a"></div><div class="p" style="background:#8fcf9a"></div><div class="p" style="background:#8fcf9a"></div><div class="p" style="background:#8fcf9a"></div><div class="p" style="background:#8fcf9a"></div><div class="p" style="background:#8fcf9a"></div><div class="p" style="background:#8fcf9a"></div><div class="p" style="background:#4fa56b"></div><div class="p" style="background:#4fa56b"></div></div><div class="mk" style="left:23.81%">Q1<br>Dissatisfied</div><div class="mk" style="left:50.00%">Median<br>Neutral</div><div class="mk" style="left:76.19%">Q3<br>Satisfied</div></div><div class="ex"><span class="lbl">✍️ Practice question</span><p>Find the mode, median, Q1 and Q3. Why is the mean of the codes wrong?</p><details><summary>Show step-by-step solution</summary><div class="ans"><ol class="ladder pr"><li>Counts in order: 2, 4, 5, 8, 2. Running total: 2, 6, 11, 19, 21. n = 21.</li><li>Mode = biggest count = <b>Satisfied</b> (8).</li><li>Median place = (n + 1) ÷ 2 = 11th person. Running total hits 11 at Neutral, so median = <b>Neutral</b>.</li><li>Q1 place = (n + 1) ÷ 4 = 5.5. Persons 5 and 6 are both Dissatisfied, so Q1 = <b>Dissatisfied</b>.</li><li>Q3 place = 3(n + 1) ÷ 4 = 16.5. Persons 16 and 17 are both Satisfied, so Q3 = <b>Satisfied</b>.</li><li>IQR = 'from Dissatisfied to Satisfied'. You cannot subtract labels.</li><li>Mean of codes = (2×1 + 4×2 + 5×3 + 8×4 + 2×5) ÷ 21 = 67 ÷ 21 = 3.19. Not a label, and it assumes equal gaps. Wrong for ordinal.</li></ol></div></details></div></section><h2 id="gD">Part 4. Final boss</h2><section class="story" id="c8"><h3><span class="n">1.8</span>🏆 EC-2 Q1: solve it</h3><p class="simple"><b class="k">In simple words:</b> Pick <span class="jg" data-i="ct">average</span> + <span class="jg" data-i="disp">spread</span> for each suspect. The assumption is in brackets.</p><div class="drill"><p class="sc">Score: 0 / 0</p><div class="it" data-a="MQ"><span class="t">A 😊 Satisfaction (ordinal)</span><span class="o"><button data-k="MQ" data-m="the pair for ordinal or skewed data">Median + IQR</button><button data-k="MS" data-m="the pair for real numbers without extremes">Mean + SD</button><button data-k="M" data-m="the only average for names">Mode only</button></span><div class="f" data-why="Ordinal: median + IQR. Never mean + SD."></div></div><div class="it" data-a="MQ"><span class="t">B 💰 Salary (a few very high earners, so skewed)</span><span class="o"><button data-k="MQ" data-m="the pair for ordinal or skewed data">Median + IQR</button><button data-k="MS" data-m="the pair for real numbers without extremes">Mean + SD</button><button data-k="M" data-m="the only average for names">Mode only</button></span><div class="f" data-why="Skewed: median + IQR. If symmetric, mean + SD."></div></div><div class="it" data-a="MQ"><span class="t">C 🚗 Car length in bands (ordinal)</span><span class="o"><button data-k="MQ" data-m="the pair for ordinal or skewed data">Median + IQR</button><button data-k="MS" data-m="the pair for real numbers without extremes">Mean + SD</button><button data-k="M" data-m="the only average for names">Mode only</button></span><div class="f" data-why="Bands are ordinal: median (or modal band) + IQR."></div></div><div class="it" data-a="MS"><span class="t">D 🎓 Trainings attended (everyone attends about 2 to 4)</span><span class="o"><button data-k="MQ" data-m="the pair for ordinal or skewed data">Median + IQR</button><button data-k="MS" data-m="the pair for real numbers without extremes">Mean + SD</button><button data-k="M" data-m="the only average for names">Mode only</button></span><div class="f" data-why="A count with no extremes: mean + SD. If a few attend very many, use median + IQR."></div></div><div class="it" data-a="M"><span class="t">E 🩸 Blood group (nominal)</span><span class="o"><button data-k="MQ" data-m="the pair for ordinal or skewed data">Median + IQR</button><button data-k="MS" data-m="the pair for real numbers without extremes">Mean + SD</button><button data-k="M" data-m="the only average for names">Mode only</button></span><div class="f" data-why="Nominal: mode only. No numeric spread."></div></div><button class="rt">↻ Retry all</button></div><p><b>What went wrong in the real answer:</b></p><div class="mist"><div class="r"><span class="bad">C = ratio, 'length has a true zero'</span><span class="ar">→</span><span class="good">C = ordinal</span><span class="w">Recorded as bands.</span></div><div class="r"><span class="bad">A: mean and SD</span><span class="ar">→</span><span class="good">A: median and IQR</span><span class="w">Ordinal labels are not quantities.</span></div><div class="r"><span class="bad">Dispersion = box plot, z-score</span><span class="ar">→</span><span class="good">Dispersion = IQR or SD</span><span class="w">Name a real measure: range, IQR, variance, SD, CV.</span></div></div><div class="tmpl"><span class="lbl">Answer template · one row per variable</span><ol><li><b>Scale</b> + test</li><li><b>Average</b> + reason</li><li><b>Spread</b> (a real measure) + reason</li><li><b>Assumption</b> up front: 'the 100 employees are a <span class="jg" data-i="samp">sample</span>, data as recorded'</li></ol></div><div class="ex"><span class="lbl">✍️ Full answer · tap to reveal</span><p>Write the full exam answer for A, B, C and D.</p><details><summary>Show solution</summary><div class="ans"><p><b>Identification</b></p><ul><li><b>A</b>: ordinal. Median (mode OK). IQR.</li><li><b>B</b>: ratio. Median + IQR (salaries are skewed). Mean + SD if assumed symmetric.</li><li><b>C</b>: ordinal (bands). Median or modal band. IQR as bands.</li><li><b>D</b>: ratio (a count). Mean + SD if attendance is even. Median + IQR if a few attend many.</li></ul><p><b>Write-up:</b> Start with the assumption. Never name a box plot or z-score as dispersion.</p></div></details></div></section><h2 id="gE">Part 5. Jargon you will hear</h2><section class="story" id="c9"><h3><span class="n">1.9</span>🗣️ Jargon flashcards: tap to flip</h3><p class="simple"><b class="k">In simple words:</b> If someone says one of these words, you will know what they mean.</p><div class="gl"><button class="fc"><span class="ft"><b>Nominal</b><small>NOM-in-al</small><small>tap to flip</small></span><span class="bk">Names only, no order.</span></button><button class="fc"><span class="ft"><b>Ordinal</b><small>OR-din-al</small><small>tap to flip</small></span><span class="bk">Order, gaps unknown.</span></button><button class="fc"><span class="ft"><b>Interval</b><small>IN-ter-val</small><small>tap to flip</small></span><span class="bk">Equal gaps, no true zero.</span></button><button class="fc"><span class="ft"><b>Ratio</b><small>RAY-shee-oh</small><small>tap to flip</small></span><span class="bk">Equal gaps, true zero.</span></button><button class="fc"><span class="ft"><b>Metric</b><small>MET-rik</small><small>tap to flip</small></span><span class="bk">Interval or ratio. Real amounts.</span></button><button class="fc"><span class="ft"><b>Non-parametric</b><small>non-para-MET-rik</small><small>tap to flip</small></span><span class="bk">Methods for labels and ranks.</span></button><button class="fc"><span class="ft"><b>Discrete</b><small>dis-KREET</small><small>tap to flip</small></span><span class="bk">Counted, whole numbers.</span></button><button class="fc"><span class="ft"><b>Continuous</b><small>con-TIN-yoo-us</small><small>tap to flip</small></span><span class="bk">Measured, any fraction.</span></button><button class="fc"><span class="ft"><b>Mode</b><small>rhymes with road</small><small>tap to flip</small></span><span class="bk">Most common value.</span></button><button class="fc"><span class="ft"><b>Median</b><small>MEE-dee-an</small><small>tap to flip</small></span><span class="bk">Middle value.</span></button><button class="fc"><span class="ft"><b>Mean</b><small>meen</small><small>tap to flip</small></span><span class="bk">Sum ÷ count.</span></button><button class="fc"><span class="ft"><b>Outlier</b><small>OUT-lie-er</small><small>tap to flip</small></span><span class="bk">A value far from the rest.</span></button><button class="fc"><span class="ft"><b>Skewed</b><small>skyood</small><small>tap to flip</small></span><span class="bk">Bunched with one long tail.</span></button><button class="fc"><span class="ft"><b>IQR</b><small>eye-queue-ar</small><small>tap to flip</small></span><span class="bk">Q3 − Q1. Middle half.</span></button><button class="fc"><span class="ft"><b>SD</b><small>dee-vee-AY-shun</small><small>tap to flip</small></span><span class="bk">Typical distance from the mean.</span></button><button class="fc"><span class="ft"><b>CV</b><small>co-eh-FISH-ent of variation</small><small>tap to flip</small></span><span class="bk">SD ÷ mean × 100. Ratio only.</span></button><button class="fc"><span class="ft"><b>Quartile</b><small>KWOR-tile</small><small>tap to flip</small></span><span class="bk">Cuts data into four parts.</span></button><button class="fc"><span class="ft"><b>z-score</b><small>zee score</small><small>tap to flip</small></span><span class="bk">Steps from the mean, in SDs.</span></button></div></section><h2 id="take">Key takeaways</h2><div class="take"><ul><li><b>Label, count, measure</b> → categorical, discrete, continuous. PINs and IDs are labels.</li><li><b>NOIR (Nominal, Ordinal, Interval, Ratio)</b>: Names → Order → Interval gaps → Ratio zero. N and O are non-metric. I and R are metric.</li><li><b>The record decides</b>: bands, stars, ranks → ordinal. °C, year → interval. ₹, kg, counts → ratio.</li><li><b>Average</b>: mode (any), median (ordinal up), mean (metric), geometric mean (growth). Skewed → median.</li><li><b>Spread</b>: range, IQR (interquartile range), variance, SD (standard deviation), CV (coefficient of variation, ratio only). Median ↔ IQR. Mean ↔ SD.</li><li><b>Not spread</b>: box plot, z-score, skewness.</li><li><b>Exam row</b>: scale + test, average + reason, spread + reason, assumption first.</li></ul></div><template id="i-var"><h3>Variable</h3><p class="one">Anything that changes from item to item.</p><div class="ln"><i>🧠</i><span>A column in a spreadsheet.</span></div><div class="ln"><i>✏️</i><span>Age, salary, brand.</span></div><details><summary>Exam wording</summary>A characteristic of any entity being studied that is capable of taking on different values.</details></template><template id="i-cat"><h3>Categorical</h3><p class="one">A name or group, not an amount.</p><div class="ln"><i>🧠</i><span>Labels on kitchen jars.</span></div><div class="ln"><i>✏️</i><span>Blood group, brand, marital status.</span></div><div class="ln"><i>⚠️</i><span>PIN codes and IDs are labels too.</span></div><details><summary>Exam wording</summary>Values can only be placed into categories, such as yes and no.</details></template><template id="i-num"><h3>Numerical</h3><p class="one">A number you can do maths on.</p><div class="ln"><i>🧠</i><span>Items on a shop scale.</span></div><div class="ln"><i>✏️</i><span>Salary, height, defects.</span></div><details><summary>Exam wording</summary>Values represent quantities.</details></template><template id="i-disc"><h3>Discrete</h3><p class="one">You get it by counting. Whole numbers only.</p><div class="ln"><i>🧠</i><span>Eggs in a basket. Never 2.5 eggs.</span></div><div class="ln"><i>✏️</i><span>Children, defects, complaints.</span></div><details><summary>Exam wording</summary>Arises from a counting process.</details></template><template id="i-cont"><h3>Continuous</h3><p class="one">You get it by measuring. Fractions allowed.</p><div class="ln"><i>🧠</i><span>Flour on a scale: 46.5 g.</span></div><div class="ln"><i>✏️</i><span>Weight, time, voltage.</span></div><details><summary>Exam wording</summary>Arises from a measuring process.</details></template><template id="i-noir"><h3>Level of measurement</h3><p class="one">How much meaning the numbers carry.</p><div class="ln"><i>🧠</i><span>A ladder with four rungs.</span></div><div class="ln"><i>✏️</i><span>N, O, I, R.</span></div></template><template id="i-nonm"><h3>Non-metric</h3><p class="one">Nominal or ordinal. Labels, not true amounts.</p><div class="ln"><i>🧠</i><span>Calling a dish mild or spicy.</span></div><div class="ln"><i>✏️</i><span>Needs non-parametric methods.</span></div><details><summary>Exam wording</summary>Measured on nominal or ordinal scales (qualitative).</details></template><template id="i-metr"><h3>Metric</h3><p class="one">Interval or ratio. Real amounts.</p><div class="ln"><i>🧠</i><span>Weighing chilli in grams.</span></div><div class="ln"><i>✏️</i><span>Mean and SD allowed.</span></div><details><summary>Exam wording</summary>Measured on interval or ratio scales (quantitative).</details></template><template id="i-nom"><h3>Nominal <span class="say">(NOM-in-al)</span></h3><p class="one">Names only. No order.</p><div class="ln"><i>🧠</i><span>A name tag.</span></div><div class="ln"><i>✏️</i><span>Blood group, PIN code, Yes/No.</span></div><div class="ln"><i>⚠️</i><span>Only the mode works.</span></div><details><summary>Exam wording</summary>Classifies data into categories in which no ranking is implied.</details></template><template id="i-ord"><h3>Ordinal <span class="say">(OR-din-al)</span></h3><p class="one">Order, but the gaps are unknown.</p><div class="ln"><i>🧠</i><span>Finishing order in a race. 1st, 2nd, 3rd, but by how much?</span></div><div class="ln"><i>✏️</i><span>Satisfaction labels, stars, ranks, bands.</span></div><div class="ln"><i>⚠️</i><span>Bands are always ordinal.</span></div><details><summary>Exam wording</summary>Classifies data into categories in which ranking is implied.</details></template><template id="i-int"><h3>Interval <span class="say">(IN-ter-val)</span></h3><p class="one">Equal gaps, but zero is not 'none'.</p><div class="ln"><i>🧠</i><span>A thermometer. 0 °C is not 'no heat'.</span></div><div class="ln"><i>✏️</i><span>°C, calendar year, clock time.</span></div><div class="ln"><i>⚠️</i><span>No 'twice as hot'. No CV.</span></div><details><summary>Exam wording</summary>Ordered, differences are meaningful, no true zero point.</details></template><template id="i-rat"><h3>Ratio <span class="say">(RAY-shee-oh)</span></h3><p class="one">Equal gaps and a true zero.</p><div class="ln"><i>🧠</i><span>A tape measure. 0 cm is no length.</span></div><div class="ln"><i>✏️</i><span>₹, kg, minutes, counts.</span></div><div class="ln"><i>⚠️</i><span>Everything is allowed.</span></div><details><summary>Exam wording</summary>Ordered, differences are meaningful, and there is a true zero.</details></template><template id="i-tz"><h3>True zero</h3><p class="one">Zero means 'none of it'.</p><div class="ln"><i>🧠</i><span>0 kg is no weight.</span></div><div class="ln"><i>✏️</i><span>0 °C is not 'no temperature'.</span></div></template><template id="i-quart"><h3>Quartile <span class="say">(KWOR-tile)</span></h3><p class="one">Cut points that split the ordered data into four equal parts.</p><div class="ln"><i>🧠</i><span>Cutting a queue into four.</span></div><div class="ln"><i>✏️</i><span>Q1 = quarter way, Q2 = median, Q3 = three quarters.</span></div></template><template id="i-skew"><h3>Skewed <span class="say">(skyood)</span></h3><p class="one">Bunched on one side with a long tail on the other.</p><div class="ln"><i>🧠</i><span>Most incomes are modest, a few are huge.</span></div><div class="ln"><i>✏️</i><span>Salaries are right-skewed.</span></div></template><template id="i-z"><h3>z-score</h3><p class="one">How many SDs a value sits from the mean.</p><div class="ln"><i>🧠</i><span>How many steps from the average.</span></div><div class="ln"><i>✏️</i><span>A position, not a spread.</span></div></template><template id="i-box"><h3>Box plot</h3><p class="one">A picture of Q1, median and Q3 with whiskers.</p><div class="ln"><i>🧠</i><span>A summary sketch of the line-up.</span></div><div class="ln"><i>✏️</i><span>A chart, not a measure.</span></div></template><template id="i-samp"><h3>Sample</h3><p class="one">A part of the whole group that you actually study.</p><div class="ln"><i>🧠</i><span>A spoonful of soup.</span></div><div class="ln"><i>✏️</i><span>100 employees out of 5,000.</span></div></template><template id="i-pie"><h3>Pie chart</h3><p class="one">Shows shares of categories.</p><div class="ln"><i>🧠</i><span>A pizza cut in slices.</span></div><div class="ln"><i>✏️</i><span>Share of customers by city.</span></div></template><template id="i-ct"><h3>Central tendency</h3><p class="one">Where the data centres. One typical value.</p><div class="ln"><i>🧠</i><span>The middle seat of a bus.</span></div><div class="ln"><i>✏️</i><span>Mean, median, mode, geometric mean.</span></div></template><template id="i-disp"><h3>Dispersion <span class="say">(dis-PER-zhun)</span></h3><p class="one">How spread out the data is.</p><div class="ln"><i>🧠</i><span>How far the passengers are scattered along the bus.</span></div><div class="ln"><i>✏️</i><span>Range, IQR, variance, SD, CV.</span></div></template><template id="i-mean_2"><h3>Arithmetic mean</h3><p class="one">Add up, divide by how many. The balance point.</p><div class="ln"><i>🧠</i><span>A seesaw balanced on one point.</span></div><div class="ln"><i>✏️</i><span>(4 + 6 + 8 + 10 + 12) ÷ 5 = 8.</span></div><div class="ln"><i>⚠️</i><span>One huge value drags it. Needs real numbers.</span></div></template><template id="i-med_2"><h3>Median</h3><p class="one">The middle value after sorting.</p><div class="ln"><i>🧠</i><span>The middle person in a queue.</span></div><div class="ln"><i>✏️</i><span>Odd n: the middle. Even n: average the two middles.</span></div><div class="ln"><i>⚠️</i><span>Not dragged by extremes.</span></div></template><template id="i-mode_2"><h3>Mode</h3><p class="one">The most common value.</p><div class="ln"><i>🧠</i><span>The best-selling shoe size.</span></div><div class="ln"><i>✏️</i><span>Only average that works for names.</span></div></template><template id="i-rng_2"><h3>Range</h3><p class="one">Max minus min.</p><div class="ln"><i>🧠</i><span>Distance between first and last runner.</span></div><div class="ln"><i>✏️</i><span>Changes totally if one value moves.</span></div></template><template id="i-iqr_2"><h3>IQR (interquartile range) <span class="say">(eye-cue-are)</span></h3><p class="one">Q3 minus Q1. The spread of the middle half.</p><div class="ln"><i>🧠</i><span>Ignore the extremes at both ends.</span></div><div class="ln"><i>✏️</i><span>Q1 = 30, Q3 = 57 gives 27.</span></div></template><template id="i-var_2"><h3>Variance</h3><p class="one">The average squared distance from the mean.</p><div class="ln"><i>🧠</i><span>How far on average, but in squared units.</span></div><div class="ln"><i>✏️</i><span>s² = Σ(x − x̄)² ÷ (n − 1).</span></div></template><template id="i-sd_2"><h3>Standard deviation (SD)</h3><p class="one">The typical distance from the mean, in original units.</p><div class="ln"><i>🧠</i><span>Average step away from the centre.</span></div><div class="ln"><i>✏️</i><span>s = √variance.</span></div></template><template id="i-cv_2"><h3>Coefficient of variation (CV)</h3><p class="one">SD as a percentage of the mean. Unit-free.</p><div class="ln"><i>🧠</i><span>Compare the wobble of an ant and an elephant by their size.</span></div><div class="ln"><i>✏️</i><span>CV = SD ÷ mean × 100.</span></div><div class="ln"><i>⚠️</i><span>Needs a ratio scale.</span></div></template><template id="i-k1"><h3>Length in bands</h3><p class="one"><b>Ordinal</b></p><div class="ln"><i>💡</i><span>Ordered bands, open end. The record is bands, so ordinal. (EC-2 Q1 variable C.)</span></div></template><template id="i-k2"><h3>Income in brackets</h3><p class="one"><b>Ordinal</b></p><div class="ln"><i>💡</i><span>Money recorded as bands. Ordinal.</span></div></template><template id="i-k3"><h3>Age groups</h3><p class="one"><b>Ordinal</b></p><div class="ln"><i>💡</i><span>Bands. Exact age would be ratio.</span></div></template><template id="i-k4"><h3>Satisfaction labels</h3><p class="one"><b>Ordinal</b></p><div class="ln"><i>💡</i><span>Ordered labels. Gaps unknown.</span></div></template><template id="i-k5"><h3>Star ratings</h3><p class="one"><b>Ordinal</b></p><div class="ln"><i>💡</i><span>Digits are codes for ordered labels.</span></div></template><template id="i-k6"><h3>Ranks and grades</h3><p class="one"><b>Ordinal</b></p><div class="ln"><i>💡</i><span>Order only.</span></div></template><template id="i-k7"><h3>Digits used as names</h3><p class="one"><b>Nominal</b></p><div class="ln"><i>💡</i><span>Looks numerical. Averaging a PIN code means nothing.</span></div></template><template id="i-k8"><h3>Yes / No</h3><p class="one"><b>Nominal</b></p><div class="ln"><i>💡</i><span>Two labels. 0 and 1 are just tags.</span></div></template><template id="i-k9"><h3>Plain categories</h3><p class="one"><b>Nominal</b></p><div class="ln"><i>💡</i><span>Names only.</span></div></template><template id="i-k10"><h3>Temperature</h3><p class="one"><b>Interval</b></p><div class="ln"><i>💡</i><span>0 °C is not 'none'. (Kelvin would be ratio.)</span></div></template><template id="i-k11"><h3>Calendar time</h3><p class="one"><b>Interval</b></p><div class="ln"><i>💡</i><span>Differences make sense. Year 0 is not 'no time'.</span></div></template><template id="i-k12"><h3>Clock time</h3><p class="one"><b>Interval</b></p><div class="ln"><i>💡</i><span>Midnight is a reference point. Elapsed time is ratio.</span></div></template><template id="i-k13"><h3>Standardised scores</h3><p class="one"><b>Interval</b></p><div class="ln"><i>💡</i><span>Zero is just a reference point.</span></div></template><template id="i-k14"><h3>Money amounts</h3><p class="one"><b>Ratio</b></p><div class="ln"><i>💡</i><span>₹0 is nothing. ₹60k is twice ₹30k.</span></div></template><template id="i-k15"><h3>Counts</h3><p class="one"><b>Ratio</b></p><div class="ln"><i>💡</i><span>A count has a true zero.</span></div></template><template id="i-k16"><h3>Exact measurements</h3><p class="one"><b>Ratio</b></p><div class="ln"><i>💡</i><span>True zero.</span></div></template><template id="i-k17"><h3>Elapsed time</h3><p class="one"><b>Ratio</b></p><div class="ln"><i>💡</i><span>Starts at a true zero.</span></div></template><template id="i-k18"><h3>Proportions</h3><p class="one"><b>Ratio</b></p><div class="ln"><i>💡</i><span>True zero.</span></div></template><template id="i-k19"><h3>Exam marks</h3><p class="one"><b>Ratio</b></p><div class="ln"><i>💡</i><span>0 = none scored. Some books say interval. State your reason.</span></div></template>
+<footer>Business Statistics · topic-wise study notes<br><a href="#" onclick="openAll(true);return false">Open all solutions</a> · <a href="#" onclick="openAll(false);return false">Close all</a></footer>
+</main>
+<div class="shift"><header class="top" style="position:static;border-top:1px solid var(--line)"><nav class="bar"><button class="menubtn" onclick="toggleSide()" aria-label="Show or hide contents" title="Contents">☰</button><a href="index.html">← Index</a><a href="index.html">Index</a><a href="quick-revision.html">Revision</a><a class="sym" href="appendix.html">Symbols</a><span class="sp"></span><a href="t02.html">T2 →</a><button class="themebtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Light / dark">🌓</button></nav></header></div>
+</body></html>
